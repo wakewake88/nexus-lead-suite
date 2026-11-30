@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Lead &amp; Social Suite — فهرس الشاشات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #0B0F19;
+    --surface: #131B2E;
+    --surface-2: #1E293B;
+    --indigo: #6366F1;
+    --cyan: #06B6D4;
+    --emerald: #10B981;
+    --amber: #F59E0B;
+    --text: #F8FAFC;
+    --text-2: #94A3B8;
+    --text-3: #64748B;
+    --border: rgba(148, 163, 184, 0.12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 20px 64px;
+    background: var(--canvas);
+    color: var(--text);
+    font-family: 'Cairo', system-ui, sans-serif;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { margin-bottom: 28px; }
+  h1 {
+    font-size: 26px;
+    font-weight: 900;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+  }
+  h1 span { color: var(--indigo); }
+  .sub { color: var(--text-2); font-size: 14px; margin: 0; }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+  }
+  .chip {
+    font-size: 11px; font-weight: 600; padding: 4px 10px;
+    border-radius: 9999px; border: 1px solid var(--border);
+    color: var(--text-2); background: var(--surface);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .chip.live { color: var(--emerald); background: rgba(16,185,129,.12); border-color: transparent; }
+  a.card.wired { border-color: rgba(16,185,129,.38); }
+  a.card.wired:hover { border-color: rgba(16,185,129,.7); }
+  .wired-tag {
+    font-size: 9.5px; font-weight: 700; color: var(--emerald);
+    background: rgba(16,185,129,.12); border-radius: 9999px;
+    padding: 1px 7px; margin-inline-start: 6px; letter-spacing: .02em;
+  }
+  .grid {
+    display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    transition: border-color .15s, transform .15s, box-shadow .15s;
+  }
+  a.card:hover {
+    border-color: rgba(99, 102, 241, .45);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px -8px rgba(0,0,0,.55);
+  }
+  .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700; color: var(--cyan);
+  }
+  .title { font-size: 14px; font-weight: 700; margin: 6px 0 4px; }
+  .file {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; color: var(--text-3); direction: ltr; text-align: right;
+  }
+  h2.section {
+    font-size: 12px; font-weight: 700; color: var(--text-2);
+    letter-spacing: .06em; text-transform: uppercase;
+    margin: 36px 0 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Nexus <span>Lead &amp; Social Suite</span></h1>
+    <p class="sub">فهرس شاشات الواجهة الأمامية — 17 شاشة، منها <strong>17 مربوطة ببيانات حقيقية</strong> من الخدمات الأربع</p>
+    <div class="meta">
+      <span class="chip live">● 17/17 مربوطة بالـ API</span>
+      <span class="chip">0 عرض تصميمي</span>
+      <span class="chip">TAILWIND CDN</span>
+      <span class="chip">RTL / AR</span>
+      <span class="chip">DARK CYBER</span>
+    </div>
+  </header>
+
+  <h2 class="section">لوحة البيانات الحية</h2>
+  <div class="grid">
+    <a class="card" href="live.html" style="border-color: rgba(6,182,212,.45)">
+      <div class="num" style="color: var(--emerald)">● LIVE</div>
+      <div class="title">لوحة الحالة الحية — متصلة بالـ API</div>
+      <div class="file">live.html</div>
+    </a>
+  </div>
+
+  <h2 class="section">الشاشات الأساسية</h2>
+  <div class="grid">
+    <a class="card wired" href="01_dashboard.html"><div class="num">01 <span class="wired-tag">● مربوط</span></div><div class="title">لوحة التحكم المركزية</div><div class="file">01_dashboard.html</div></a>
+    <a class="card wired" href="02_social_tools.html"><div class="num">02 <span class="wired-tag">● مربوط</span></div><div class="title">أدوات السوشيال والاستخراج</div><div class="file">02_social_tools.html</div></a>
+    <a class="card wired" href="03_b2b_engine.html"><div class="num">03 <span class="wired-tag">● مربوط</span></div><div class="title">محرك بيانات الشركات B2B</div><div class="file">03_b2b_engine.html</div></a>
+    <a class="card wired" href="04_farm_automation.html"><div class="num">04 <span class="wired-tag">● مربوط</span></div><div class="title">الأتمتة ومزرعة التفاعل</div><div class="file">04_farm_automation.html</div></a>
+    <a class="card wired" href="05_whatsapp_center.html"><div class="num">05 <span class="wired-tag">● مربوط</span></div><div class="title">مركز حملات الواتساب</div><div class="file">05_whatsapp_center.html</div></a>
+    <a class="card wired" href="06_chrome_studio.html"><div class="num">06 <span class="wired-tag">● مربوط</span></div><div class="title">استوديو إضافات كروم</div><div class="file">06_chrome_studio.html</div></a>
+    <a class="card wired" href="07_accounts_firewall.html"><div class="num">07 <span class="wired-tag">● مربوط</span></div><div class="title">الحسابات والبروكسي وجدار الحماية</div><div class="file">07_accounts_firewall.html</div></a>
+    <a class="card wired" href="08_competitors_ads.html"><div class="num">08 <span class="wired-tag">● مربوط</span></div><div class="title">استخراج وتحليل المنافسين</div><div class="file">08_competitors_ads.html</div></a>
+    <a class="card wired" href="09_task_engine.html"><div class="num">09 <span class="wired-tag">● مربوط</span></div><div class="title">مركز إدارة وتتبع المهام</div><div class="file">09_task_engine.html</div></a>
+    <a class="card wired" href="10_sentinel_radar.html"><div class="num">10 <span class="wired-tag">● مربوط</span></div><div class="title">لوحة الرادار السيبراني</div><div class="file">10_sentinel_radar.html</div></a>
+    <a class="card wired" href="11_fingerprint_hub.html"><div class="num">11 <span class="wired-tag">● مربوط</span></div><div class="title">محلل البصمات والبيئات</div><div class="file">11_fingerprint_hub.html</div></a>
+    <a class="card wired" href="12_threat_stream.html"><div class="num">12 <span class="wired-tag">● مربوط</span></div><div class="title">سجل الأحداث الأمنية</div><div class="file">12_threat_stream.html</div></a>
+    <a class="card wired" href="13_cloud_backup_dr.html"><div class="num">13 <span class="wired-tag">● مربوط</span></div><div class="title">النسخ السحابي والاسترجاع</div><div class="file">13_cloud_backup_dr.html</div></a>
+  </div>
+
+  <h2 class="section">شاشات إضافية</h2>
+  <div class="grid">
+    <a class="card wired" href="_extras/social_platforms_queue.html"><div class="num">+1 <span class="wired-tag">● مربوط</span></div><div class="title">شبكة المنصات وسجل العمليات</div><div class="file">social_platforms_queue.html</div></a>
+    <a class="card wired" href="_extras/whatsapp_center_alt.html"><div class="num">+2 <span class="wired-tag">● مربوط</span></div><div class="title">نسخة بديلة — مركز الواتساب</div><div class="file">whatsapp_center_alt.html</div></a>
+    <a class="card wired" href="_extras/live_campaign_monitor.html"><div class="num">+3 <span class="wired-tag">● مربوط</span></div><div class="title">مراقبة الحملات اللحظية</div><div class="file">live_campaign_monitor.html</div></a>
+    <a class="card wired" href="_extras/marketing_automation_suite.html"><div class="num">+4 <span class="wired-tag">● مربوط</span></div><div class="title">حزمة أتمتة التسويق</div><div class="file">marketing_automation_suite.html</div></a>
+  </div>
+</div>
+</body>
+</html>

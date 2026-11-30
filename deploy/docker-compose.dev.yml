@@ -1,0 +1,22 @@
+# طبقة تطوير اختيارية: تُظهر منافذ الخدمات المضيف حتى يعمل tools/smoke_test.py
+# كما هو (يتوقع :8001–:8004). لا تستخدمها على سيرفر إنتاج عام.
+#
+#   docker compose --env-file .env `
+#     -f deploy/docker-compose.yml -f deploy/docker-compose.dev.yml up -d --build
+
+services:
+  anti_ban_gateway:
+    ports:
+      - "8001:8001"
+  scraping_queues:
+    ports:
+      - "8002:8002"
+  whatsapp_dispatcher:
+    ports:
+      - "8003:8003"
+  backup_dr:
+    ports:
+      - "8004:8004"
+  nginx:
+    ports:
+      - "8080:80"

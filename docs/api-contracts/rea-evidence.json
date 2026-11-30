@@ -1,0 +1,34 @@
+{
+  "anti_ban_gateway": {
+    "evidence_id": "ev_3e8cc4dfc04d1c0c9a0fbf4430675e3dde4b202e15ed496e38d6664f47249a18",
+    "summary_evidence_id": "ev_c7e3a81576f6ac855ac1779fbf33d13f14d7d2e52e5b2e4a7551c39ed03c2d1c",
+    "sha256": "77c0591e173f9a0b2f6f86a81316a289b3ec8b2050b7098f0ebb16b0fa793e1f",
+    "operations": 13,
+    "openapi": "3.1.0",
+    "bundle": "docs/api-contracts/rea/anti_ban_gateway.evidence.json"
+  },
+  "scraping_queues": {
+    "evidence_id": "ev_86093f6598a780cc508ef36bcb0baff2c69257c1c7a907f4d418b49224cdb8d9",
+    "summary_evidence_id": "ev_2df9fe1f4a2fa7e7bca55bb4b03750242e4691e869ebaaa2cdf3b6a17d7bd0d3",
+    "sha256": "1a0c7885f9b70031dbe1475ee57886177966003b1dcf74a957266c850c053720",
+    "operations": 8,
+    "openapi": "3.1.0",
+    "bundle": "docs/api-contracts/rea/scraping_queues.evidence.json"
+  },
+  "whatsapp_dispatcher": {
+    "evidence_id": "ev_ac4a02618f7787135521cfc6c576416f172770fb9dfa185a357c1e3563ed99ea",
+    "summary_evidence_id": "ev_5f8abf66a3d287ef57e25cfc3d66c422b4a1a928d113a03fa8b727798f7ab916",
+    "sha256": "f534d22292db393491e8b1eedeab64a2ab080ba627b49ce6d894893554140178",
+    "operations": 11,
+    "openapi": "3.1.0",
+    "bundle": "docs/api-contracts/rea/whatsapp_dispatcher.evidence.json"
+  },
+  "backup_dr": {
+    "evidence_id": "ev_6615ea3c8b2194c561421ec6c905442cbb04cdb2c6b1f9afcd8226480387aacb",
+    "summary_evidence_id": "ev_4f8b939135c1d1c909f86e7df02d48a62f88d6ffe231ec904ff2b3445c69bb2f",
+    "sha256": "c58dcb6b7af9e8d2d6d69100fc4625342f715b9412265225d7e1a8a1a694c52d",
+    "operations": 11,
+    "openapi": "3.1.0",
+    "bundle": "docs/api-contracts/rea/backup_dr.evidence.json"
+  }
+}

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus — لوحة الحالة الحية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #0B0F19;
+    --surface: #131B2E;
+    --surface-2: #1E293B;
+    --indigo: #6366F1;
+    --cyan: #06B6D4;
+    --emerald: #10B981;
+    --amber: #F59E0B;
+    --crimson: #EF4444;
+    --text: #F8FAFC;
+    --text-2: #94A3B8;
+    --text-3: #64748B;
+    --border: rgba(148, 163, 184, 0.12);
+    --border-indigo: rgba(99, 102, 241, 0.35);
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 18px 64px;
+    background: var(--canvas); color: var(--text);
+    font-family: 'Cairo', system-ui, sans-serif;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  a.back { color: var(--text-2); font-size: 12px; text-decoration: none; }
+  a.back:hover { color: var(--cyan); }
+
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 14px 0 22px; }
+  h1 { font-size: 24px; font-weight: 900; margin: 0; letter-spacing: -0.02em; }
+  h1 span { color: var(--indigo); }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    font-family: var(--mono); font-size: 11px; font-weight: 700;
+    padding: 5px 11px; border-radius: 9999px;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text-2); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pill::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--text-3);
+  }
+  .pill.ok { color: var(--emerald); background: rgba(16,185,129,.12); border-color: transparent; }
+  .pill.ok::before { background: var(--emerald); box-shadow: 0 0 8px rgba(16,185,129,.8); }
+  .pill.err { color: var(--crimson); background: rgba(239,68,68,.12); border-color: transparent; }
+  .pill.err::before { background: var(--crimson); }
+  .pill.busy::before { background: var(--amber); }
+
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px;
+  }
+  .card h2 {
+    font-size: 12px; font-weight: 700; color: var(--text-2);
+    margin: 0 0 12px; letter-spacing: .04em;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .metric {
+    font-family: var(--mono); font-size: 26px; font-weight: 700;
+    letter-spacing: -0.03em; line-height: 1.1;
+  }
+  .metric small { font-size: 12px; color: var(--text-3); font-weight: 500; margin-inline-start: 4px; }
+  .rows { margin-top: 12px; display: grid; gap: 6px; }
+  .row {
+    display: flex; justify-content: space-between; gap: 10px;
+    font-size: 12px; color: var(--text-2);
+    border-bottom: 1px solid rgba(148,163,184,.08); padding-bottom: 5px;
+  }
+  .row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .row b { font-family: var(--mono); color: var(--text); font-weight: 500; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th {
+    text-align: right; color: var(--text-3); font-weight: 600;
+    font-size: 10.5px; letter-spacing: .04em; padding: 0 6px 8px;
+  }
+  td { padding: 8px 6px; border-top: 1px solid rgba(148,163,184,.08); color: var(--text-2); }
+  td.mono { font-family: var(--mono); color: var(--text); }
+  .bar {
+    height: 4px; border-radius: 999px; background: rgba(148,163,184,.14);
+    overflow: hidden; min-width: 60px;
+  }
+  .bar > i { display: block; height: 100%; background: var(--emerald); }
+
+  .form { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 12px; }
+  label { font-size: 11px; color: var(--text-2); display: block; margin-bottom: 4px; }
+  input, select {
+    width: 100%; background: var(--canvas); color: var(--text);
+    border: 1px solid rgba(148,163,184,.2); border-radius: 8px;
+    padding: 9px 11px; font-family: inherit; font-size: 13px;
+  }
+  input:focus, select:focus {
+    outline: none; border-color: var(--cyan);
+    box-shadow: 0 0 10px rgba(6,182,212,.25);
+  }
+  button {
+    font-family: inherit; font-weight: 700; font-size: 13px;
+    border-radius: 8px; border: 0; padding: 11px 18px;
+    cursor: pointer; transition: filter .15s, transform .1s;
+  }
+  button:active { transform: translateY(1px); }
+  button.primary { background: var(--indigo); color: #fff; box-shadow: 0 0 16px rgba(99,102,241,.35); }
+  button.ghost {
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border-indigo);
+  }
+  button:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+
+  .progress { margin-top: 12px; }
+  .progress .bar { height: 6px; }
+  .progress .bar > i { background: var(--indigo); transition: width .4s ease; }
+  .progress .meta {
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 11px; color: var(--text-2); margin-top: 6px;
+  }
+
+  .log {
+    background: var(--canvas); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px; height: 210px; overflow-y: auto;
+    font-family: var(--mono); font-size: 11px; line-height: 1.7;
+  }
+  .log div { color: var(--text-2); }
+  .log .t { color: var(--text-3); }
+  .log .ok { color: var(--emerald); }
+  .log .warn { color: var(--amber); }
+  .log .err { color: var(--crimson); }
+  .log .info { color: var(--cyan); }
+
+  .wide { grid-column: 1 / -1; }
+  .err-box {
+    margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+    background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.3);
+    color: #ffdad6; font-size: 12px; display: none;
+  }
+  .err-box.show { display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← رجوع للفهرس</a>
+
+  <header>
+    <div>
+      <h1>لوحة <span>الحالة الحية</span></h1>
+      <div style="font-size:12px;color:var(--text-3);margin-top:4px">
+        بيانات حقيقية من الخدمات الأربع على 8001 / 8002 / 8003 / 8004
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill" id="s-antiBan">ANTI-BAN</span>
+      <span class="pill" id="s-scraping">SCRAPING</span>
+      <span class="pill" id="s-whatsapp">WHATSAPP</span>
+      <span class="pill" id="s-backup">BACKUP</span>
+      <span class="pill" id="s-ws">WS FEED</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>عُقد البروكسي <span style="color:var(--cyan);font-family:var(--mono)">:8001</span></h2>
+      <div class="metric" id="proxy-total">—<small>عقدة</small></div>
+      <div class="rows">
+        <div class="row"><span>نشطة</span><b id="proxy-active">—</b></div>
+        <div class="row"><span>متوسط الاستجابة</span><b id="proxy-ping">—</b></div>
+        <div class="row"><span>الحسابات المُدارة</span><b id="acc-total">—</b></div>
+        <div class="row"><span>تغطية 2FA</span><b id="acc-totp">—</b></div>
+        <div class="row"><span>الدولة</span><b id="proxy-country">—</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>قنوات الواتساب <span style="color:var(--cyan);font-family:var(--mono)">:8003</span></h2>
+      <div class="metric" id="ch-total">—<small>قناة</small></div>
+      <div class="rows">
+        <div class="row"><span>جاهزة (warm)</span><b id="ch-warm">—</b></div>
+        <div class="row"><span>إجمالي المُرسل اليوم</span><b id="ch-sent">—</b></div>
+        <div class="row"><span>أعلى صحة</span><b id="ch-health">—</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>مهمة السحب الحالية <span style="color:var(--cyan);font-family:var(--mono)">:8002</span></h2>
+      <div class="metric" id="task-status">لا توجد مهمة</div>
+      <div class="progress">
+        <div class="bar"><i id="task-bar" style="width:0%"></i></div>
+        <div class="meta">
+          <span id="task-counts">0 / 0</span>
+          <span id="task-speed">0/دقيقة</span>
+        </div>
+      </div>
+      <div class="rows">
+        <div class="row"><span>معرّف المهمة</span><b id="task-id">—</b></div>
+        <div class="row"><span>أخطاء</span><b id="task-failed">0</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>النسخ الاحتياطي <span style="color:var(--cyan);font-family:var(--mono)">:8004</span></h2>
+      <div class="metric" id="bk-total">—<small>نسخة</small></div>
+      <div class="rows">
+        <div class="row"><span>مودّعة (verified)</span><b id="bk-verified">—</b></div>
+        <div class="row"><span>الحجم</span><b id="bk-size">—</b></div>
+        <div class="row"><span>آخر تدريب DR</span><b id="bk-drill">—</b></div>
+        <div class="row"><span>RTO</span><b id="bk-rto">—</b></div>
+        <div class="row"><span>الجدولة</span><b id="bk-schedule">—</b></div>
+      </div>
+    </div>
+
+    <div class="card wide">
+      <h2>قنوات الإرسال</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>القناة</th><th>الرقم</th><th>الحالة</th>
+            <th>المُرسل / الحد</th><th>الصحة</th><th>التقدم</th>
+          </tr>
+        </thead>
+        <tbody id="ch-table">
+          <tr><td colspan="6" style="color:var(--text-3)">جارِ التحميل…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card wide">
+      <h2>تشغيل مهمة استخراج B2B</h2>
+      <div class="form">
+        <div>
+          <label>المنصة</label>
+          <select id="f-platform">
+            <option value="google_maps">Google Maps</option>
+            <option value="haraj">Haraj</option>
+            <option value="aqar_city">Aqar City</option>
+            <option value="facebook_ads">Facebook Ads</option>
+            <option value="sanadak">Sanadak</option>
+            <option value="property_finder">Property Finder</option>
+          </select>
+        </div>
+        <div>
+          <label>الكلمات المفتاحية</label>
+          <input id="f-keywords" value="مطاعم" placeholder="مطاعم">
+        </div>
+        <div>
+          <label>المدينة</label>
+          <input id="f-city" value="الرياض">
+        </div>
+        <div>
+          <label>العدد المستهدف</label>
+          <input id="f-count" type="number" value="500" min="10" max="50000">
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="primary" id="btn-start">بدء الاستخراج</button>
+        <button class="ghost" id="btn-pause" disabled>إيقاف مؤقت</button>
+        <button class="ghost" id="btn-resume" disabled>استئناف</button>
+        <button class="ghost" id="btn-boost" disabled>تسريع</button>
+        <a class="ghost" id="btn-export" style="display:none;text-decoration:none;padding:11px 18px;border-radius:8px;font-size:13px;font-weight:700" href="#">تحميل النتائج XLSX</a>
+      </div>
+      <div class="err-box" id="err"></div>
+    </div>
+
+    <div class="card wide">
+      <h2>
+        البث اللحظي
+        <button class="ghost" id="btn-ws" style="padding:5px 12px;font-size:11px">اتصال</button>
+      </h2>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { api } from "../client-sdk/nexus-api.js?v=5";
+
+const $ = (id) => document.getElementById(id);
+const nf = new Intl.NumberFormat("en-US");
+
+/* ---------------- logging ---------------- */
+function log(msg, kind = "info") {
+  const el = $("log");
+  const time = new Date().toLocaleTimeString("en-GB");
+  const line = document.createElement("div");
+  line.innerHTML = `<span class="t">${time}</span> <span class="${kind}">${msg}</span>`;
+  el.appendChild(line);
+  el.scrollTop = el.scrollHeight;
+}
+
+function showError(msg) {
+  const box = $("err");
+  if (!msg) { box.classList.remove("show"); box.textContent = ""; return; }
+  box.textContent = msg;
+  box.classList.add("show");
+}
+
+function setPill(id, state, text) {
+  const el = $(id);
+  el.className = "pill " + state;
+  el.textContent = text;
+}
+
+/* ---------------- data loaders ---------------- */
+async function loadProxies() {
+  try {
+    const d = await api.antiBan.proxies();
+    setPill("s-antiBan", "ok", "ANTI-BAN");
+    $("proxy-total").innerHTML = `${nf.format(d.total_nodes)}<small>عقدة</small>`;
+    $("proxy-active").textContent = nf.format(d.active_nodes);
+    $("proxy-ping").textContent = `${d.average_ping_ms} ms`;
+    const countries = [...new Set((d.nodes || []).map((n) => n.country_code))].join(" / ");
+    $("proxy-country").textContent = countries || "—";
+    return d;
+  } catch (e) {
+    setPill("s-antiBan", "err", "ANTI-BAN ✕");
+    log(`anti-ban: ${e.message}`, "err");
+  }
+}
+
+async function loadAccounts() {
+  try {
+    const d = await api.antiBan.accounts();
+    const s = d.stats || {};
+    $("acc-total").textContent = `${nf.format(s.total || 0)} حساب`;
+    $("acc-totp").textContent = `${nf.format(s.with_totp || 0)} / ${nf.format(s.total || 0)}`;
+    return d;
+  } catch (e) {
+    $("acc-total").textContent = "—";
+    $("acc-totp").textContent = "—";
+  }
+}
+
+async function loadBackups() {
+  try {
+    const d = await api.backup.list(1);
+    setPill("s-backup", "ok", "BACKUP");
+    const s = d.stats || {};
+    $("bk-total").innerHTML = `${nf.format(s.total || 0)}<small>نسخة</small>`;
+    $("bk-verified").textContent = `${nf.format(s.verified || 0)} / ${nf.format(s.total || 0)}`;
+    $("bk-size").textContent = s.total_size_human || "—";
+    const drill = s.last_drill;
+    if (drill) {
+      $("bk-drill").textContent = drill.status === "PASSED" ? "PASSED" : drill.status;
+      $("bk-rto").textContent = `${drill.rto_seconds}s`;
+    } else {
+      $("bk-drill").textContent = "لم يُنفَّذ";
+      $("bk-rto").textContent = "—";
+    }
+    $("bk-schedule").textContent = s.schedule_enabled ? "يومية" : "معطّلة";
+    return d;
+  } catch (e) {
+    setPill("s-backup", "err", "BACKUP ✕");
+    log(`backup: ${e.message}`, "err");
+  }
+}
+
+async function loadChannels() {
+  try {
+    const d = await api.whatsapp.channels();
+    setPill("s-whatsapp", "ok", "WHATSAPP");
+    $("ch-total").innerHTML = `${nf.format(d.total_channels)}<small>قناة</small>`;
+    $("ch-warm").textContent = nf.format(d.warm_channels_ready);
+
+    const channels = d.channels || [];
+    const sent = channels.reduce((s, c) => s + (c.sent_today || 0), 0);
+    const health = channels.reduce((m, c) => Math.max(m, c.health_score || 0), 0);
+    $("ch-sent").textContent = nf.format(sent);
+    $("ch-health").textContent = health ? `${health.toFixed(1)}%` : "—";
+
+    const tbody = $("ch-table");
+    tbody.innerHTML = channels
+      .map((c) => {
+        const pct = c.daily_limit ? Math.min(100, (c.sent_today / c.daily_limit) * 100) : 0;
+        return `<tr>
+          <td class="mono">${c.channel_id}</td>
+          <td class="mono">${c.sender_phone}</td>
+          <td><span class="pill ok" style="font-size:10px;padding:2px 8px">${c.status}</span></td>
+          <td class="mono">${c.sent_today} / ${c.daily_limit}</td>
+          <td class="mono">${Number(c.health_score).toFixed(1)}%</td>
+          <td><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div></td>
+        </tr>`;
+      })
+      .join("") || `<tr><td colspan="6" style="color:var(--text-3)">لا توجد قنوات</td></tr>`;
+
+    return d;
+  } catch (e) {
+    setPill("s-whatsapp", "err", "WHATSAPP ✕");
+    log(`whatsapp: ${e.message}`, "err");
+  }
+}
+
+async function pingScraping() {
+  try {
+    await api.scraping.raw("/openapi.json", { timeout: 4000 });
+    setPill("s-scraping", "ok", "SCRAPING");
+    return true;
+  } catch (e) {
+    setPill("s-scraping", "err", "SCRAPING ✕");
+    log(`scraping: ${e.message}`, "err");
+    return false;
+  }
+}
+
+/* ---------------- task flow ---------------- */
+let currentTask = null;
+let pollTimer = null;
+
+function renderTask(t) {
+  $("task-id").textContent = t.task_id ? t.task_id.slice(0, 18) : "—";
+  $("task-status").textContent = t.status || "—";
+  $("task-bar").style.width = `${Math.min(100, t.progress_percentage || 0)}%`;
+  $("task-counts").textContent = `${nf.format(t.processed_count || 0)} / ${nf.format(t.target_count || 0)}`;
+  $("task-speed").textContent = `${nf.format(t.speed_per_minute || 0)}/دقيقة`;
+  $("task-failed").textContent = nf.format(t.failed_count || 0);
+  const running = t.status === "running" || t.status === "queued";
+  $("btn-pause").disabled = !running;
+  $("btn-resume").disabled = t.status !== "paused";
+  $("btn-boost").disabled = !running;
+  $("btn-export").style.display = t.status === "completed" ? "inline-block" : "none";
+}
+
+async function pollTask() {
+  if (!currentTask) return;
+  try {
+    const t = await api.scraping.taskStatus(currentTask);
+    renderTask(t);
+    if (t.status === "completed" || t.status === "failed") {
+      clearInterval(pollTimer);
+      pollTimer = null;
+      log(`المهمة ${t.task_id} → ${t.status}`, t.status === "completed" ? "ok" : "err");
+    }
+  } catch (e) {
+    log(`حالة المهمة: ${e.message}`, "err");
+  }
+}
+
+$("btn-start").addEventListener("click", async () => {
+  showError("");
+  $("btn-start").disabled = true;
+  try {
+    const payload = {
+      platform: $("f-platform").value,
+      keywords: $("f-keywords").value.trim() || "مطاعم",
+      country: "SA",
+      city: $("f-city").value.trim() || "الرياض",
+      district: "العليا",
+      target_count: Number($("f-count").value) || 500,
+      filters: { require_phone: true, min_rating: 4.0, filter_whatsapp_business: true, turbo_mode: false },
+    };
+    const t = await api.scraping.startB2B(payload);
+    currentTask = t.task_id;
+    renderTask(t);
+    $("btn-export").href = api.scraping.exportResultsUrl(t.task_id);
+    log(`بدأت المهمة ${t.task_id} (${payload.platform})`, "ok");
+    clearInterval(pollTimer);
+    pollTimer = setInterval(pollTask, 2000);
+  } catch (e) {
+    showError(e.message);
+    log(`فشل بدء المهمة: ${e.message}`, "err");
+  } finally {
+    $("btn-start").disabled = false;
+  }
+});
+
+$("btn-pause").addEventListener("click", async () => {
+  if (!currentTask) return;
+  try { renderTask(await api.scraping.pauseTask(currentTask)); log("تم الإيقاف المؤقت", "warn"); }
+  catch (e) { showError(e.message); }
+});
+
+$("btn-resume").addEventListener("click", async () => {
+  if (!currentTask) return;
+  try { renderTask(await api.scraping.resumeTask(currentTask)); log("تم الاستئناف", "ok"); }
+  catch (e) { showError(e.message); }
+});
+
+$("btn-boost").addEventListener("click", async () => {
+  if (!currentTask) return;
+  try { renderTask(await api.scraping.boostTask(currentTask)); log("تم التسريع (turbo)", "info"); }
+  catch (e) { showError(e.message); }
+});
+
+/* ---------------- websocket ---------------- */
+let ws = null;
+let wsPing = null;
+
+function connectWs() {
+  if (ws && ws.readyState === WebSocket.OPEN) return;
+  const url = api.liveFeedUrl();
+  log(`اتصال بـ ${url}`, "info");
+  ws = new WebSocket(url);
+
+  ws.onopen = () => {
+    setPill("s-ws", "ok", "WS FEED");
+    log("تم الاتصال بالبث اللحظي", "ok");
+    wsPing = setInterval(() => {
+      if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ action: "ping" }));
+    }, 15000);
+  };
+
+  ws.onmessage = (ev) => {
+    let data;
+    try { data = JSON.parse(ev.data); } catch { data = { raw: ev.data }; }
+    if (data.type === "pong") return;
+    log(`WS → ${JSON.stringify(data)}`, "info");
+  };
+
+  ws.onerror = () => { setPill("s-ws", "err", "WS FEED ✕"); log("خطأ في البث", "err"); };
+
+  ws.onclose = () => {
+    setPill("s-ws", "err", "WS FEED ✕");
+    clearInterval(wsPing);
+    log("انقطع البث", "warn");
+  };
+}
+
+$("btn-ws").addEventListener("click", () => {
+  if (ws && ws.readyState === WebSocket.OPEN) {
+    ws.close();
+    $("btn-ws").textContent = "اتصال";
+  } else {
+    connectWs();
+    $("btn-ws").textContent = "قطع";
+  }
+});
+
+/* ---------------- boot ---------------- */
+(async function boot() {
+  log("تحميل البيانات…", "info");
+  await Promise.allSettled([loadProxies(), loadAccounts(), loadChannels(), loadBackups(), pingScraping()]);
+  log("جاهز.", "ok");
+  setInterval(() => { loadProxies(); loadAccounts(); loadChannels(); loadBackups(); }, 20000);
+})();
+</script>
+</body>
+</html>

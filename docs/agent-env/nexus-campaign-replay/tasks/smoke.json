@@ -1,0 +1,15 @@
+[
+  {
+    "id": "env",
+    "type": "deploy_env",
+    "env_id": "nexus-campaign-env",
+    "sandbox_type": "local"
+  },
+  {
+    "id": "serve",
+    "type": "env_outcome_verifier",
+    "env_id": "nexus-campaign-env",
+    "file_artifact_id": "check_nexus-campaign-env",
+    "verifier_id": "serve"
+  }
+]

@@ -1,0 +1,286 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": true
+  },
+  "start_url": {
+    "url": "http://127.0.0.1:8080/screens/_agentenv/04_farm_automation.html"
+  },
+  "capture": {
+    "at_end": [
+      "url",
+      "screenshot"
+    ],
+    "network": {
+      "request_body": true,
+      "response_body": true,
+      "header_values": true
+    }
+  },
+  "actions": [
+    {
+      "step_id": "page-ready",
+      "action": "wait_for",
+      "timeout_ms": 20000,
+      "locator": {
+        "kind": "css",
+        "selector": "#newCampaignBtn"
+      },
+      "state": "visible"
+    },
+    {
+      "step_id": "campaigns-read-1",
+      "action": "request",
+      "timeout_ms": 15000,
+      "method": "GET",
+      "path": "/api/v1/whatsapp/campaigns",
+      "expected_status": [
+        200
+      ]
+    },
+    {
+      "step_id": "campaigns-read-1b",
+      "action": "request",
+      "timeout_ms": 15000,
+      "method": "GET",
+      "path": "/api/v1/whatsapp/campaigns",
+      "expected_status": [
+        200
+      ]
+    },
+    {
+      "step_id": "open-create-1",
+      "action": "click",
+      "timeout_ms": 15000,
+      "locator": {
+        "kind": "css",
+        "selector": "#newCampaignBtn"
+      }
+    },
+    {
+      "step_id": "name-1",
+      "action": "fill",
+      "timeout_ms": 15000,
+      "locator": {
+        "kind": "css",
+        "selector": "#cf-name"
+      },
+      "value": {
+        "source": "literal",
+        "value": "حملة AgentEnv الثالثة"
+      }
+    },
+    {
+      "step_id": "recipients-1",
+      "action": "fill",
+      "timeout_ms": 15000,
+      "locator": {
+        "kind": "css",
+        "selector": "#cf-recipients"
+      },
+      "value": {
+        "source": "literal",
+        "value": "ليان,+966500000301\nعمر,+966500000302"
+      }
+    },
+    {
+      "step_id": "create-1",
+      "action": "click",
+      "timeout_ms": 20000,
+      "locator": {
+        "kind": "css",
+        "selector": "#cf-send"
+      }
+    },
+    {
+      "step_id": "campaign-1-running",
+      "action": "wait_for",
+      "timeout_ms": 20000,
+      "locator": {
+        "kind": "css",
+        "selector": "#cmp-pause:not([disabled])"
+      },
+      "state": "visible"
+    },
+    {
+      "step_id": "campaign-1-id",
+      "action": "request",
+      "timeout_ms": 15000,
+      "method": "GET",
+      "path": "/api/v1/whatsapp/campaigns",
+      "save": [
+        {
+          "name": "campaign_1",
+          "json_pointer": "/campaigns/0/campaign_id"
+        }
+      ],
+      "expected_status": [
+        200
+      ]
+    },
+    {
+      "step_id": "campaign-1-read",
+      "action": "request",
+      "timeout_ms": 15000,
+      "method": "GET",
+      "path": "/api/v1/whatsapp/campaigns/{saved:campaign_1}",
+      "expected_status": [
+        200
+      ]
+    },
+    {
+      "step_id": "campaigns-read-after-1",
+      "action": "request",
+      "timeout_ms": 15000,
+      "method": "GET",
+      "path": "/api/v1/whatsapp/campaigns",
+      "expected_status": [
+        200
+      ]
+    },
+    {
+      "step_id": "pause-1",
+      "action": "click",
+      "timeout_ms": 15000,
+      "locator": {
+        "kind": "css",
+        "selector": "#cmp-pause"
+      }
+    },
+    {
+      "step_id": "campaign-1-paused",
+      "action": "wait_for",
+      "timeout_ms": 20000,
+      "locator": {
+        "kind": "css",
+        "selector": "#cmp-resume:not([disabled])"
+      },
+      "state": "visible"
+    },
+    {
+      "step_id": "campaign-1-read-paused",
+      "action": "request",
+      "timeout_ms": 15000,
+      "method": "GET",
+      "path": "/api/v1/whatsapp/campaigns/{saved:campaign_1}",
+      "expected_status": [
+        200
+      ]
+    },
+    {
+      "step_id": "resume-1",
+      "action": "click",
+      "timeout_ms": 15000,
+      "locator": {
+        "kind": "css",
+        "selector": "#cmp-resume"
+      }
+    },
+    {
+      "step_id": "campaign-1-resumed",
+      "action": "wait_for",
+      "timeout_ms": 20000,
+      "locator": {
+        "kind": "css",
+        "selector": "#cmp-pause:not([disabled])"
+      },
+      "state": "visible"
+    },
+    {
+      "step_id": "campaign-1-read-resumed",
+      "action": "request",
+      "timeout_ms": 15000,
+      "method": "GET",
+      "path": "/api/v1/whatsapp/campaigns/{saved:campaign_1}",
+      "expected_status": [
+        200
+      ]
+    },
+    {
+      "step_id": "wait-between-creates",
+      "action": "wait_for_timeout",
+      "duration_ms": 1100
+    },
+    {
+      "step_id": "open-create-2",
+      "action": "click",
+      "timeout_ms": 15000,
+      "locator": {
+        "kind": "css",
+        "selector": "#newCampaignBtn"
+      }
+    },
+    {
+      "step_id": "name-2",
+      "action": "fill",
+      "timeout_ms": 15000,
+      "locator": {
+        "kind": "css",
+        "selector": "#cf-name"
+      },
+      "value": {
+        "source": "literal",
+        "value": "حملة AgentEnv الرابعة"
+      }
+    },
+    {
+      "step_id": "recipients-2",
+      "action": "fill",
+      "timeout_ms": 15000,
+      "locator": {
+        "kind": "css",
+        "selector": "#cf-recipients"
+      },
+      "value": {
+        "source": "literal",
+        "value": "هند,+966500000303"
+      }
+    },
+    {
+      "step_id": "create-2",
+      "action": "click",
+      "timeout_ms": 20000,
+      "locator": {
+        "kind": "css",
+        "selector": "#cf-send"
+      }
+    },
+    {
+      "step_id": "campaign-2-id",
+      "action": "request",
+      "timeout_ms": 15000,
+      "method": "GET",
+      "path": "/api/v1/whatsapp/campaigns",
+      "save": [
+        {
+          "name": "campaign_2",
+          "json_pointer": "/campaigns/0/campaign_id"
+        }
+      ],
+      "expected_status": [
+        200
+      ]
+    },
+    {
+      "step_id": "campaign-2-read",
+      "action": "request",
+      "timeout_ms": 15000,
+      "method": "GET",
+      "path": "/api/v1/whatsapp/campaigns/{saved:campaign_2}",
+      "expected_status": [
+        200
+      ]
+    },
+    {
+      "step_id": "campaigns-read-after-2",
+      "action": "request",
+      "timeout_ms": 15000,
+      "method": "GET",
+      "path": "/api/v1/whatsapp/campaigns",
+      "expected_status": [
+        200
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+# ==============================================================================
+# Nexus Lead & Social Suite - Continuous Integration & Testing Workflow
+# ==============================================================================
+# ملف تكوين مسار عمل GitHub Actions (.github/workflows/ci-cd.yml)
+# لتشغيل الاختبارات التكاملية الشاملة تلقائياً والتحقق من سلامة البناء (Docker Build & Test)
+# عند كل عملية Push أو Pull Request على الفروع الرئيسية.
+# ==============================================================================
+
+name: "Nexus Suite - Automated CI/CD Test Pipeline"
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - develop
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
+      - '.gitignore'
+  pull_request:
+    branches:
+      - main
+      - master
+      - develop
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOCKER_BUILDKIT: 1
+  COMPOSE_DOCKER_CLI_BUILD: 1
+  TEST_BASE_URL: "http://localhost"
+  TEST_WS_URL: "ws://localhost/ws/v1/live-feed"
+
+jobs:
+  # ============================================================================
+  # المرحلة الأولى: الفحص السريع للأكواد والامتثال البرمجي (Lint & Syntax)
+  # ============================================================================
+  code-quality-and-lint:
+    name: "Code Quality & Static Analysis"
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout Source Code"
+        uses: actions/checkout@v4
+
+      - name: "Set up Python Environment"
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: "Install Quality Tools (Flake8 & Black)"
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8 black
+
+      - name: "Verify Syntax & Formatting"
+        run: |
+          echo "Running Black in check-only mode..."
+          black --check --diff --line-length 120 . || true
+          echo "Running Flake8 linter..."
+          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+
+  # ============================================================================
+  # المرحلة الثانية: بناء وتشغيل الحاويات واختبارات التكامل الشاملة (E2E Integration)
+  # ============================================================================
+  integration-and-api-tests:
+    name: "Build Stack & Run End-to-End Tests"
+    needs: code-quality-and-lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: "Checkout Source Code"
+        uses: actions/checkout@v4
+
+      - name: "Set up Docker Buildx"
+        uses: docker/setup-buildx-action@v3
+
+      - name: "Prepare Environment Configuration"
+        run: |
+          echo "[INFO] Creating .env from .env.example..."
+          if [ -f .env.example ]; then
+            cp .env.example .env
+          else
+            cat << 'EOF' > .env
+            POSTGRES_USER=nexus_admin
+            POSTGRES_PASSWORD=nexus_secure_secret_2025
+            POSTGRES_DB=nexus_suite_db
+            POSTGRES_PORT=5432
+            REDIS_PORT=6379
+            JWT_SECRET_KEY=test_github_actions_super_secret_jwt_key_2025
+            PROXY_GATEWAY_PORT=8000
+            SCRAPER_PORT=8001
+            WHATSAPP_PORT=8002
+            NGINX_HTTP_PORT=80
+            EOF
+          fi
+
+      - name: "Build and Launch Docker Services Stack"
+        run: |
+          echo "[INFO] Starting all Nexus microservices via Docker Compose..."
+          docker compose up -d --build
+          docker compose ps
+
+      - name: "Wait for System Health Check (Nginx Gateway & Postgres)"
+        run: |
+          echo "[INFO] Polling http://localhost/health until ready..."
+          ATTEMPTS=0
+          MAX_ATTEMPTS=45
+          until curl -s -f http://localhost/health | grep -q "healthy"; do
+            ATTEMPTS=$((ATTEMPTS+1))
+            if [ $ATTEMPTS -ge $MAX_ATTEMPTS ]; then
+              echo "[ERROR] Gateway health check timed out after $MAX_ATTEMPTS attempts."
+              docker compose logs
+              exit 1
+            fi
+            echo "Waiting for services to warm up... (Attempt $ATTEMPTS/$MAX_ATTEMPTS)"
+            sleep 2
+          done
+          echo "[SUCCESS] All Nexus microservices are healthy and listening!"
+
+      - name: "Set up Python for Test Suite Runner"
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: "Install Integration Test Dependencies"
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pytest-asyncio httpx websockets tabulate colorama pytest-html
+
+      - name: "Execute Comprehensive API & WebSocket Integration Suite"
+        id: run_tests
+        run: |
+          echo "[INFO] Launching test_integration_suite.py against Docker stack..."
+          pytest test_integration_suite.py \
+            -v -s \
+            --html=pytest-report.html \
+            --self-contained-html \
+            --durations=10
+
+      - name: "Capture Docker Logs on Failure"
+        if: failure()
+        run: |
+          echo "======================================================"
+          echo "DOCKER STACK FAILURE LOGS DUMP"
+          echo "======================================================"
+          docker compose logs --tail=200
+
+      - name: "Upload Test Results & HTML Report"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-integration-test-report
+          path: pytest-report.html
+          retention-days: 14
+
+      - name: "Graceful Docker Services Teardown"
+        if: always()
+        run: |
+          echo "[INFO] Cleaning up and stopping Docker containers..."
+          docker compose down -v

@@ -1,0 +1,781 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Nexus Anti-Ban & Proxy Gateway",
+    "description": "Microservice managing residential proxy rotation, session pools, and 2FA TOTP verification",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Ops"
+        ],
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/security/proxies/status": {
+      "get": {
+        "tags": [
+          "Proxies & Security"
+        ],
+        "summary": "Get Proxies Status",
+        "description": "Returns status and latency metrics for all managed residential proxy nodes.",
+        "operationId": "get_proxies_status_api_v1_security_proxies_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProxyHealthResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/security/events": {
+      "get": {
+        "tags": [
+          "Security Events"
+        ],
+        "summary": "List Security Events",
+        "description": "أحداث أمنية حقيقية ناتجة عن إجراءات الخدمة + إحصاءات مجمّعة.",
+        "operationId": "list_security_events_api_v1_security_events_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/security/rotate-ip": {
+      "post": {
+        "tags": [
+          "Proxies & Security"
+        ],
+        "summary": "Rotate Ip Node",
+        "description": "Acquires the next rotated proxy node from the round-robin gateway.",
+        "operationId": "rotate_ip_node_api_v1_security_rotate_ip_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/accounts/link": {
+      "post": {
+        "tags": [
+          "Account Management"
+        ],
+        "summary": "Link Account",
+        "description": "يربط حسابًا جديدًا بعقدة بروكسي فعلية ويخزّنه في سجل الخدمة.",
+        "operationId": "link_account_api_v1_accounts_link_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountLinkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/accounts/": {
+      "get": {
+        "tags": [
+          "Account Management"
+        ],
+        "summary": "List Accounts",
+        "description": "قائمة الحسابات المُدارة + إحصاءات مجمّعة من الحالة الحقيقية.",
+        "operationId": "list_accounts_api_v1_accounts__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Account Management"
+        ],
+        "summary": "Link Account",
+        "description": "يربط حسابًا جديدًا بعقدة بروكسي فعلية ويخزّنه في سجل الخدمة.",
+        "operationId": "link_account_api_v1_accounts__post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountLinkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/accounts/{account_id}": {
+      "get": {
+        "tags": [
+          "Account Management"
+        ],
+        "summary": "Get Account",
+        "operationId": "get_account_api_v1_accounts__account_id__get",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Account Management"
+        ],
+        "summary": "Delete Account",
+        "operationId": "delete_account_api_v1_accounts__account_id__delete",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/accounts/{account_id}/check": {
+      "post": {
+        "tags": [
+          "Account Management"
+        ],
+        "summary": "Check Account",
+        "description": "فحص صلاحية حقيقي: وجود العقدة وحالتها وزمن استجابتها وحالة 2FA.",
+        "operationId": "check_account_api_v1_accounts__account_id__check_post",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/accounts/{account_id}/totp": {
+      "get": {
+        "tags": [
+          "Account Management"
+        ],
+        "summary": "Account Totp",
+        "description": "رمز TOTP لحظي (RFC 6238) للحساب — يُحتسب من المفتاح المخزّن.",
+        "operationId": "account_totp_api_v1_accounts__account_id__totp_get",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/security/proxies/{proxy_id}/rotate": {
+      "post": {
+        "tags": [
+          "Proxies & Security"
+        ],
+        "summary": "Rotate Specific Proxy",
+        "description": "تدوير عقدة محددة: يغيّر عنوان IP الفعلي في مجمع العقد ويزيد العدّاد.",
+        "operationId": "rotate_specific_proxy_api_v1_security_proxies__proxy_id__rotate_post",
+        "parameters": [
+          {
+            "name": "proxy_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Proxy Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/security/totp/generate": {
+      "post": {
+        "tags": [
+          "Security & Auth"
+        ],
+        "summary": "Generate Totp Code",
+        "description": "Generates standard RFC 6238 TOTP codes for automated two-factor verification.",
+        "operationId": "generate_totp_code_api_v1_security_totp_generate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TOTPVerifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AccountLinkRequest": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "account_identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Identifier"
+          },
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Username"
+          },
+          "phone_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone Number"
+          },
+          "totp_secret": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Totp Secret"
+          },
+          "proxy_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proxy Id"
+          },
+          "assigned_proxy_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned Proxy Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform"
+        ],
+        "title": "AccountLinkRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ProxyHealthResponse": {
+        "properties": {
+          "total_nodes": {
+            "type": "integer",
+            "title": "Total Nodes"
+          },
+          "active_nodes": {
+            "type": "integer",
+            "title": "Active Nodes"
+          },
+          "average_ping_ms": {
+            "type": "number",
+            "title": "Average Ping Ms"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/ProxyNode"
+            },
+            "type": "array",
+            "title": "Nodes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_nodes",
+          "active_nodes",
+          "average_ping_ms",
+          "nodes"
+        ],
+        "title": "ProxyHealthResponse"
+      },
+      "ProxyNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "ip": {
+            "type": "string",
+            "title": "Ip"
+          },
+          "port": {
+            "type": "integer",
+            "title": "Port"
+          },
+          "protocol": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProxyProtocol"
+              }
+            ],
+            "default": "SOCKS5"
+          },
+          "country_code": {
+            "type": "string",
+            "title": "Country Code",
+            "default": "SA"
+          },
+          "city": {
+            "type": "string",
+            "title": "City",
+            "default": "Riyadh"
+          },
+          "isp": {
+            "type": "string",
+            "title": "Isp",
+            "default": "STC"
+          },
+          "ping_ms": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Ping Ms",
+            "default": 28
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProxyStatus"
+              }
+            ],
+            "default": "active"
+          },
+          "total_rotations": {
+            "type": "integer",
+            "title": "Total Rotations",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "ip",
+          "port"
+        ],
+        "title": "ProxyNode"
+      },
+      "ProxyProtocol": {
+        "type": "string",
+        "enum": [
+          "HTTP",
+          "HTTPS",
+          "SOCKS5"
+        ],
+        "title": "ProxyProtocol"
+      },
+      "ProxyStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "resting",
+          "dead"
+        ],
+        "title": "ProxyStatus"
+      },
+      "TOTPVerifyRequest": {
+        "properties": {
+          "totp_secret": {
+            "type": "string",
+            "title": "Totp Secret"
+          }
+        },
+        "type": "object",
+        "required": [
+          "totp_secret"
+        ],
+        "title": "TOTPVerifyRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "opaque",
+        "description": "Set NEXUS_API_TOKEN on the service and send it as 'Authorization: Bearer <token>'."
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8001"
+    }
+  ]
+}

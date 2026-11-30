@@ -1,0 +1,584 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Nexus Distributed Scraping & Extraction Engine",
+    "description": "Microservice managing asynchronous scraping queues, Redis task pipelines, and lead export formats (Excel/VCF)",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Ops"
+        ],
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scraper/b2b/start": {
+      "post": {
+        "tags": [
+          "Scraping Engine"
+        ],
+        "summary": "Start B2B Scraping Job",
+        "description": "Submits a new scraping request to the Celery/Redis distributed queue.",
+        "operationId": "start_b2b_scraping_job_api_v1_scraper_b2b_start_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScraperJobRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/tasks/{task_id}/status": {
+      "get": {
+        "tags": [
+          "Task Queue & Control"
+        ],
+        "summary": "Get Task Status",
+        "description": "Queries the live state, progress, and speed metrics of a running or queued task.",
+        "operationId": "get_task_status_api_v1_tasks__task_id__status_get",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Task Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/tasks": {
+      "get": {
+        "tags": [
+          "Task Queue & Control"
+        ],
+        "summary": "List Tasks",
+        "description": "يسرد كل المهام المعروفة (الأحدث أولًا) مع إحصاءات مجمّعة للوحة القيادة.\n\nملاحظة: الحالة تُقرأ من Redis عند توفره، وإلا من الذاكرة المحلية للعملية.",
+        "operationId": "list_tasks_api_v1_tasks_get",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "تصفية بالحالة: running/paused/completed/failed",
+              "title": "Status"
+            },
+            "description": "تصفية بالحالة: running/paused/completed/failed"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/tasks/{task_id}/pause": {
+      "post": {
+        "tags": [
+          "Task Queue & Control"
+        ],
+        "summary": "Pause Task",
+        "description": "Pauses a running scraping task.",
+        "operationId": "pause_task_api_v1_tasks__task_id__pause_post",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Task Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/tasks/{task_id}/resume": {
+      "post": {
+        "tags": [
+          "Task Queue & Control"
+        ],
+        "summary": "Resume Task",
+        "description": "Resumes a paused scraping task.",
+        "operationId": "resume_task_api_v1_tasks__task_id__resume_post",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Task Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/tasks/{task_id}/boost": {
+      "post": {
+        "tags": [
+          "Task Queue & Control"
+        ],
+        "summary": "Boost Task Turbo Mode",
+        "description": "Activates Turbo Mode by allocating more proxy nodes and increasing concurrency.",
+        "operationId": "boost_task_turbo_mode_api_v1_tasks__task_id__boost_post",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Task Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/scraper/b2b/results": {
+      "get": {
+        "tags": [
+          "Data Export"
+        ],
+        "summary": "Export Leads",
+        "description": "Streams and exports scraped leads formatted for Excel, CSV, CRM or Phone Contacts (vCard 3.0).",
+        "operationId": "export_leads_api_v1_scraper_b2b_results_get",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional task_id to filter results",
+              "title": "Task Id"
+            },
+            "description": "Optional task_id to filter results"
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "xlsx",
+                "csv",
+                "vcf",
+                "json"
+              ],
+              "default": "xlsx",
+              "title": "Format"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ScraperJobRequest": {
+        "properties": {
+          "platform": {
+            "$ref": "#/components/schemas/TargetPlatform"
+          },
+          "keywords": {
+            "type": "string",
+            "title": "Keywords",
+            "example": "مقاولات وبناء"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country",
+            "default": "SA"
+          },
+          "city": {
+            "type": "string",
+            "title": "City",
+            "default": "الرياض",
+            "example": "الرياض"
+          },
+          "district": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District",
+            "default": "الملقا"
+          },
+          "target_count": {
+            "type": "integer",
+            "maximum": 50000.0,
+            "minimum": 10.0,
+            "title": "Target Count",
+            "default": 500
+          },
+          "filters": {
+            "type": "object",
+            "title": "Filters"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "keywords"
+        ],
+        "title": "ScraperJobRequest"
+      },
+      "TargetPlatform": {
+        "type": "string",
+        "enum": [
+          "google_maps",
+          "haraj",
+          "aqar_city",
+          "facebook_ads",
+          "sanadak",
+          "property_finder"
+        ],
+        "title": "TargetPlatform"
+      },
+      "TaskStatusResponse": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "title": "Task Id"
+          },
+          "task_code": {
+            "type": "string",
+            "title": "Task Code"
+          },
+          "platform": {
+            "$ref": "#/components/schemas/TargetPlatform"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "target_count": {
+            "type": "integer",
+            "title": "Target Count"
+          },
+          "processed_count": {
+            "type": "integer",
+            "title": "Processed Count"
+          },
+          "successful_count": {
+            "type": "integer",
+            "title": "Successful Count"
+          },
+          "failed_count": {
+            "type": "integer",
+            "title": "Failed Count"
+          },
+          "speed_per_minute": {
+            "type": "integer",
+            "title": "Speed Per Minute"
+          },
+          "progress_percentage": {
+            "type": "number",
+            "title": "Progress Percentage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "task_id",
+          "task_code",
+          "platform",
+          "status",
+          "target_count",
+          "processed_count",
+          "successful_count",
+          "failed_count",
+          "speed_per_minute",
+          "progress_percentage"
+        ],
+        "title": "TaskStatusResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "opaque",
+        "description": "Set NEXUS_API_TOKEN on the service and send it as 'Authorization: Bearer <token>'."
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8002"
+    }
+  ]
+}

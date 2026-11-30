@@ -1,0 +1,167 @@
+# التشغيل من جذر المشروع:
+#   docker compose --env-file .env -f deploy/docker-compose.yml up -d --build
+# لإظهار منافذ الخدمات لفحص الصحة محلياً أضف: -f deploy/docker-compose.dev.yml
+# المتغيّرات كلها لها قيم افتراضية، لكن انسخ .env.example إلى .env قبل الإنتاج.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nexus_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_in_production}
+      POSTGRES_DB: ${POSTGRES_DB:-nexus_lead_suite}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../database/init_db.sql:/docker-entrypoint-initdb.d/init_db.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-nexus_lead_suite}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  redis:
+    image: redis:7-alpine
+    container_name: nexus_redis
+    restart: always
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  anti_ban_gateway:
+    build:
+      context: ../backend/services/anti_ban_gateway
+    container_name: nexus_anti_ban
+    restart: always
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-change_me_in_production}@postgres:5432/${POSTGRES_DB:-nexus_lead_suite}
+      - REDIS_URL=redis://redis:6379/0
+      - NEXUS_API_TOKEN=${NEXUS_API_TOKEN:-}
+    volumes:
+      - anti_ban_state:/app/.state
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3).read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  scraping_queues:
+    build:
+      context: ../backend/services/scraping_queues
+    container_name: nexus_scraping
+    restart: always
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-change_me_in_production}@postgres:5432/${POSTGRES_DB:-nexus_lead_suite}
+      - REDIS_URL=redis://redis:6379/0
+      - NEXUS_API_TOKEN=${NEXUS_API_TOKEN:-}
+    volumes:
+      - scraping_state:/app/.state
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=3).read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  whatsapp_dispatcher:
+    build:
+      context: ../backend/services/whatsapp_dispatcher
+    container_name: nexus_whatsapp
+    restart: always
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-change_me_in_production}@postgres:5432/${POSTGRES_DB:-nexus_lead_suite}
+      - REDIS_URL=redis://redis:6379/0
+      - NEXUS_API_TOKEN=${NEXUS_API_TOKEN:-}
+    volumes:
+      - whatsapp_state:/app/.state
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/health', timeout=3).read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  backup_dr:
+    build:
+      context: ../backend/services/backup_dr
+    container_name: nexus_backup_dr
+    restart: always
+    environment:
+      - BACKUP_DIR=/data/backups
+      - NEXUS_API_TOKEN=${NEXUS_API_TOKEN:-}
+      - BACKUP_QUOTA_GB=${BACKUP_QUOTA_GB:-100}
+      - BACKUP_RETENTION_DAYS=${BACKUP_RETENTION_DAYS:-60}
+      - SCRAPING_URL=http://scraping_queues:8002
+      - WHATSAPP_URL=http://whatsapp_dispatcher:8003
+      - S3_BUCKET=${S3_BUCKET:-}
+      - R2_BUCKET=${R2_BUCKET:-}
+      - NEXUS_ROOT=/nexus
+    volumes:
+      - backup_data:/data/backups
+      # مصادر المشروع تُقرأ فقط لالتقاط النسخة؛ الاستعادة تتم في /data/backups/_sandbox
+      - ../:/nexus:ro
+    depends_on:
+      scraping_queues:
+        condition: service_healthy
+      whatsapp_dispatcher:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8004/health', timeout=3).read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  nginx:
+    image: nginx:alpine
+    container_name: nexus_nginx
+    restart: always
+    ports:
+      - "${NGINX_HTTP_PORT:-80}:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../frontend:/usr/share/nginx/html:ro
+    depends_on:
+      anti_ban_gateway:
+        condition: service_healthy
+      scraping_queues:
+        condition: service_healthy
+      whatsapp_dispatcher:
+        condition: service_healthy
+      backup_dr:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  redis_data:
+  backup_data:
+  anti_ban_state:
+  scraping_state:
+  whatsapp_state:

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar" data-nexus-bound="true"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;font-family:'Cairo',sans-serif;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0.75rem);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-lowest": "#0a0e18", "secondary-container": "#03b5d3", "on-secondary": "#003640", "background": "#0f131d", "primary-container": "#8083ff", "tertiary": "#4edea3", "surface-dim": "#0f131d", "secondary": "#4cd7f6", "on-surface-variant": "#c7c4d7", "primary-fixed": "#e1e0ff", "on-error": "#690005", "on-primary-fixed-variant": "#2f2ebe", "secondary-fixed-dim": "#4cd7f6", "surface": "#0f131d", "on-tertiary": "#003824", "inverse-surface": "#dfe2f1", "primary": "#c0c1ff", "on-secondary-container": "#00424e", "on-primary-container": "#0d0096", "inverse-on-surface": "#2c303b", "on-tertiary-container": "#000703", "on-secondary-fixed": "#001f26", "error-container": "#93000a", "surface-container-high": "#262a35", "on-tertiary-fixed-variant": "#005236", "surface-container": "#1c1f2a", "on-tertiary-fixed": "#002113", "error": "#ffb4ab", "tertiary-fixed-dim": "#4edea3", "surface-variant": "#313540", "on-surface": "#dfe2f1", "outline-variant": "#464554", "on-secondary-fixed-variant": "#004e5c", "inverse-primary": "#494bd6", "surface-tint": "#c0c1ff", "surface-container-low": "#171b26", "on-background": "#dfe2f1", "on-primary-fixed": "#07006c", "on-error-container": "#ffdad6", "outline": "#908fa0", "surface-container-highest": "#313540", "primary-fixed-dim": "#c0c1ff", "on-primary": "#1000a9", "surface-bright": "#353944", "secondary-fixed": "#acedff", "tertiary-fixed": "#6ffbbe", "tertiary-container": "#00885d" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1rem", "margin-tablet": "1.5rem", "space-sm": "0.5rem", "gutter": "0.75rem", "margin": "1rem", "space-md": "0.75rem", "space-xl": "1.5rem", "space-xs": "0.25rem", "gutter-tablet": "1rem" }, "fontFamily": { "headline-xl": ["Space Grotesk"], "label-sm": ["Inter"], "headline-md": ["Space Grotesk"], "label-md": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "body-lg": ["Inter"], "metric-num": ["JetBrains Mono"], "title-sm": ["Inter"], "headline-xl-mobile": ["Space Grotesk"], "code-sm": ["JetBrains Mono"], "headline-lg": ["Space Grotesk"] }, "fontSize": { "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "metric-num": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "title-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-xl-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "code-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface flex flex-col min-h-screen selection:bg-secondary-container selection:text-on-secondary"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)] pt-safe"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="Mega Marketing Suite Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4sl8RPgfshpmRZanyjp61QZp1ogqgHBfUbnvFlGTwj2WVi4JXpcXf0yStQSdTzzi-NAoepgZFJUsk3lRZO7xaAIwFzIypiTTgCpmz6zfw2Gmn0D5tN2ZwuwPVfkKYJhGdww-dz0KVfWLemJjSff-sZV1aBCdS_VoSx1yXt4Aq0iy0Sq1_6MHek8PGVcdNvrkJGcxjGFuGiy18wtyoh6RLeISSNbT8AsSNgDsqIC3m"/><div class="flex flex-col min-w-0"><span class="text-xs font-bold text-on-surface truncate leading-tight tracking-tight">نكسس برو | تسويق وأتمتة</span><div class="flex items-center gap-1.5 mt-0.5"><span class="flex h-2 w-2 relative shrink-0"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span><span class="text-[10px] text-tertiary font-mono tracking-tight">البروكسي نشط 🟢</span></div></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-high/40 transition-colors relative"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(76,215,246,0.6)]"></span></button><div class="flex items-center p-0.5 rounded-full ring-1 ring-outline-variant/30"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmxKJnKBXZpx_jvfLsDBw7kxA9c9FeqGEvdgfiiWYDiollyZMoMtIvgU56gMS12ZnaEwWXV6rGb34hjs07VK1uXPRm7U4faTkMzOnYeZ_EQRXksyWZIlDTMJrw3GJUtTDuyBojaQ56qr4pNGRR6EhWY5Wni7GKvEVyUI2JJOTX_7l0YAWe4nJLFGwKkidKW1Or-yZrl2EYsb6GHASzQxrSQJLnChuic3qC-sMkDZPL"/></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 bg-surface min-h-screen"><div class="flex flex-col w-full px-space-md py-space-sm gap-space-lg">
+<!-- Overview Header & System Stat -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="p-1 rounded bg-secondary/10 text-secondary">
+<span class="material-symbols-outlined text-[18px]">travel_explore</span>
+</span>
+<span class="font-headline-md text-headline-md text-on-surface">استخراج بيانات الشركات B2B</span>
+</div>
+<div class="flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-tertiary/10 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-code-sm text-code-sm">28 مصدر نشط</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">استخراج فوري ومباشر لبيانات المنشآت وصناع القرار عبر أقوى الأدلة والمنصات الإقليمية بدقة تحقق فائقة.</p>
+</div>
+<!-- Source Platform Carousel / Chips Grid -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">قنوات وأدلة السحب المتاحة</span>
+<span class="font-label-sm text-label-sm text-secondary cursor-pointer hover:underline">عرض الكل (28)</span>
+</div>
+<div class="flex gap-space-xs overflow-x-auto pb-1 -mx-space-md px-space-md scrollbar-none">
+<!-- Google Maps (Active) -->
+<button class="flex items-center gap-space-xs shrink-0 px-space-md py-space-xs rounded-xl bg-secondary-container/20 text-secondary shadow-[0_0_12px_rgba(76,215,246,0.15)] transition-all">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">pin_drop</span>
+<span class="font-label-md text-label-md">خرائط جوجل</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</button>
+<!-- Haraj & Aqar City -->
+<button class="flex items-center gap-space-xs shrink-0 px-space-md py-space-xs rounded-xl bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-[18px]">real_estate_agent</span>
+<span class="font-label-md text-label-md">حراج &amp; عقار سيتي</span>
+</button>
+<!-- Property Finder / Bayut -->
+<button class="flex items-center gap-space-xs shrink-0 px-space-md py-space-xs rounded-xl bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-[18px]">apartment</span>
+<span class="font-label-md text-label-md">بروبرتي فايندر وبيوت</span>
+</button>
+<!-- OLX / OpenSooq -->
+<button class="flex items-center gap-space-xs shrink-0 px-space-md py-space-xs rounded-xl bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-[18px]">storefront</span>
+<span class="font-label-md text-label-md">دوبيزل والسوق المفتوح</span>
+</button>
+<!-- Yellow Pages & Commercial Registry -->
+<button class="flex items-center gap-space-xs shrink-0 px-space-md py-space-xs rounded-xl bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span class="font-label-md text-label-md">الصفحات الصفراء</span>
+</button>
+<!-- Altibbi & Medical -->
+<button class="flex items-center gap-space-xs shrink-0 px-space-md py-space-xs rounded-xl bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-[18px]">medical_services</span>
+<span class="font-label-md text-label-md">الطبي وكشوفات</span>
+</button>
+<!-- Maroof / Sandak -->
+<button class="flex items-center gap-space-xs shrink-0 px-space-md py-space-xs rounded-xl bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-md text-label-md">منصة معروف وسندك</span>
+</button>
+</div>
+</div>
+<!-- Search & Target Filters Card -->
+<div class="flex flex-col p-space-md rounded-2xl bg-surface-container shadow-md gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+<span class="font-title-sm text-title-sm text-on-surface">إعدادات محرك الاستخراج</span>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-lowest font-code-sm text-code-sm text-primary">v4.8 Turbo</span>
+</div>
+<!-- Keyword & Location Inputs -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">الكلمة المفتاحية أو نوع النشاط التجاري</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute right-3 text-outline text-[18px] pointer-events-none">business</span>
+<input class="w-full h-11 pr-10 pl-16 rounded-xl bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-secondary" type="text" id="b2b-query" value="شركات مقاولات واستشارات هندسية"/>
+<span class="absolute left-2.5 font-code-sm text-code-sm text-outline-variant bg-surface-container-high px-1.5 py-0.5 rounded">QUERY</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">النطاق الجغرافي والمدينة</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute right-3 text-outline text-[18px] pointer-events-none">location_on</span>
+<input class="w-full h-11 pr-10 pl-20 rounded-xl bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-secondary" type="text" id="b2b-location" value="المملكة العربية السعودية - الرياض"/>
+<span class="absolute left-2.5 font-code-sm text-code-sm text-tertiary bg-tertiary/10 px-1.5 py-0.5 rounded">GPS_ACTIVE</span>
+</div>
+</div>
+</div>
+<!-- Advanced Checkbox Filter Matrix -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">معايير التحقق والفرز الذكي:</span>
+<div class="grid grid-cols-2 gap-space-xs">
+<label class="flex items-center gap-space-xs p-2 rounded-xl bg-surface-container-low cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-secondary focus:ring-0 focus:ring-offset-0 bg-surface-container-highest cursor-pointer" type="checkbox"/>
+<span class="font-label-md text-label-md text-on-surface">هواتف موثقة 📞</span>
+</label>
+<label class="flex items-center gap-space-xs p-2 rounded-xl bg-surface-container-low cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-secondary focus:ring-0 focus:ring-offset-0 bg-surface-container-highest cursor-pointer" type="checkbox"/>
+<span class="font-label-md text-label-md text-on-surface">إيميل رسمي ✉️</span>
+</label>
+<label class="flex items-center gap-space-xs p-2 rounded-xl bg-surface-container-low cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-secondary focus:ring-0 focus:ring-offset-0 bg-surface-container-highest cursor-pointer" type="checkbox"/>
+<span class="font-label-md text-label-md text-on-surface">تقييم 4.0+ ⭐</span>
+</label>
+<label class="flex items-center gap-space-xs p-2 rounded-xl bg-surface-container-low cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-secondary focus:ring-0 focus:ring-offset-0 bg-surface-container-highest cursor-pointer" type="checkbox"/>
+<span class="font-label-md text-label-md text-on-surface">الموقع والمجال 🌐</span>
+</label>
+</div>
+</div>
+<!-- Primary Action Trigger -->
+<button id="b2b-start" class="relative w-full h-12 flex items-center justify-center gap-space-xs rounded-xl bg-primary-container text-on-primary-container font-title-sm text-title-sm shadow-[0_0_20px_rgba(128,131,255,0.3)] hover:brightness-110 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+<span>تشغيل محرك السحب B2B (الوضع التوربيني)</span>
+</button>
+</div>
+<!-- Telemetry Bar / Scrape Progress Counter -->
+<div class="flex items-center justify-between p-space-md rounded-2xl bg-surface-container-low">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-secondary/15 text-secondary shrink-0">
+<span class="material-symbols-outlined text-[20px] animate-spin">sync</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-sm text-title-sm text-on-surface" id="b2b-status">بيانات متدفقة آنياً</span>
+<span class="font-code-sm text-code-sm text-tertiary">سحب مباشر</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate" id="b2b-telemetry">تم استخراج 1,280 شركة (98% اكتمال وتوثيق)</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-1">
+<span class="font-metric-num text-metric-num text-secondary">1,280</span>
+<span class="font-code-sm text-code-sm text-tertiary">98.4% دقة</span>
+</div>
+</div>
+<!-- Real-time Live Scraped Results Feed -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-md text-headline-md text-on-surface">النتائج الجاهزة للتصدير</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">فرز: الأحدث أولاً</span>
+</div>
+<!-- Result Card 1: Emaar Al-Khaleej -->
+<div class="flex flex-col p-space-md rounded-2xl bg-surface-container gap-space-sm shadow-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary font-headline-md shrink-0">
+<span class="material-symbols-outlined">corporate_fare</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-title-sm text-title-sm text-on-surface truncate">شركة إعمار الخليج للاستشارات</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary/10 font-label-sm text-label-sm text-tertiary">متحقق ✅</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">الرياض، حي الملز • خرائط جوجل</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-highest px-2 py-0.5 rounded-full shrink-0">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-code-sm text-code-sm text-on-surface">4.9</span>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-1.5 pt-1 text-on-surface-variant font-code-sm text-code-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary">call</span>
+<span class="text-on-surface select-all" dir="ltr">+966 50 341 8892</span>
+<span class="px-1.5 py-0.2 rounded bg-tertiary/10 text-[10px] text-tertiary">واتساب متاح</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">mail</span>
+<span class="text-on-surface select-all" dir="ltr">info@emaar-khaleej.sa</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">language</span>
+<span class="text-on-surface" dir="ltr">https://emaar-khaleej.sa</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs mt-1 bg-surface-container-low p-2 rounded-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant">النشاط: مقاولات عامة وتصميم معماري</span>
+<button class="flex items-center gap-1 text-secondary font-label-md text-label-md hover:underline">
+<span class="material-symbols-outlined text-[16px]">send_to_mobile</span>
+<span>مراسلة فورية</span>
+</button>
+</div>
+</div>
+<!-- Result Card 2: Najd Real Estate -->
+<div class="flex flex-col p-space-md rounded-2xl bg-surface-container gap-space-sm shadow-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-secondary font-headline-md shrink-0">
+<span class="material-symbols-outlined">domain</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-title-sm text-title-sm text-on-surface truncate">مجموعة نجد العقارية</span>
+<span class="px-1.5 py-0.5 rounded bg-secondary-container/20 font-label-sm text-label-sm text-secondary">معتمد معروف 🎖️</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">جدة، حي الروضة • حراج &amp; عقار سيتي</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-highest px-2 py-0.5 rounded-full shrink-0">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-code-sm text-code-sm text-on-surface">5.0</span>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-1.5 pt-1 text-on-surface-variant font-code-sm text-code-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary">call</span>
+<span class="text-on-surface select-all" dir="ltr">+966 55 982 1104</span>
+<span class="px-1.5 py-0.2 rounded bg-tertiary/10 text-[10px] text-tertiary">مفعل CRM</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">mail</span>
+<span class="text-on-surface select-all" dir="ltr">sales@najd-realty.com</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs mt-1 bg-surface-container-low p-2 rounded-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant">النشاط: تطوير عقاري وتسويق أراضي</span>
+<button class="flex items-center gap-1 text-secondary font-label-md text-label-md hover:underline">
+<span class="material-symbols-outlined text-[16px]">send_to_mobile</span>
+<span>مراسلة فورية</span>
+</button>
+</div>
+</div>
+<!-- Result Card 3: Specialized Medical Center -->
+<div class="flex flex-col p-space-md rounded-2xl bg-surface-container gap-space-sm shadow-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-tertiary font-headline-md shrink-0">
+<span class="material-symbols-outlined">local_hospital</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-title-sm text-title-sm text-on-surface truncate">المركز الطبي التخصصي</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary/10 font-label-sm text-label-sm text-tertiary">مستشفى معتمد</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">دبي، شارع الشيخ زايد • منصة الطبي</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-highest px-2 py-0.5 rounded-full shrink-0">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-code-sm text-code-sm text-on-surface">4.8</span>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-1.5 pt-1 text-on-surface-variant font-code-sm text-code-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary">call</span>
+<span class="text-on-surface select-all" dir="ltr">+971 4 338 9011</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">language</span>
+<span class="text-on-surface select-all" dir="ltr">https://dr-clinic.ae</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs mt-1 bg-surface-container-low p-2 rounded-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant">النشاط: عيادات تخصصية وجراحة يومية</span>
+<button class="flex items-center gap-1 text-secondary font-label-md text-label-md hover:underline">
+<span class="material-symbols-outlined text-[16px]">send_to_mobile</span>
+<span>مراسلة فورية</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Sticky Multi-format Export & Action Dock -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">تصدير الدفعة المستخرجة كملف بيانات:</span>
+<span class="font-code-sm text-code-sm text-secondary">1,280 جهة عمل</span>
+</div>
+<!-- Export Actions Grid -->
+<div class="grid grid-cols-2 gap-space-xs">
+<!-- Excel (.xlsx) -->
+<button class="flex items-center justify-center gap-space-xs h-11 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors">
+<span class="material-symbols-outlined text-tertiary text-[18px]">table_view</span>
+<span class="font-label-md text-label-md">تصدير Excel (.xlsx)</span>
+</button>
+<!-- CSV File -->
+<button class="flex items-center justify-center gap-space-xs h-11 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors">
+<span class="material-symbols-outlined text-secondary text-[18px]">data_object</span>
+<span class="font-label-md text-label-md">تصدير ملف CSV</span>
+</button>
+<!-- VCard Contact Card -->
+<button class="flex items-center justify-center gap-space-xs h-11 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors">
+<span class="material-symbols-outlined text-primary text-[18px]">contacts</span>
+<span class="font-label-md text-label-md">حفظ جهات اتصال (VCF)</span>
+</button>
+<!-- Push to WhatsApp Pipeline -->
+<button class="flex items-center justify-center gap-space-xs h-11 rounded-xl bg-surface-container-high hover:bg-surface-bright text-tertiary transition-colors">
+<span class="material-symbols-outlined text-tertiary text-[18px]">chat</span>
+<span class="font-label-md text-label-md">إرسال لحملات الواتساب</span>
+</button>
+</div>
+</div>
+<!-- Micro-interaction script for visual delight on click -->
+<script>
+    document.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        this.classList.add('scale-95');
+        setTimeout(() => this.classList.remove('scale-95'), 120);
+      });
+    });
+
+    // -----------------------------------------------------------------
+    // ربط محرك السحب الحقيقي — http://<host>:8002
+    // -----------------------------------------------------------------
+    const B2B_HOST = (location.protocol === 'file:' ? '127.0.0.1' : location.hostname) || '127.0.0.1';
+    const B2B_API = `http://${B2B_HOST}:8002`;
+
+    const startBtn = document.getElementById('b2b-start');
+    const statusEl = document.getElementById('b2b-status');
+    const telemetryEl = document.getElementById('b2b-telemetry');
+    const queryEl = document.getElementById('b2b-query');
+    const locationEl = document.getElementById('b2b-location');
+
+    let currentTaskId = null;
+    let pollTimer = null;
+    let exportUrl = null;
+    const nf = new Intl.NumberFormat('en-US');
+
+    function setStatus(title, sub) {
+      if (statusEl) statusEl.textContent = title;
+      if (telemetryEl && sub) telemetryEl.textContent = sub;
+    }
+
+    function parseCity() {
+      const raw = (locationEl && locationEl.value) || '';
+      const parts = raw.split('-');
+      return (parts[parts.length - 1] || 'الرياض').trim();
+    }
+
+    function renderTask(t) {
+      const pct = Math.min(100, Math.round(t.progress_percentage || 0));
+      setStatus(
+        t.status === 'completed' ? 'اكتمل السحب' : 'بيانات متدفقة آنياً',
+        `تم استخراج ${nf.format(t.processed_count || 0)} من ${nf.format(t.target_count || 0)} شركة (${pct}% اكتمال)`
+      );
+    }
+
+    function showExport() {
+      startBtn.dataset.mode = 'export';
+      startBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">download</span><span>تحميل النتائج (XLSX)</span>';
+    }
+
+    function resetButton() {
+      startBtn.dataset.mode = 'run';
+      startBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">bolt</span><span>تشغيل محرك السحب B2B (الوضع التوربيني)</span>';
+    }
+
+    async function pollTask() {
+      if (!currentTaskId) return;
+      try {
+        const res = await fetch(`${B2B_API}/api/v1/tasks/${currentTaskId}/status`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const t = await res.json();
+        renderTask(t);
+
+        if (t.status === 'completed' || t.status === 'failed') {
+          clearInterval(pollTimer);
+          pollTimer = null;
+          if (t.status === 'completed') {
+            exportUrl = `${B2B_API}/api/v1/scraper/b2b/results?task_id=${encodeURIComponent(currentTaskId)}`;
+            showExport();
+          } else {
+            setStatus('فشل السحب', 'راجع سجلات الخدمة :8002');
+          }
+        }
+      } catch (e) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+        setStatus('خطأ في المتابعة', e.message);
+      }
+    }
+
+    async function startB2B() {
+      const payload = {
+        platform: 'google_maps',
+        keywords: (queryEl && queryEl.value.trim()) || 'مقاولات',
+        country: 'SA',
+        city: parseCity(),
+        target_count: 500,
+        filters: {
+          require_phone: true,
+          min_rating: 4.0,
+          filter_whatsapp_business: true,
+          turbo_mode: true
+        }
+      };
+
+      startBtn.disabled = true;
+      resetButton();
+      setStatus('جارِ تشغيل المحرك…', 'إرسال المهمة إلى طابور السحب');
+
+      try {
+        const res = await fetch(`${B2B_API}/api/v1/scraper/b2b/start`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          const detail = await res.text();
+          throw new Error(detail || `HTTP ${res.status}`);
+        }
+        const t = await res.json();
+        currentTaskId = t.task_id;
+        renderTask(t);
+
+        clearInterval(pollTimer);
+        pollTimer = setInterval(pollTask, 2000);
+      } catch (e) {
+        setStatus('تعذّر بدء السحب', 'تأكد أن خدمة :8002 تعمل');
+        console.error('[b2b] start failed:', e);
+      } finally {
+        startBtn.disabled = false;
+      }
+    }
+
+    if (startBtn) {
+      startBtn.addEventListener('click', function () {
+        if (this.dataset.mode === 'export' && exportUrl) {
+          window.location.href = exportUrl;
+          return;
+        }
+        startB2B();
+      });
+    }
+  </script>
+</div></main><nav class="fixed bottom-3 inset-x-3 max-w-lg mx-auto z-50 rounded-2xl bg-surface-container-lowest/85 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.6)] ring-1 ring-white/10 pb-safe" data-active-classes="text-secondary bg-surface-container-high/60 shadow-[0_0_16px_rgba(76,215,246,0.25)]"><div class="flex justify-between items-center h-16 px-space-xs"><a class="flex-1 flex flex-col items-center justify-center gap-1 h-12 rounded-xl text-on-surface-variant hover:text-on-surface transition-all duration-200 group" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[22px] transition-transform group-hover:scale-110">dashboard</span><span class="text-[10px] font-bold tracking-tight">الرئيسية</span></a><a class="flex-1 flex flex-col items-center justify-center gap-1 h-12 rounded-xl text-on-surface-variant hover:text-on-surface transition-all duration-200 group" data-path="social-tools" href="#"><span class="material-symbols-outlined text-[22px] transition-transform group-hover:scale-110">share</span><span class="text-[10px] font-bold tracking-tight">أدوات السوشيال</span></a><a aria-current="page" class="flex-1 flex flex-col items-center justify-center gap-1 h-12 rounded-xl transition-all duration-200 group text-secondary bg-surface-container-high/60 shadow-[0_0_16px_rgba(76,215,246,0.25)]" data-path="b2b-leads" href="#"><span class="material-symbols-outlined text-[22px] transition-transform group-hover:scale-110">database</span><span class="text-[10px] font-bold tracking-tight">بيانات B2B</span></a><a class="flex-1 flex flex-col items-center justify-center gap-1 h-12 rounded-xl text-on-surface-variant hover:text-on-surface transition-all duration-200 group" data-path="automation" href="#"><span class="material-symbols-outlined text-[22px] transition-transform group-hover:scale-110">precision_manufacturing</span><span class="text-[10px] font-bold tracking-tight">الأتمتة والمزرعة</span></a></div></nav>
+  <!-- nexus-live-badge-injected -->
+  <script src="../client-sdk/live-badge.js?v=5" defer></script>
+</body></html>

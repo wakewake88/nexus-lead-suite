@@ -1,0 +1,758 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Nexus WhatsApp & Farm Automation Engine",
+    "description": "Microservice managing WhatsApp campaigns, human-behavior simulation, interaction farm dispatcher, and WebSocket real-time live event streaming",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Ops"
+        ],
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/whatsapp/validate-bulk": {
+      "post": {
+        "tags": [
+          "WhatsApp Validator"
+        ],
+        "summary": "Validate Phone Numbers Bulk",
+        "description": "High-speed phone validator checking WhatsApp registration, account type (Business vs Personal),\nand active status to ensure zero bounce rates before sending.",
+        "operationId": "validate_phone_numbers_bulk_api_v1_whatsapp_validate_bulk_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhoneValidationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PhoneValidationResult"
+                  },
+                  "type": "array",
+                  "title": "Response Validate Phone Numbers Bulk Api V1 Whatsapp Validate Bulk Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/whatsapp/channels": {
+      "get": {
+        "tags": [
+          "WhatsApp Channels"
+        ],
+        "summary": "Get Sending Channels",
+        "description": "Lists the 8 warm sender WhatsApp channels, their health score, and daily throttle usage.",
+        "operationId": "get_sending_channels_api_v1_whatsapp_channels_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/whatsapp/campaigns/send": {
+      "post": {
+        "tags": [
+          "WhatsApp Campaigns"
+        ],
+        "summary": "Create And Dispatch Campaign",
+        "description": "Initializes and triggers an automated broadcast campaign utilizing the 8-channel rotation system\nand human jitter delays to maintain maximum channel health.",
+        "operationId": "create_and_dispatch_campaign_api_v1_whatsapp_campaigns_send_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampaignCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/whatsapp/campaigns": {
+      "get": {
+        "tags": [
+          "WhatsApp Campaigns"
+        ],
+        "summary": "List Campaigns",
+        "description": "قائمة الحملات الحقيقية مع حالتها وتقدّمها وإحصاءات مجمّعة.",
+        "operationId": "list_campaigns_api_v1_whatsapp_campaigns_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/whatsapp/campaigns/{campaign_id}": {
+      "get": {
+        "tags": [
+          "WhatsApp Campaigns"
+        ],
+        "summary": "Get Campaign",
+        "operationId": "get_campaign_api_v1_whatsapp_campaigns__campaign_id__get",
+        "parameters": [
+          {
+            "name": "campaign_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campaign Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/whatsapp/campaigns/{campaign_id}/pause": {
+      "post": {
+        "tags": [
+          "WhatsApp Campaigns"
+        ],
+        "summary": "Pause Campaign",
+        "operationId": "pause_campaign_api_v1_whatsapp_campaigns__campaign_id__pause_post",
+        "parameters": [
+          {
+            "name": "campaign_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campaign Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/whatsapp/campaigns/{campaign_id}/resume": {
+      "post": {
+        "tags": [
+          "WhatsApp Campaigns"
+        ],
+        "summary": "Resume Campaign",
+        "operationId": "resume_campaign_api_v1_whatsapp_campaigns__campaign_id__resume_post",
+        "parameters": [
+          {
+            "name": "campaign_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campaign Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/farm/snatcher/start": {
+      "post": {
+        "tags": [
+          "Farm & AI Spy"
+        ],
+        "summary": "Start Competitor Snatcher",
+        "description": "Deploys automated scraper bot to competitor social pages, snatches high-intent customer leads,\nand bridges them directly into WhatsApp campaigns.",
+        "operationId": "start_competitor_snatcher_api_v1_farm_snatcher_start_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FarmTaskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/farm/tasks": {
+      "get": {
+        "tags": [
+          "Farm & AI Spy"
+        ],
+        "summary": "List Farm Tasks",
+        "description": "مهام الالتقاط الحقيقية مع تقدّمها وقائمة الليدز الملتقطة.",
+        "operationId": "list_farm_tasks_api_v1_farm_tasks_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/farm/tasks/{task_id}": {
+      "get": {
+        "tags": [
+          "Farm & AI Spy"
+        ],
+        "summary": "Get Farm Task",
+        "operationId": "get_farm_task_api_v1_farm_tasks__task_id__get",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Task Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CampaignCreateRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "example": "حملة استهداف شركات المقاولات - الرياض"
+          },
+          "recipients": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Recipients",
+            "example": [
+              {
+                "company": "شركة النماء",
+                "name": "م. فهد العتيبي",
+                "phone": "+966501234567"
+              },
+              {
+                "company": "مجموعة الخليج",
+                "name": "أ. سلطان الدوسري",
+                "phone": "+966559876543"
+              }
+            ]
+          },
+          "message_template": {
+            "type": "string",
+            "title": "Message Template",
+            "example": "السلام عليكم و رحمة الله {الاسم}، تحياتنا لكم في {الشركة}. يسعدنا مشاركتكم أحدث خدماتنا التقنية."
+          },
+          "media_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Media Url",
+            "default": "https://nexus-suite.sa/catalogs/b2b-offer.pdf"
+          },
+          "human_jitter_min_sec": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 5.0,
+            "title": "Human Jitter Min Sec",
+            "default": 15
+          },
+          "human_jitter_max_sec": {
+            "type": "integer",
+            "maximum": 180.0,
+            "minimum": 10.0,
+            "title": "Human Jitter Max Sec",
+            "default": 35
+          },
+          "channels_pool_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channels Pool Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "recipients",
+          "message_template"
+        ],
+        "title": "CampaignCreateRequest"
+      },
+      "FarmActionType": {
+        "type": "string",
+        "enum": [
+          "reel_view",
+          "like",
+          "comment",
+          "follow",
+          "competitor_snatch"
+        ],
+        "title": "FarmActionType"
+      },
+      "FarmPlatform": {
+        "type": "string",
+        "enum": [
+          "facebook",
+          "instagram",
+          "tiktok",
+          "twitter_x",
+          "linkedin"
+        ],
+        "title": "FarmPlatform"
+      },
+      "FarmTaskRequest": {
+        "properties": {
+          "platform": {
+            "$ref": "#/components/schemas/FarmPlatform"
+          },
+          "target_account_or_url": {
+            "type": "string",
+            "title": "Target Account Or Url",
+            "example": "https://instagram.com/competitor_sa"
+          },
+          "action_type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FarmActionType"
+              }
+            ],
+            "default": "competitor_snatch"
+          },
+          "target_count": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 5.0,
+            "title": "Target Count",
+            "default": 50
+          },
+          "keywords_filter": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Keywords Filter"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "target_account_or_url"
+        ],
+        "title": "FarmTaskRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "PhoneValidationRequest": {
+        "properties": {
+          "phone_numbers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Phone Numbers",
+            "example": [
+              "+966501234567",
+              "+966559876543"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "phone_numbers"
+        ],
+        "title": "PhoneValidationRequest"
+      },
+      "PhoneValidationResult": {
+        "properties": {
+          "phone": {
+            "type": "string",
+            "title": "Phone"
+          },
+          "is_valid": {
+            "type": "boolean",
+            "title": "Is Valid"
+          },
+          "whatsapp_exists": {
+            "type": "boolean",
+            "title": "Whatsapp Exists"
+          },
+          "whatsapp_type": {
+            "$ref": "#/components/schemas/WhatsAppType"
+          },
+          "profile_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile Status",
+            "default": "متاح / نشط مؤخراً"
+          },
+          "business_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Name"
+          },
+          "has_catalog": {
+            "type": "boolean",
+            "title": "Has Catalog",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "phone",
+          "is_valid",
+          "whatsapp_exists",
+          "whatsapp_type"
+        ],
+        "title": "PhoneValidationResult"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WhatsAppType": {
+        "type": "string",
+        "enum": [
+          "business",
+          "personal",
+          "not_registered"
+        ],
+        "title": "WhatsAppType"
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "opaque",
+        "description": "Set NEXUS_API_TOKEN on the service and send it as 'Authorization: Bearer <token>'."
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8003"
+    }
+  ]
+}

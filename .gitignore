@@ -1,0 +1,33 @@
+# ---- Python ----
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# ---- Secrets ----
+.env
+.env.local
+
+# ---- Node / frontend tooling ----
+node_modules/
+npm-debug.log*
+
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ---- Runtime output ----
+logs/
+*.log
+backups/
+database/
+deploy/certs/
+.persist_check_snapshot.json
+
+# ---- Local TLS / generated state ----
+*.pem
+*.key
+*.crt
+!deploy/certs/.gitkeep

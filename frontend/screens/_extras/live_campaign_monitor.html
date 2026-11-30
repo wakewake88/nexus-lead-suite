@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html lang="en" data-nexus-bound="true">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+<main class="flex flex-col w-full min-h-screen p-5 gap-4 bg-slate-950 text-slate-100">
+<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 relative overflow-hidden">
+<div class="absolute -top-14 -right-10 w-40 h-40 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex items-start justify-between gap-3 relative z-10">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+<span class="text-xs font-mono tracking-wider text-emerald-400" id="feed-state">CONNECTING…</span>
+</div>
+<h1 class="text-xl font-bold">مراقب الحملات اللحظي</h1>
+<p class="text-sm text-slate-400">أحداث حقيقية من خدمة الواتساب :8003 — لا محاكاة</p>
+</div>
+<div class="text-left shrink-0">
+<div class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-400/15 text-emerald-300 border border-emerald-400/25" id="ws-pill">WS —</div>
+<div class="text-xs font-mono text-slate-400 mt-1" id="rtt">RTT —</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 mt-4 relative z-10">
+<div class="rounded-xl bg-slate-800/70 p-3"><div class="text-xs text-slate-400">قنوات جاهزة</div><div class="text-2xl font-mono font-bold text-emerald-300" id="m-channels">—</div></div>
+<div class="rounded-xl bg-slate-800/70 p-3"><div class="text-xs text-slate-400">مرسال اليوم</div><div class="text-2xl font-mono font-bold text-indigo-300" id="m-sent">—</div></div>
+<div class="rounded-xl bg-slate-800/70 p-3"><div class="text-xs text-slate-400">حملات نشطة</div><div class="text-2xl font-mono font-bold text-sky-300" id="m-running">—</div></div>
+<div class="rounded-xl bg-slate-800/70 p-3"><div class="text-xs text-slate-400">أحداث مباشرة</div><div class="text-2xl font-mono font-bold text-amber-300" id="m-events">0</div></div>
+</div>
+</div>
+
+<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 flex flex-col gap-3">
+<div class="flex items-center justify-between gap-2">
+<h2 class="text-sm font-bold">الحملات الحقيقية</h2>
+<button class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-xs font-mono disabled:opacity-50" id="refresh">تحديث</button>
+</div>
+<div class="flex flex-col gap-2" id="campaigns"></div>
+</div>
+
+<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 flex flex-col gap-3">
+<div class="flex items-center justify-between gap-2">
+<h2 class="text-sm font-bold">سجل البث المباشر</h2>
+<button class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono" id="clear">مسح</button>
+</div>
+<div class="rounded-xl bg-slate-950 p-3 max-h-96 overflow-y-auto font-mono text-xs flex flex-col gap-1" dir="ltr" id="log">
+<div class="text-slate-500">[boot] waiting for live events…</div>
+</div>
+</div>
+
+<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 flex items-center justify-between gap-3">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></div>
+<span class="text-sm text-slate-200 truncate" id="core-status">جارٍ التحميل…</span>
+</div>
+<span class="text-xs font-mono text-slate-400 shrink-0" dir="ltr">:8003/ws/v1/live-feed</span>
+</div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var HOST = location.hostname || "127.0.0.1";
+  var SCHEME = location.protocol === "https:" ? "https" : "http";
+  var API = SCHEME + "://" + HOST + ":8003";
+  var WS_URL = (SCHEME === "https" ? "wss" : "ws") + "://" + HOST + ":8003/ws/v1/live-feed";
+
+  var state = { campaigns: [], stats: {}, channels: {}, events: 0, ws: null, retries: 0, pingAt: 0 };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function nf(n) { return new Intl.NumberFormat("en-US").format(Number(n) || 0); }
+
+  function fetchJSON(path, opts) {
+    opts = opts || {};
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, opts.timeout || 15000);
+    return fetch(API + path, {
+      method: opts.method || "GET",
+      headers: opts.body ? { "Content-Type": "application/json" } : undefined,
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      signal: ctl.signal
+    }).then(function (r) {
+      return r.text().then(function (txt) {
+        var data = txt ? JSON.parse(txt) : {};
+        if (!r.ok) throw new Error(typeof (data && data.detail) === "string" ? data.detail : "HTTP " + r.status);
+        return data;
+      });
+    }).finally(function () { clearTimeout(timer); });
+  }
+
+  function log(line, cls) {
+    var box = $("log");
+    var el = document.createElement("div");
+    el.className = cls || "text-slate-300";
+    el.textContent = line;
+    box.appendChild(el);
+    while (box.children.length > 120) box.removeChild(box.firstChild);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function renderStats() {
+    var c = state.channels || {};
+    var s = state.stats || {};
+    $("m-channels").textContent = nf(c.total_channels || 0);
+    $("m-sent").textContent = nf(s.sent_today || 0);
+    $("m-running").textContent = nf(s.running || 0);
+    $("m-events").textContent = nf(state.events);
+    $("core-status").textContent = (c.total_channels || 0) + " قناة · " + nf(s.sent_total || 0) + " رسالة مرسلة · " + nf(state.events) + " حدث مباشر";
+  }
+
+  function renderCampaigns() {
+    if (!state.campaigns.length) {
+      $("campaigns").innerHTML = '<div class="text-sm text-slate-400">لا حملات مسجّلة بعد.</div>';
+      return;
+    }
+    $("campaigns").innerHTML = state.campaigns.slice(0, 8).map(function (c) {
+      var pct = c.target_count ? Math.min(100, Math.round((c.sent_count / c.target_count) * 100)) : 0;
+      var cls = c.status === "running" ? "bg-emerald-400" : c.status === "paused" ? "bg-amber-400" : "bg-indigo-400";
+      return '<div class="rounded-xl bg-slate-800/70 p-3 flex flex-col gap-2">' +
+        '<div class="flex items-center justify-between gap-2">' +
+        '<span class="text-sm font-semibold truncate">' + esc(c.name) + '</span>' +
+        '<span class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-700 text-slate-200">' + esc(c.status) + '</span></div>' +
+        '<div class="h-1.5 rounded-full bg-slate-700 overflow-hidden"><div class="h-full ' + cls + '" style="width:' + pct + '%"></div></div>' +
+        '<div class="flex items-center justify-between text-xs font-mono text-slate-400" dir="ltr">' +
+        '<span>' + esc(c.id) + '</span><span>' + nf(c.sent_count) + ' / ' + nf(c.target_count) + ' · ' + pct + '%</span></div></div>';
+    }).join("");
+  }
+
+  function loadAll() {
+    return Promise.allSettled([
+      fetchJSON("/api/v1/whatsapp/campaigns").then(function (d) {
+        state.campaigns = d.campaigns || [];
+        state.stats = d.stats || {};
+        renderCampaigns();
+        renderStats();
+      }),
+      fetchJSON("/api/v1/whatsapp/channels").then(function (d) {
+        state.channels = d;
+        renderStats();
+      })
+    ]);
+  }
+
+  function connect() {
+    try {
+      var ws = new WebSocket(WS_URL);
+      state.ws = ws;
+      ws.onopen = function () {
+        state.retries = 0;
+        $("ws-pill").textContent = "WS · متصل";
+        $("feed-state").textContent = "LIVE TELEMETRY: CONNECTED";
+        state.pingAt = Date.now();
+        ws.send("ping");
+        log("[ws] connected to " + WS_URL, "text-emerald-300");
+      };
+      ws.onmessage = function (ev) {
+        var d;
+        try { d = JSON.parse(ev.data); } catch (e) { return; }
+        if (d.type === "pong") {
+          $("rtt").textContent = "RTT " + (Date.now() - state.pingAt) + "ms";
+          return;
+        }
+        if (d.type === "connection_established") {
+          log("[ws] snapshot: " + JSON.stringify(d).slice(0, 200), "text-slate-400");
+          return;
+        }
+        state.events++;
+        log("[" + (d.timestamp || new Date().toISOString()) + "] " + JSON.stringify(d).slice(0, 360),
+            d.type === "whatsapp_dispatch" ? "text-emerald-300" : "text-amber-300");
+        renderStats();
+        loadAll();
+      };
+      ws.onclose = function () {
+        $("ws-pill").textContent = "WS · منقطع";
+        $("feed-state").textContent = "LIVE TELEMETRY: RECONNECTING";
+        state.retries++;
+        setTimeout(connect, Math.min(15000, 1000 * Math.pow(1.5, state.retries)));
+      };
+      ws.onerror = function () {};
+    } catch (e) {
+      $("ws-pill").textContent = "WS · خطأ";
+    }
+  }
+
+  $("refresh").addEventListener("click", function () { loadAll(); });
+  $("clear").addEventListener("click", function () { $("log").innerHTML = ""; });
+
+  setInterval(function () {
+    if (state.ws && state.ws.readyState === 1) {
+      state.pingAt = Date.now();
+      state.ws.send("ping");
+    }
+  }, 15000);
+  setInterval(function () { loadAll(); }, 10000);
+
+  document.documentElement.setAttribute("data-nexus-bound", "true");
+  loadAll().then(connect).catch(connect);
+})();
+</script>
+  <!-- nexus-live-badge-injected -->
+  <script src="../../client-sdk/live-badge.js?v=5" defer></script>
+</body>
+</html>

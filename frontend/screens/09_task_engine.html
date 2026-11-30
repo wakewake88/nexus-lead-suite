@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar" data-nexus-bound="true"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;font-family:'Cairo',sans-serif;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0.75rem);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-lowest": "#0a0e18", "secondary-container": "#03b5d3", "on-secondary": "#003640", "background": "#0f131d", "primary-container": "#8083ff", "tertiary": "#4edea3", "surface-dim": "#0f131d", "secondary": "#4cd7f6", "on-surface-variant": "#c7c4d7", "primary-fixed": "#e1e0ff", "on-error": "#690005", "on-primary-fixed-variant": "#2f2ebe", "secondary-fixed-dim": "#4cd7f6", "surface": "#0f131d", "on-tertiary": "#003824", "inverse-surface": "#dfe2f1", "primary": "#c0c1ff", "on-secondary-container": "#00424e", "on-primary-container": "#0d0096", "inverse-on-surface": "#2c303b", "on-tertiary-container": "#000703", "on-secondary-fixed": "#001f26", "error-container": "#93000a", "surface-container-high": "#262a35", "on-tertiary-fixed-variant": "#005236", "surface-container": "#1c1f2a", "on-tertiary-fixed": "#002113", "error": "#ffb4ab", "tertiary-fixed-dim": "#4edea3", "surface-variant": "#313540", "on-surface": "#dfe2f1", "outline-variant": "#464554", "on-secondary-fixed-variant": "#004e5c", "inverse-primary": "#494bd6", "surface-tint": "#c0c1ff", "surface-container-low": "#171b26", "on-background": "#dfe2f1", "on-primary-fixed": "#07006c", "on-error-container": "#ffdad6", "outline": "#908fa0", "surface-container-highest": "#313540", "primary-fixed-dim": "#c0c1ff", "on-primary": "#1000a9", "surface-bright": "#353944", "secondary-fixed": "#acedff", "tertiary-fixed": "#6ffbbe", "tertiary-container": "#00885d" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1rem", "margin-tablet": "1.5rem", "space-sm": "0.5rem", "gutter": "0.75rem", "margin": "1rem", "space-md": "0.75rem", "space-xl": "1.5rem", "space-xs": "0.25rem", "gutter-tablet": "1rem" }, "fontFamily": { "headline-xl": ["Space Grotesk"], "label-sm": ["Inter"], "headline-md": ["Space Grotesk"], "label-md": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "body-lg": ["Inter"], "metric-num": ["JetBrains Mono"], "title-sm": ["Inter"], "headline-xl-mobile": ["Space Grotesk"], "code-sm": ["JetBrains Mono"], "headline-lg": ["Space Grotesk"] }, "fontSize": { "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "metric-num": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "title-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-xl-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "code-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface flex flex-col min-h-screen selection:bg-secondary-container selection:text-on-secondary"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)] pt-safe"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="رجوع للخلف" class="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container/60 text-on-surface hover:bg-surface-container-high transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[22px]">arrow_forward</span></button><div class="flex flex-col min-w-0"><h1 class="text-sm font-bold text-on-surface truncate leading-tight tracking-tight">محرك استخراج وتحليل المنافسين وإعلانات السوشيال الذكي</h1><span class="text-[10px] text-on-surface-variant font-mono truncate">نظام نكسس السحابي المتطور</span></div></div><div class="flex items-center gap-space-xs shrink-0"><span class="px-2.5 py-1 rounded-full text-[10px] font-mono bg-tertiary/10 text-tertiary border border-tertiary/20 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>متصل</span></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-28">
+<!-- Header Title & Status Badge -->
+<div class="px-space-md pt-space-md flex items-center justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-ping"></span>
+<span class="text-label-sm font-bold text-tertiary uppercase tracking-wider font-mono">نظام نكسس برو الموزع v4.8</span>
+</div>
+<h2 class="text-headline-lg font-bold text-on-surface leading-tight">مركز إدارة وتتبع المهام</h2>
+<p class="text-body-sm text-on-surface-variant truncate">Master Task Engine &amp; Intelligent Distributed Queues</p>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container-high text-secondary hover:bg-secondary-container hover:text-on-secondary transition-all shadow-md group shrink-0" id="turboBtn" onclick="toggleTurbo()">
+<span class="material-symbols-outlined text-[20px] group-hover:rotate-12 transition-transform text-secondary">bolt</span>
+<span class="text-label-md font-bold">تسريع توربو</span>
+</button>
+</div>
+<!-- KPI Live Dashboard Grid (2x2) -->
+<div class="grid grid-cols-2 gap-space-sm px-space-md mt-space-md">
+<!-- Stat 1: Active Tasks -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="absolute -right-3 -top-3 w-16 h-16 bg-primary/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="text-label-sm text-on-surface-variant">المهام النشطة</span>
+<span class="material-symbols-outlined text-primary text-[20px]">sync_saved_locally</span>
+</div>
+<div class="mt-2 flex items-baseline gap-1">
+<span id="kpi-active" class="text-metric-num text-primary font-bold">—</span>
+<span id="kpi-active-sub" class="text-body-sm text-on-surface-variant">—</span>
+</div>
+<div class="mt-2 flex items-center gap-1 text-[11px] text-tertiary">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span id="kpi-active-note">—</span>
+</div>
+</div>
+<!-- Stat 2: Speed / Velocity -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="absolute -right-3 -top-3 w-16 h-16 bg-secondary/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="text-label-sm text-on-surface-variant">سرعة التنفيذ</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">speed</span>
+</div>
+<div class="mt-2 flex items-baseline gap-1">
+<span id="kpi-speed" class="text-metric-num text-secondary font-bold">—</span>
+<span class="text-[11px] text-on-surface-variant font-mono">عملية/دقيقة</span>
+</div>
+<div class="mt-2 flex items-center gap-1 text-[11px] text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span id="kpi-latency">—</span>
+</div>
+</div>
+<!-- Stat 3: Proxies Safe Nodes -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="absolute -right-3 -top-3 w-16 h-16 bg-tertiary/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="text-label-sm text-on-surface-variant">عقد البروكسي</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">vpn_lock</span>
+</div>
+<div class="mt-2 flex items-baseline gap-1">
+<span id="kpi-proxies" class="text-metric-num text-tertiary font-bold">—</span>
+<span class="text-body-sm text-tertiary">عقدة</span>
+</div>
+<div class="mt-2 flex items-center gap-1 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-tertiary">verified_user</span>
+<span id="kpi-proxies-note">—</span>
+</div>
+</div>
+<!-- Stat 4: Completed Tasks Today -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="absolute -right-3 -top-3 w-16 h-16 bg-primary-fixed/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="text-label-sm text-on-surface-variant">منجز اليوم</span>
+<span class="material-symbols-outlined text-primary-fixed text-[20px]">task_alt</span>
+</div>
+<div class="mt-2 flex items-baseline gap-1">
+<span id="kpi-completed" class="text-metric-num text-on-surface font-bold">—</span>
+<span id="kpi-success" class="text-[11px] text-tertiary font-bold">—</span>
+</div>
+<div class="mt-2 flex items-center gap-1 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check_circle</span>
+<span id="kpi-completed-note">—</span>
+</div>
+</div>
+</div>
+<!-- Security Banner Strip -->
+<div class="px-space-md mt-space-md">
+<div class="bg-surface-container-high rounded-xl p-3 flex items-center justify-between gap-3 shadow-sm">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="w-8 h-8 rounded-lg bg-tertiary/15 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">security</span>
+</span>
+<div class="flex flex-col min-w-0">
+<span class="text-label-md font-bold text-on-surface truncate">نظام الحماية من الحظر وتدوير البصمة الآلي</span>
+<span class="text-label-sm text-on-surface-variant truncate font-mono">Anti-Detection Layer Active • TLS Fingerprint v3</span>
+</div>
+</div>
+<span class="text-[10px] font-mono text-tertiary bg-tertiary/10 px-2 py-0.5 rounded-full shrink-0">آمن 100%</span>
+</div>
+</div>
+<!-- Filter Navigation Tabs (Sticky & Horizontal Scroll) -->
+<div class="sticky top-16 z-30 bg-surface/90 backdrop-blur-md pt-space-sm pb-space-sm px-space-md mt-space-sm">
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+<button class="tab-btn active px-3.5 py-2 rounded-xl text-label-md font-bold bg-primary text-on-primary whitespace-nowrap shadow-sm transition-all flex items-center gap-1.5" data-tab="all" onclick="filterQueue('all')">
+<span class="material-symbols-outlined text-[16px]">apps</span>
+<span>الكل (18)</span>
+</button>
+<button class="tab-btn px-3.5 py-2 rounded-xl text-label-md font-semibold bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container whitespace-nowrap transition-all flex items-center gap-1.5" data-tab="scraping" onclick="filterQueue('scraping')">
+<span class="material-symbols-outlined text-[16px] text-secondary">dataset</span>
+<span>السحب والاستخراج (7)</span>
+</button>
+<button class="tab-btn px-3.5 py-2 rounded-xl text-label-md font-semibold bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container whitespace-nowrap transition-all flex items-center gap-1.5" data-tab="outreach" onclick="filterQueue('outreach')">
+<span class="material-symbols-outlined text-[16px] text-primary">send</span>
+<span>الحملات والإرسال (6)</span>
+</button>
+<button class="tab-btn px-3.5 py-2 rounded-xl text-label-md font-semibold bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container whitespace-nowrap transition-all flex items-center gap-1.5" data-tab="farm" onclick="filterQueue('farm')">
+<span class="material-symbols-outlined text-[16px] text-tertiary">radar</span>
+<span>المزرعة والرصد الذكي (5)</span>
+</button>
+</div>
+</div>
+<!-- QUEUES CONTAINER -->
+<div class="px-space-md flex flex-col gap-space-lg mt-space-sm" id="queuesWrapper">
+<!-- ══════════ محتوى حي: يُرسم من GET /api/v1/tasks على :8002 ══════════ -->
+<div id="taskEmpty" class="bg-surface-container-low rounded-xl p-6 flex-col items-center text-center gap-3" style="display:none">
+  <span class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+    <span class="material-symbols-outlined text-[26px]">inbox</span>
+  </span>
+  <div class="flex flex-col gap-1">
+    <span class="text-title-sm font-bold text-on-surface">لا توجد مهام بعد</span>
+    <span id="taskEmptyHint" class="text-body-sm text-on-surface-variant">ابدأ مهمة سحب حقيقية وستظهر هنا لحظياً مع تقدّمها.</span>
+  </div>
+  <button class="px-4 py-2 rounded-xl bg-primary text-on-primary text-label-md font-bold flex items-center gap-1.5" onclick="openNewTaskModal()">
+    <span class="material-symbols-outlined text-[18px]">add</span>
+    <span>بدء مهمة جديدة</span>
+  </button>
+</div>
+<div id="taskGroups" class="flex flex-col gap-space-lg"></div>
+</div>
+<!-- FLOATING MASTER CONTROLS & NEW TASK CTA -->
+<div class="fixed bottom-3 inset-x-0 px-space-md z-40 max-w-lg mx-auto pointer-events-none">
+<div class="bg-surface-container-lowest/90 backdrop-blur-xl rounded-2xl p-2.5 shadow-2xl flex items-center justify-between gap-2 pointer-events-auto border-none">
+<!-- Bulk Actions Quick Menu -->
+<div class="flex items-center gap-1">
+<button class="px-3 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm font-bold flex items-center gap-1.5 transition-all" id="masterPauseBtn" onclick="toggleAllTasks()">
+<span class="material-symbols-outlined text-[18px] text-error">pause_circle</span>
+<span id="pauseAllText">إيقاف الكل</span>
+</button>
+<button class="p-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all" onclick="refreshQueues()" title="تحديث حي">
+<span class="material-symbols-outlined text-[20px]" id="refreshIcon">refresh</span>
+</button>
+</div>
+<!-- Primary Action: Create Task -->
+<button class="flex-1 max-w-[200px] h-11 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-on-primary font-bold text-label-md flex items-center justify-center gap-2 shadow-lg shadow-primary-container/20 active:scale-95 transition-all" onclick="openNewTaskModal()">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>إنشاء مهمة جديدة</span>
+</button>
+</div>
+</div>
+<!-- ══════════ نافذة إنشاء مهمة سحب حقيقية ══════════ -->
+<div id="newTaskModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/60 backdrop-blur-sm px-space-md">
+  <div class="w-full max-w-md bg-surface-container rounded-2xl p-5 shadow-2xl flex flex-col gap-4">
+    <div class="flex items-center justify-between">
+      <h3 class="text-headline-md font-bold text-on-surface">إنشاء مهمة سحب جديدة</h3>
+      <button onclick="closeNewTaskModal()" class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </div>
+    <label class="flex flex-col gap-1.5">
+      <span class="text-label-sm text-on-surface-variant">الكلمات المفتاحية / النشاط</span>
+      <input id="nt-keywords" value="شركات مقاولات واستشارات هندسية" class="bg-surface-container-lowest rounded-xl px-3 py-2.5 text-body-sm text-on-surface outline-none focus:ring-2 focus:ring-primary/40" />
+    </label>
+    <div class="grid grid-cols-2 gap-3">
+      <label class="flex flex-col gap-1.5">
+        <span class="text-label-sm text-on-surface-variant">المدينة</span>
+        <select id="nt-city" class="bg-surface-container-lowest rounded-xl px-3 py-2.5 text-body-sm text-on-surface outline-none focus:ring-2 focus:ring-primary/40">
+          <option>الرياض</option><option>جدة</option><option>الدمام</option>
+          <option>مكة المكرمة</option><option>المدينة المنورة</option><option>الخبر</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span class="text-label-sm text-on-surface-variant">العدد المستهدف</span>
+        <input id="nt-target" type="number" min="10" max="5000" value="250" class="bg-surface-container-lowest rounded-xl px-3 py-2.5 text-body-sm text-on-surface outline-none focus:ring-2 focus:ring-primary/40" />
+      </label>
+    </div>
+    <label class="flex items-center gap-2 text-label-md text-on-surface-variant">
+      <input id="nt-turbo" type="checkbox" checked class="accent-secondary w-4 h-4" />
+      <span>وضع التوربو (بروكسيات إضافية + سرعة أعلى)</span>
+    </label>
+    <div id="nt-error" class="hidden text-label-sm text-error"></div>
+    <button id="nt-submit" onclick="submitNewTask()" class="h-11 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-on-primary font-bold text-label-md flex items-center justify-center gap-2 active:scale-95 transition-all">
+      <span class="material-symbols-outlined text-[20px]">rocket_launch</span>
+      <span>بدء السحب الآن</span>
+    </button>
+  </div>
+</div>
+<!-- Micro Interaction Toast Feedback -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-surface-container-highest text-on-surface text-label-md shadow-xl flex items-center gap-2 transition-all opacity-0 pointer-events-none -translate-y-2" id="toast">
+<span class="material-symbols-outlined text-tertiary text-[18px]" id="toastIcon">check_circle</span>
+<span id="toastMsg">تم تنفيذ الإجراء بنجاح</span>
+</div>
+</div>
+<script>
+  /* ==========================================================================
+     09 · محرك المهام — مربوط حقيقةً بخدمة scraping_queues (:8002)
+     --------------------------------------------------------------------------
+     GET  /api/v1/tasks                       → قائمة المهام + الإحصاءات
+     POST /api/v1/scraper/b2b/start           → إنشاء مهمة سحب حقيقية
+     POST /api/v1/tasks/{id}/pause | resume   → تحكم فعلي في المهمة
+     POST /api/v1/tasks/{id}/boost            → تفعيل التوربو
+     GET  /api/v1/scraper/b2b/results         → تصدير XLSX
+     ========================================================================== */
+
+  var NHOST = location.protocol === "file:" ? "127.0.0.1" : (location.hostname || "127.0.0.1");
+  var NSCHEME = location.protocol === "https:" ? "https" : "http";
+  var API = NSCHEME + "://" + NHOST + ":8002";
+  var PROXY_API = NSCHEME + "://" + NHOST + ":8001";
+
+  var PLATFORMS = {
+    google_maps:     { label: "خرائط جوجل",     icon: "location_on", category: "scraping" },
+    haraj:           { label: "حراج",           icon: "storefront",  category: "scraping" },
+    aqar_city:       { label: "عقار سيتي",       icon: "apartment",   category: "scraping" },
+    sanadak:         { label: "سندك",            icon: "domain",      category: "scraping" },
+    property_finder: { label: "Property Finder", icon: "villa",       category: "scraping" },
+    facebook_ads:    { label: "إعلانات فيسبوك",   icon: "campaign",    category: "outreach" }
+  };
+
+  var GROUPS = [
+    { key: "scraping", accent: "bg-secondary",         text: "text-secondary", title: "السحب والاستخراج المباشر",       badge: "Scraping Queue" },
+    { key: "outreach", accent: "bg-primary-container", text: "text-primary",   title: "حملات الإرسال الجماعي والمجدول",   badge: "Outreach Queue" },
+    { key: "farm",     accent: "bg-tertiary",          text: "text-tertiary",  title: "مزرعة التفاعل ومراقبة المنافسين",  badge: "Engagement & AI Spy" }
+  ];
+
+  var state = { stats: null, tasks: [], loading: false };
+
+  /* ------------------------------ helpers ------------------------------ */
+  function fmt(n) {
+    return typeof n === "number" ? new Intl.NumberFormat("en-US").format(n) : String(n == null ? "—" : n);
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+  function fetchJSON(url, timeoutMs) {
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, timeoutMs || 6000);
+    return fetch(url, { signal: ctl.signal }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).finally(function () { clearTimeout(timer); });
+  }
+  function fmtTime(iso) {
+    if (!iso) return "";
+    var d = new Date(String(iso).replace(" ", "T") + (String(iso).indexOf("Z") === -1 ? "Z" : ""));
+    if (isNaN(d.getTime())) return "";
+    return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  }
+
+  /* ------------------------------ rendering ------------------------------ */
+  function renderStats(s) {
+    if (!s) return;
+    setText("kpi-active", fmt(s.active_tasks));
+    setText("kpi-active-sub", s.active_tasks ? "مهمة حية" : "لا مهام الآن");
+    setText("kpi-active-note", s.paused_tasks
+      ? (fmt(s.paused_tasks) + " موقوفة مؤقتاً")
+      : (fmt(s.total_tasks) + " مهمة إجمالاً"));
+    setText("kpi-speed", fmt(s.throughput_per_min));
+    setText("kpi-completed", fmt(s.completed_today));
+    setText("kpi-success", (Number(s.success_rate) || 0).toFixed(1) + "%");
+    setText("kpi-completed-note", "إجمالي النتائج: " + fmt(s.leads_extracted));
+  }
+
+  function renderTabs(counts) {
+    var labels = { all: "الكل", scraping: "السحب والاستخراج", outreach: "الحملات والإرسال", farm: "المزرعة والرصد" };
+    var tabs = document.querySelectorAll(".tab-btn");
+    for (var i = 0; i < tabs.length; i++) {
+      var key = tabs[i].getAttribute("data-tab");
+      var span = tabs[i].querySelector("span:last-child");
+      if (span && key in labels) span.textContent = labels[key] + " (" + (counts[key] || 0) + ")";
+    }
+  }
+
+  function statusBadge(status, pctTxt) {
+    var map = {
+      running:   { cls: "bg-secondary/10 text-secondary",      dot: "bg-secondary animate-pulse", txt: pctTxt + "% جارٍ" },
+      paused:    { cls: "bg-tertiary/10 text-tertiary",        dot: "bg-tertiary",                txt: pctTxt + "% موقوف" },
+      completed: { cls: "bg-tertiary/10 text-tertiary",        dot: "bg-tertiary",                txt: "اكتمل 100%" },
+      failed:    { cls: "bg-error-container/40 text-error",    dot: "bg-error",                   txt: "فشل" }
+    };
+    var m = map[status] || map.running;
+    return '<span class="px-2.5 py-1 rounded-full text-label-sm font-mono ' + m.cls + ' shrink-0 flex items-center gap-1">' +
+      '<span class="w-1.5 h-1.5 rounded-full ' + m.dot + '"></span>' + m.txt + "</span>";
+  }
+
+  function cardHTML(t) {
+    var meta = PLATFORMS[t.platform] || { label: t.platform, icon: "dataset" };
+    var pct = Math.max(0, Math.min(100, Number(t.progress_percentage) || 0));
+    var pctTxt = pct.toFixed(1).replace(/\.0$/, "");
+    var barColor = t.status === "completed" ? "bg-tertiary"
+      : t.status === "failed" ? "bg-error"
+      : t.status === "paused" ? "bg-outline" : "bg-secondary";
+
+    var actions = "";
+    if (t.status === "running" || t.status === "paused") {
+      var isPaused = t.status === "paused";
+      actions += '<button data-action="toggle" class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface text-label-sm font-semibold flex items-center gap-1 transition-colors">' +
+        '<span class="material-symbols-outlined text-[16px]">' + (isPaused ? "play_arrow" : "pause") + "</span>" +
+        "<span>" + (isPaused ? "استئناف" : "إيقاف مؤقت") + "</span></button>";
+    }
+    actions += '<button data-action="export" class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface text-label-sm font-semibold flex items-center gap-1 transition-colors">' +
+      '<span class="material-symbols-outlined text-[16px]">download</span><span>تحميل XLSX</span></button>';
+    if (t.status === "running") {
+      actions += '<button data-action="boost" class="px-3 py-1.5 rounded-lg bg-secondary-container/20 text-secondary hover:bg-secondary-container/30 text-label-sm font-semibold flex items-center gap-1 transition-colors">' +
+        '<span class="material-symbols-outlined text-[16px]">bolt</span><span>توربو</span></button>';
+    }
+
+    return '<div class="task-card bg-surface-container-low rounded-xl p-space-md shadow-md flex flex-col gap-3 transition-all hover:bg-surface-container" data-task-id="' + esc(t.task_id) + '" data-status="' + esc(t.status) + '">' +
+      '<div class="flex items-start justify-between gap-2">' +
+        '<div class="flex items-center gap-2.5 min-w-0">' +
+          '<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0 text-secondary">' +
+            '<span class="material-symbols-outlined text-[24px]">' + meta.icon + "</span></div>" +
+          '<div class="flex flex-col min-w-0">' +
+            '<span class="text-title-sm font-bold text-on-surface truncate">' + esc(t.keywords || meta.label) + " — " + esc(t.city) + "</span>" +
+            '<span class="text-label-sm text-on-surface-variant font-mono">Task ' + esc(t.task_code) + " · " + esc(meta.label) + " · " + fmtTime(t.created_at) + "</span>" +
+          "</div>" +
+        "</div>" + statusBadge(t.status, pctTxt) +
+      "</div>" +
+      '<div class="flex flex-col gap-1.5 bg-surface-container-lowest/60 rounded-xl p-3">' +
+        '<div class="flex justify-between items-center text-label-sm">' +
+          '<span class="text-on-surface font-semibold">' + fmt(t.processed_count) + " من أصل " + fmt(t.target_count) + " شركة</span>" +
+          '<span class="font-mono ' + (t.status === "failed" ? "text-error" : "text-secondary") + ' font-bold">' + pctTxt + "%</span>" +
+        "</div>" +
+        '<div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">' +
+          '<div class="h-full rounded-full ' + barColor + ' transition-all duration-700" style="width:' + pct + '%"></div>' +
+        "</div>" +
+        '<div class="flex items-center justify-between text-[11px] text-on-surface-variant pt-1 font-mono">' +
+          "<span>" + fmt(t.successful_count) + " نتيجة صالحة</span>" +
+          "<span>" + fmt(t.speed_per_minute) + " شركة/دقيقة</span>" +
+        "</div>" +
+      "</div>" +
+      '<div class="flex items-center justify-between gap-2 pt-1">' +
+        '<div class="flex items-center gap-2 flex-wrap">' + actions + "</div>" +
+        '<span class="text-[10px] font-mono text-on-surface-variant">#' + esc(String(t.task_id).slice(0, 8)) + "</span>" +
+      "</div>" +
+    "</div>";
+  }
+
+  function showEmpty(on) {
+    var e = document.getElementById("taskEmpty");
+    if (e) e.style.display = on ? "flex" : "none";
+  }
+
+  function renderTasks(tasks) {
+    var counts = { all: tasks.length, scraping: 0, outreach: 0, farm: 0 };
+    var buckets = { scraping: [], outreach: [], farm: [] };
+    tasks.forEach(function (t) {
+      var cat = (PLATFORMS[t.platform] || {}).category || "scraping";
+      buckets[cat].push(t);
+      counts[cat]++;
+    });
+    renderTabs(counts);
+
+    var wrap = document.getElementById("taskGroups");
+    if (!tasks.length) {
+      wrap.innerHTML = "";
+      showEmpty(true);
+      return;
+    }
+    showEmpty(false);
+
+    wrap.innerHTML = GROUPS.map(function (g) {
+      var list = buckets[g.key];
+      var body = list.length
+        ? list.map(cardHTML).join("")
+        : '<div class="bg-surface-container-low/50 border border-dashed border-outline-variant rounded-xl p-4 text-center text-label-sm text-on-surface-variant">لا توجد مهام في هذا الطابور — جاهز لاستقبال الأوامر.</div>';
+      return '<section class="task-section flex flex-col gap-space-sm" data-category="' + g.key + '">' +
+        '<div class="flex items-center justify-between"><div class="flex items-center gap-2">' +
+          '<div class="w-2.5 h-6 rounded-full ' + g.accent + '"></div>' +
+          '<h3 class="text-headline-md font-bold text-on-surface">' + g.title + "</h3>" +
+          '<span class="text-label-sm font-mono px-2 py-0.5 rounded-full bg-surface-container-high ' + g.text + '">' + g.badge + " (" + list.length + ")</span>" +
+        "</div></div>" + body + "</section>";
+    }).join("");
+
+    var active = document.querySelector(".tab-btn.active");
+    if (active) filterQueue(active.getAttribute("data-tab"));
+  }
+
+  /* ------------------------------ data load ------------------------------ */
+  function loadTasks() {
+    if (state.loading) return Promise.resolve();
+    state.loading = true;
+    return fetchJSON(API + "/api/v1/tasks?limit=50")
+      .then(function (d) {
+        state.stats = d.stats;
+        state.tasks = d.tasks || [];
+        renderStats(state.stats);
+        renderTasks(state.tasks);
+        showEmpty(false);
+      })
+      .catch(function () {
+        var hint = document.getElementById("taskEmptyHint");
+        if (hint) hint.textContent = "تعذّر الوصول لخدمة السحب على المنفذ 8002 — تأكد من تشغيل الخدمات (run-local.ps1).";
+        showEmpty(true);
+        setText("kpi-active", "—");
+      })
+      .then(function () { state.loading = false; });
+  }
+
+  function loadProxies() {
+    return fetchJSON(PROXY_API + "/api/v1/security/proxies/status")
+      .then(function (d) {
+        setText("kpi-proxies", (d.active_nodes || 0) + "/" + (d.total_nodes || 0));
+        setText("kpi-proxies-note", "أمان عالي (" + (d.blocked_count || 0) + "% حظر)");
+        setText("kpi-latency", "زمن استجابة " + Math.round(d.average_ping_ms || 0) + "ms");
+      })
+      .catch(function () {
+        setText("kpi-proxies", "—");
+        setText("kpi-proxies-note", "بوابة البروكسي غير متصلة");
+      });
+  }
+
+  var pollHandle = null;
+  function startPolling() {
+    if (pollHandle) return;
+    pollHandle = setInterval(function () {
+      fetchJSON(API + "/api/v1/tasks?limit=50").then(function (d) {
+        state.stats = d.stats;
+        state.tasks = d.tasks || [];
+        renderStats(state.stats);
+        renderTasks(state.tasks);
+      }).catch(function () {});
+    }, 4000);
+  }
+
+  /* ------------------------------ actions ------------------------------ */
+  function post(url) {
+    return fetch(url, { method: "POST" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  function toggleTask(card, id) {
+    var isPaused = card.getAttribute("data-status") === "paused";
+    post(API + "/api/v1/tasks/" + encodeURIComponent(id) + "/" + (isPaused ? "resume" : "pause"))
+      .then(function () {
+        showToast(isPaused ? "تم استئناف المهمة" : "تم إيقاف المهمة مؤقتاً — التقدم محفوظ");
+        loadTasks();
+      })
+      .catch(function (e) { showToast("تعذّر تنفيذ الإجراء: " + e.message); });
+  }
+
+  function boostTask(id) {
+    post(API + "/api/v1/tasks/" + encodeURIComponent(id) + "/boost")
+      .then(function (d) {
+        showToast("توربو مُفعّل — السرعة الآن " + fmt(d.new_speed_per_min) + " عملية/دقيقة");
+        loadTasks();
+      })
+      .catch(function (e) { showToast("تعذّر تفعيل التوربو: " + e.message); });
+  }
+
+  function exportTask(id) {
+    var url = API + "/api/v1/scraper/b2b/results?task_id=" + encodeURIComponent(id) + "&format=xlsx";
+    showToast("جارٍ تجهيز ملف XLSX…");
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "nexus-leads-" + String(id).slice(0, 8) + ".xlsx";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  function bindTaskActions() {
+    var wrap = document.getElementById("taskGroups");
+    if (!wrap) return;
+    wrap.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      var card = btn.closest("[data-task-id]");
+      if (!card) return;
+      var id = card.getAttribute("data-task-id");
+      var action = btn.getAttribute("data-action");
+      if (action === "toggle") toggleTask(card, id);
+      else if (action === "boost") boostTask(id);
+      else if (action === "export") exportTask(id);
+    });
+  }
+
+  /* ------------------------------ queue filter ------------------------------ */
+  function filterQueue(category) {
+    var tabs = document.querySelectorAll(".tab-btn");
+    tabs.forEach(function (tab) {
+      if (tab.getAttribute("data-tab") === category) {
+        tab.className = "tab-btn active px-3.5 py-2 rounded-xl text-label-md font-bold bg-primary text-on-primary whitespace-nowrap shadow-sm transition-all flex items-center gap-1.5";
+      } else {
+        tab.className = "tab-btn px-3.5 py-2 rounded-xl text-label-md font-semibold bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container whitespace-nowrap transition-all flex items-center gap-1.5";
+      }
+    });
+    var sections = document.querySelectorAll(".task-section");
+    sections.forEach(function (sec) {
+      sec.style.display = (category === "all" || sec.getAttribute("data-category") === category) ? "flex" : "none";
+    });
+  }
+
+  /* ------------------------------ master controls ------------------------------ */
+  function toggleAllTasks() {
+    var running = state.tasks.filter(function (t) { return t.status === "running"; });
+    var paused = state.tasks.filter(function (t) { return t.status === "paused"; });
+    var isPause = running.length > 0;
+    var target = isPause ? running : paused;
+    if (!target.length) { showToast("لا توجد مهام نشطة أو موقوفة"); return; }
+    Promise.all(target.map(function (t) {
+      return post(API + "/api/v1/tasks/" + encodeURIComponent(t.task_id) + "/" + (isPause ? "pause" : "resume")).catch(function () {});
+    })).then(function () {
+      setText("pauseAllText", isPause ? "استئناف الكل" : "إيقاف الكل");
+      showToast((isPause ? "أُوقفت " : "استُؤنفت ") + target.length + " مهمة");
+      loadTasks();
+    });
+  }
+
+  function toggleTurbo() {
+    var running = state.tasks.filter(function (t) { return t.status === "running"; });
+    var btn = document.getElementById("turboBtn");
+    if (!running.length) { showToast("لا توجد مهام قيد التشغيل لتفعيل التوربو"); return; }
+    Promise.all(running.map(function (t) {
+      return post(API + "/api/v1/tasks/" + encodeURIComponent(t.task_id) + "/boost").catch(function () {});
+    })).then(function () {
+      if (btn) {
+        btn.classList.remove("bg-surface-container-high", "text-secondary");
+        btn.classList.add("bg-secondary-container", "text-on-secondary");
+      }
+      showToast("تم تفعيل التوربو على " + running.length + " مهمة (280 عملية/دقيقة)");
+      loadTasks();
+    });
+  }
+
+  function refreshQueues() {
+    var icon = document.getElementById("refreshIcon");
+    if (icon) icon.classList.add("animate-spin");
+    Promise.all([loadTasks(), loadProxies()]).then(function () {
+      if (icon) icon.classList.remove("animate-spin");
+      showToast("تم تحديث المهام من الخدمة الحية");
+    });
+  }
+
+  /* ------------------------------ new task modal ------------------------------ */
+  function openNewTaskModal() {
+    var m = document.getElementById("newTaskModal");
+    var err = document.getElementById("nt-error");
+    if (err) err.classList.add("hidden");
+    if (m) { m.classList.remove("hidden"); m.classList.add("flex"); }
+  }
+
+  function closeNewTaskModal() {
+    var m = document.getElementById("newTaskModal");
+    if (m) { m.classList.add("hidden"); m.classList.remove("flex"); }
+  }
+
+  function submitNewTask() {
+    var btn = document.getElementById("nt-submit");
+    var err = document.getElementById("nt-error");
+    var target = parseInt(document.getElementById("nt-target").value, 10) || 0;
+    if (target < 10 || target > 5000) {
+      err.textContent = "العدد المستهدف يجب أن يكون بين 10 و5000";
+      err.classList.remove("hidden");
+      return;
+    }
+    var payload = {
+      platform: "google_maps",
+      keywords: (document.getElementById("nt-keywords").value || "").trim() || "مقاولات",
+      country: "SA",
+      city: document.getElementById("nt-city").value,
+      target_count: target,
+      filters: {
+        require_phone: true,
+        min_rating: 4.0,
+        filter_whatsapp_business: true,
+        turbo_mode: document.getElementById("nt-turbo").checked
+      }
+    };
+    btn.disabled = true;
+    btn.style.opacity = ".6";
+    fetch(API + "/api/v1/scraper/b2b/start", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      if (!r.ok) {
+        return r.json().then(function (b) {
+          throw new Error(typeof b.detail === "string" ? b.detail : JSON.stringify(b.detail));
+        });
+      }
+      return r.json();
+    }).then(function (t) {
+      closeNewTaskModal();
+      showToast("بدأت المهمة " + t.task_code + " — تظهر الآن في الطابور");
+      loadTasks();
+    }).catch(function (e) {
+      err.textContent = "تعذّر بدء المهمة: " + e.message;
+      err.classList.remove("hidden");
+    }).then(function () {
+      btn.disabled = false;
+      btn.style.opacity = "1";
+    });
+  }
+
+  /* ------------------------------ toast ------------------------------ */
+  function showToast(message) {
+    var toast = document.getElementById("toast");
+    var msg = document.getElementById("toastMsg");
+    if (!toast || !msg) return;
+    msg.innerText = message;
+    toast.classList.remove("opacity-0", "-translate-y-2");
+    toast.classList.add("opacity-100", "translate-y-0");
+    setTimeout(function () {
+      toast.classList.remove("opacity-100", "translate-y-0");
+      toast.classList.add("opacity-0", "-translate-y-2");
+    }, 2800);
+  }
+
+  /* ------------------------------ boot ------------------------------ */
+  function boot() {
+    bindTaskActions();
+    loadTasks();
+    loadProxies();
+    startPolling();
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeNewTaskModal();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+</script></main>
+  <!-- nexus-live-badge-injected -->
+  <script src="../client-sdk/live-badge.js?v=5" defer></script>
+</body></html>

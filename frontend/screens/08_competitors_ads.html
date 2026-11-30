@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="dark" data-nexus-bound="true" dir="rtl" lang="ar"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;font-family:'Cairo',sans-serif;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0.75rem);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-lowest": "#0a0e18", "secondary-container": "#03b5d3", "on-secondary": "#003640", "background": "#0f131d", "primary-container": "#8083ff", "tertiary": "#4edea3", "surface-dim": "#0f131d", "secondary": "#4cd7f6", "on-surface-variant": "#c7c4d7", "primary-fixed": "#e1e0ff", "on-error": "#690005", "on-primary-fixed-variant": "#2f2ebe", "secondary-fixed-dim": "#4cd7f6", "surface": "#0f131d", "on-tertiary": "#003824", "inverse-surface": "#dfe2f1", "primary": "#c0c1ff", "on-secondary-container": "#00424e", "on-primary-container": "#0d0096", "inverse-on-surface": "#2c303b", "on-tertiary-container": "#000703", "on-secondary-fixed": "#001f26", "error-container": "#93000a", "surface-container-high": "#262a35", "on-tertiary-fixed-variant": "#005236", "surface-container": "#1c1f2a", "on-tertiary-fixed": "#002113", "error": "#ffb4ab", "tertiary-fixed-dim": "#4edea3", "surface-variant": "#313540", "on-surface": "#dfe2f1", "outline-variant": "#464554", "on-secondary-fixed-variant": "#004e5c", "inverse-primary": "#494bd6", "surface-tint": "#c0c1ff", "surface-container-low": "#171b26", "on-background": "#dfe2f1", "on-primary-fixed": "#07006c", "on-error-container": "#ffdad6", "outline": "#908fa0", "surface-container-highest": "#313540", "primary-fixed-dim": "#c0c1ff", "on-primary": "#1000a9", "surface-bright": "#353944", "secondary-fixed": "#acedff", "tertiary-fixed": "#6ffbbe", "tertiary-container": "#00885d" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1rem", "margin-tablet": "1.5rem", "space-sm": "0.5rem", "gutter": "0.75rem", "margin": "1rem", "space-md": "0.75rem", "space-xl": "1.5rem", "space-xs": "0.25rem", "gutter-tablet": "1rem" }, "fontFamily": { "headline-xl": ["Space Grotesk"], "label-sm": ["Inter"], "headline-md": ["Space Grotesk"], "label-md": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "body-lg": ["Inter"], "metric-num": ["JetBrains Mono"], "title-sm": ["Inter"], "headline-xl-mobile": ["Space Grotesk"], "code-sm": ["JetBrains Mono"], "headline-lg": ["Space Grotesk"] }, "fontSize": { "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "metric-num": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "title-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-xl-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "code-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface flex flex-col min-h-screen selection:bg-secondary-container selection:text-on-secondary"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)] pt-safe"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="رجوع للخلف" class="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container/60 text-on-surface hover:bg-surface-container-high transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[22px]">arrow_forward</span></button><div class="flex flex-col min-w-0"><h1 class="text-sm font-bold text-on-surface truncate leading-tight tracking-tight">محرك استخراج وتحليل المنافسين وإعلانات السوشيال الذكي</h1><span class="text-[10px] text-on-surface-variant font-mono truncate">نظام نكسس السحابي المتطور</span></div></div><div class="flex items-center gap-space-xs shrink-0"><span class="px-2.5 py-1 rounded-full text-[10px] font-mono bg-tertiary/10 text-tertiary border border-tertiary/20 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>متصل</span></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen">
+<div class="flex flex-col w-full p-space-md gap-space-lg">
+
+<!-- Hero -->
+<div class="bg-surface-container rounded-xl p-space-lg shadow-xl relative overflow-hidden">
+<div class="absolute -top-14 -right-12 w-44 h-44 bg-tertiary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-12 -left-10 w-44 h-44 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex items-start justify-between gap-space-sm relative z-10">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs mb-1">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-tertiary animate-ping"></span>
+<span class="font-label-sm text-tertiary tracking-wider font-semibold" id="radar-state">جارٍ فحص الرادار…</span>
+</div>
+<h2 class="font-headline-md text-on-surface">رادار استخراج المنافسين</h2>
+<p class="font-body-sm text-on-surface-variant mt-0.5">ليدز حقيقية من مهام AI Snatcher — لا أرقام تسويقية محاكاة</p>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="px-2.5 py-1 rounded-full font-label-sm bg-tertiary/15 text-tertiary border border-tertiary/25" id="snatch-pill">—</span>
+<span class="font-code-sm text-on-surface-variant mt-1" id="ws-state">WS —</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-sm relative z-10 mt-space-md">
+<div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-0.5">
+<span class="font-label-sm text-on-surface-variant">ليدز ملتقطة</span>
+<span class="font-metric-num text-on-surface text-lg font-bold" id="m-leads">—</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-0.5">
+<span class="font-label-sm text-on-surface-variant">مهام التقاط</span>
+<span class="font-metric-num text-tertiary text-lg font-bold" id="m-tasks">—</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-0.5">
+<span class="font-label-sm text-on-surface-variant">حملات نشطة</span>
+<span class="font-metric-num text-secondary text-lg font-bold" id="m-campaigns">—</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-0.5">
+<span class="font-label-sm text-on-surface-variant">عُقد بروكسي</span>
+<span class="font-metric-num text-on-surface text-lg font-bold" id="m-nodes">—</span>
+</div>
+</div>
+</div>
+
+<!-- Snatcher launcher -->
+<div class="bg-surface-container rounded-xl p-space-lg shadow-xl flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary text-[22px]">target</span>
+<h3 class="font-title-sm text-on-surface">صياد الجماهير الذكي</h3>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<select class="bg-surface-container-lowest rounded-lg p-2 font-body-sm text-on-surface outline-none" id="platform">
+<option value="instagram">إنستجرام</option>
+<option value="tiktok">تيك توك</option>
+<option value="facebook">فيسبوك</option>
+<option value="x">إكس / تويتر</option>
+</select>
+<input class="bg-surface-container-lowest rounded-lg p-2 font-body-sm text-on-surface outline-none" id="target" dir="ltr" type="text" value="https://instagram.com/competitor_sa"/>
+</div>
+<label class="flex flex-col gap-1">
+<span class="font-label-sm text-on-surface-variant">كلمات نية الشراء (افصل بفاصلة)</span>
+<input class="bg-surface-container-lowest rounded-lg p-2 font-body-sm text-on-surface outline-none" id="keywords" type="text" value="بكم,السعر,كيف أطلب,خاص,التوصيل"/>
+</label>
+<div class="flex items-center gap-space-sm">
+<input class="w-24 bg-surface-container-lowest rounded-lg p-2 font-code-sm text-on-surface outline-none" id="count" min="5" max="100" type="number" value="12"/>
+<button class="flex-1 h-10 rounded-lg bg-tertiary text-on-tertiary font-title-sm flex items-center justify-center gap-1.5 active:scale-95 transition-transform disabled:opacity-60" id="start-snatch">
+<span class="material-symbols-outlined text-[18px]">play_circle</span><span>إطلاق الالتقاط</span>
+</button>
+</div>
+<p class="font-label-sm text-on-surface-variant">تُرسل المهمة فعليًا إلى <span class="font-code-sm text-tertiary" dir="ltr">POST :8003/api/v1/farm/snatcher/start</span></p>
+</div>
+
+<!-- Tasks -->
+<div class="bg-surface-container rounded-xl p-space-lg shadow-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-title-sm text-on-surface">مهام الالتقاط الأخيرة</h3>
+<span class="font-code-sm text-tertiary" id="tasks-count">—</span>
+</div>
+<div class="flex flex-col gap-space-sm" id="task-list"></div>
+</div>
+
+<!-- Leads -->
+<div class="bg-surface-container rounded-xl p-space-lg shadow-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-title-sm text-on-surface">الليدز الملتقطة فعليًا</h3>
+<button class="h-9 px-3 rounded-lg bg-surface-container-high hover:bg-secondary hover:text-on-secondary text-on-surface font-label-sm flex items-center gap-1.5 transition-colors disabled:opacity-50" id="export-btn">
+<span class="material-symbols-outlined text-[18px]">file_download</span><span>تصدير CSV</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs">
+<div class="flex-1 bg-surface-container-lowest rounded-lg flex items-center gap-2 px-2.5">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">search</span>
+<input class="flex-1 bg-transparent outline-none font-body-sm text-on-surface py-2.5" id="lead-search" placeholder="ابحث بالاسم أو الكلمة أو الرقم…" type="text"/>
+</div>
+</div>
+<div class="font-code-sm text-on-surface-variant" id="leads-count">—</div>
+<div class="flex flex-col divide-y divide-outline-variant/20 max-h-96 overflow-y-auto" id="lead-list"></div>
+<p class="font-label-sm text-on-surface-variant">لا تتوفر واجهة إعلانات حقيقية في الخدمة؛ المعروض هنا ليدز من مهام التقاط فعلية فقط.</p>
+</div>
+
+<!-- Live feed -->
+<div class="bg-surface-container rounded-xl p-space-lg shadow-xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">terminal</span>
+<h3 class="font-title-sm text-on-surface">تغذية السحب المباشرة</h3>
+</div>
+<span class="font-code-sm text-on-surface-variant font-mono" id="feed-rate">—</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-sm max-h-56 overflow-y-auto flex flex-col gap-1 font-code-sm" dir="ltr" id="feed">
+<div class="text-on-surface-variant">[boot] connecting to live feed…</div>
+</div>
+</div>
+
+<div class="bg-surface-container-high/90 backdrop-blur-md rounded-xl p-space-sm flex items-center justify-between shadow-xl">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse shrink-0"></div>
+<span class="font-body-sm text-on-surface truncate" id="core-status">جارٍ التحميل…</span>
+</div>
+<span class="font-code-sm text-on-surface-variant shrink-0" id="ready">—</span>
+</div>
+</div>
+
+<div class="fixed left-1/2 -translate-x-1/2 bottom-24 z-[80] hidden max-w-[92vw] bg-surface-container-highest border border-outline-variant/40 rounded-xl px-space-md py-2.5 shadow-2xl font-body-sm text-on-surface" id="toast">
+<span id="toast-message"></span>
+</div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var HOST = location.hostname || "127.0.0.1";
+  var SCHEME = location.protocol === "https:" ? "https" : "http";
+  var API = SCHEME + "://" + HOST + ":8003";
+  var ANTI = SCHEME + "://" + HOST + ":8001";
+  var WS_URL = (SCHEME === "https" ? "wss" : "ws") + "://" + HOST + ":8003/ws/v1/live-feed";
+
+  var state = { farm: { tasks: [], leads: [], stats: {} }, campaigns: [], proxies: {}, query: "", ws: null, retries: 0, liveCount: 0 };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function nf(n) { return new Intl.NumberFormat("en-US").format(Number(n) || 0); }
+
+  var toastTimer = null;
+  function toast(msg, err) {
+    var box = $("toast");
+    $("toast-message").textContent = msg;
+    box.style.borderColor = err ? "rgba(255,120,120,.55)" : "rgba(78,222,163,.45)";
+    box.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { box.classList.add("hidden"); }, 4200);
+  }
+
+  function fetchJSON(base, path, opts) {
+    opts = opts || {};
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, opts.timeout || 20000);
+    return fetch(base + path, {
+      method: opts.method || "GET",
+      headers: opts.body ? { "Content-Type": "application/json" } : undefined,
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      signal: ctl.signal
+    }).then(function (r) {
+      return r.text().then(function (txt) {
+        var data = txt ? JSON.parse(txt) : {};
+        if (!r.ok) throw new Error(typeof (data && data.detail) === "string" ? data.detail : "HTTP " + r.status);
+        return data;
+      });
+    }).finally(function () { clearTimeout(timer); });
+  }
+
+  function log(line, cls) {
+    var box = $("feed");
+    var el = document.createElement("div");
+    el.className = cls || "text-on-surface-variant";
+    el.textContent = line;
+    box.appendChild(el);
+    while (box.children.length > 80) box.removeChild(box.firstChild);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function renderStats() {
+    var f = state.farm.stats || {};
+    $("m-leads").textContent = nf(f.captured_total || 0);
+    $("m-tasks").textContent = nf((state.farm.tasks || []).length);
+    $("m-campaigns").textContent = nf(state.campaigns.filter(function (c) {
+      return c.status === "running" || c.status === "queued" || c.status === "paused";
+    }).length);
+    $("m-nodes").textContent = nf(state.proxies.active_nodes || 0) + " / " + nf(state.proxies.total_nodes || 0);
+    $("snatch-pill").textContent = (f.running || 0) ? (f.running + " قيد التشغيل") : "الرادار جاهز";
+    $("radar-state").textContent = (f.captured_total || 0) ? "رادار حي · " + nf(f.captured_total) + " ليد" : "الرادار جاهز";
+    $("tasks-count").textContent = nf((state.farm.tasks || []).length) + " مهمة";
+    $("feed-rate").textContent = state.liveCount + " حدث مباشر";
+    $("core-status").textContent = nf(f.captured_total || 0) + " ليد مُلتقط · " + nf(f.leads_buffered || 0) + " محفوظ في الذاكرة";
+    $("ready").textContent = "متوسط زمن العقدة " + (state.proxies.average_ping_ms || 0) + "ms";
+  }
+
+  function renderTasks() {
+    var tasks = state.farm.tasks || [];
+    if (!tasks.length) {
+      $("task-list").innerHTML = '<div class="font-body-sm text-on-surface-variant">لا توجد مهام بعد — أطلق أول مهمة التقاط.</div>';
+      return;
+    }
+    $("task-list").innerHTML = tasks.slice(0, 8).map(function (t) {
+      var pct = t.target_count ? Math.min(100, (t.processed_count / t.target_count) * 100) : 0;
+      var cls = t.status === "running" ? "bg-tertiary" : t.status === "completed" ? "bg-secondary" : "bg-primary";
+      return '<div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-1.5">' +
+        '<div class="flex items-center justify-between gap-2">' +
+        '<span class="font-code-sm text-on-surface" dir="ltr">' + esc(t.task_id) + "</span>" +
+        '<span class="font-label-sm text-on-surface-variant">' + esc(t.platform) + " · " + esc(t.status === "completed" ? "منتهية" : t.status === "running" ? "جارية" : t.status) + "</span></div>" +
+        '<div class="h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full ' + cls + '" style="width:' + pct + '%"></div></div>' +
+        '<div class="flex items-center justify-between font-code-sm text-on-surface-variant">' +
+        '<span class="truncate" dir="ltr">' + esc(t.target) + "</span>" +
+        '<span class="font-metric-num text-on-surface shrink-0">' + nf(t.captured_count) + " / " + nf(t.target_count) + "</span></div></div>";
+    }).join("");
+  }
+
+  function visibleLeads() {
+    var q = state.query.trim().toLowerCase();
+    return (state.farm.leads || []).filter(function (l) {
+      if (!q) return true;
+      return [l.username, l.keyword, l.phone, l.comment, l.platform].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+  }
+
+  function renderLeads() {
+    var leads = visibleLeads();
+    $("leads-count").textContent = nf(leads.length) + " ليد معروض";
+    $("export-btn").disabled = !leads.length;
+    if (!leads.length) {
+      $("lead-list").innerHTML = '<div class="font-body-sm text-on-surface-variant py-2">لا ليدز مطابقة.</div>';
+      return;
+    }
+    $("lead-list").innerHTML = leads.slice(0, 40).map(function (l) {
+      return '<div class="flex items-start justify-between gap-space-sm py-2">' +
+        '<div class="min-w-0 flex flex-col gap-0.5">' +
+        '<span class="font-code-sm text-secondary truncate" dir="ltr">' + esc(l.username) + "</span>" +
+        '<span class="font-body-sm text-on-surface truncate">' + esc(l.comment) + "</span>" +
+        '<span class="font-label-sm text-on-surface-variant">' + esc(l.keyword) + " · " + esc(l.captured_at) + "</span></div>" +
+        '<span class="font-code-sm text-tertiary shrink-0" dir="ltr">' + esc(l.phone) + "</span></div>";
+    }).join("");
+  }
+
+  function loadAll() {
+    return Promise.allSettled([
+      fetchJSON(API, "/api/v1/farm/tasks").then(function (d) {
+        state.farm = d;
+        renderTasks();
+        renderLeads();
+        renderStats();
+      }),
+      fetchJSON(API, "/api/v1/whatsapp/campaigns").then(function (d) {
+        state.campaigns = d.campaigns || [];
+        renderStats();
+      }),
+      fetchJSON(ANTI, "/api/v1/security/proxies/status").then(function (d) {
+        state.proxies = d;
+        renderStats();
+      })
+    ]);
+  }
+
+  function connectWs() {
+    try {
+      var ws = new WebSocket(WS_URL);
+      state.ws = ws;
+      ws.onopen = function () {
+        state.retries = 0;
+        $("ws-state").textContent = "WS · متصل";
+        log("[ws] live feed connected", "text-tertiary");
+      };
+      ws.onmessage = function (ev) {
+        var d;
+        try { d = JSON.parse(ev.data); } catch (e) { return; }
+        if (d.type === "farm_snatcher_lead_captured") {
+          state.liveCount++;
+          log("[" + d.timestamp + "] 🎯 " + d.snatched_username + " · " + d.matched_keyword + " · " + d.phone, "text-secondary");
+          loadAll();
+        } else if (d.type === "whatsapp_dispatch") {
+          state.liveCount++;
+          log("[" + d.timestamp + "] ✔ " + d.used_channel + " → " + d.phone, "text-tertiary");
+        }
+      };
+      ws.onclose = function () {
+        $("ws-state").textContent = "WS · منقطع";
+        state.retries++;
+        setTimeout(connectWs, Math.min(15000, 1000 * Math.pow(1.5, state.retries)));
+      };
+      ws.onerror = function () {};
+    } catch (e) {
+      $("ws-state").textContent = "WS · خطأ";
+    }
+  }
+
+  function startSnatch() {
+    var keywords = $("keywords").value.split(",").map(function (k) { return k.trim(); }).filter(Boolean);
+    var btn = $("start-snatch");
+    btn.disabled = true;
+    fetchJSON(API, "/api/v1/farm/snatcher/start", {
+      method: "POST",
+      body: {
+        platform: $("platform").value,
+        target_account_or_url: $("target").value.trim(),
+        target_count: Math.max(5, Math.min(100, parseInt($("count").value, 10) || 12)),
+        keywords_filter: keywords.length ? keywords : ["بكم", "السعر"]
+      },
+      timeout: 30000
+    }).then(function (d) {
+      toast("بدأت مهمة الالتقاط " + d.task_id + " — الأحداث ستظهر مباشرة");
+      log("[api] snatcher " + d.task_id + " → " + $("target").value, "text-on-surface");
+      return loadAll();
+    }).catch(function (e) { toast("فشل بدء الالتقاط: " + e.message, true); })
+      .finally(function () { btn.disabled = false; });
+  }
+
+  function exportCsv() {
+    var leads = visibleLeads();
+    if (!leads.length) return;
+    var cols = ["task_id", "platform", "username", "phone", "keyword", "comment", "captured_at"];
+    var lines = [cols.join(",")];
+    leads.forEach(function (l) {
+      lines.push(cols.map(function (c) {
+        return '"' + String(l[c] == null ? "" : l[c]).replace(/"/g, '""') + '"';
+      }).join(","));
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "nexus-snatched-leads.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast("تم تصدير " + leads.length + " ليد حقيقي");
+  }
+
+  $("start-snatch").addEventListener("click", startSnatch);
+  $("export-btn").addEventListener("click", exportCsv);
+  $("lead-search").addEventListener("input", function (ev) { state.query = ev.target.value; renderLeads(); });
+
+  setInterval(function () {
+    fetchJSON(API, "/api/v1/farm/tasks").then(function (d) {
+      state.farm = d;
+      renderTasks();
+      renderLeads();
+      renderStats();
+    }).catch(function () {});
+  }, 4000);
+
+  document.documentElement.setAttribute("data-nexus-bound", "true");
+  loadAll().then(connectWs).catch(connectWs);
+})();
+</script>
+  <!-- nexus-live-badge-injected -->
+  <script src="../client-sdk/live-badge.js?v=5" defer></script>
+</body></html>
