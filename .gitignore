@@ -7,6 +7,9 @@ __pycache__/
 # ---- Secrets ----
 .env
 .env.local
+.env.production
+.env.deploy
+.env.*.local
 
 # ---- Node / frontend tooling ----
 node_modules/
