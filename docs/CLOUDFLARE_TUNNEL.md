@@ -6,6 +6,20 @@
 > الشرط الوحيد: جهاز يشغّل Docker ويبقى شغّالًا 24/7 (Windows مع Docker Desktop،
 > أو سيرفر صغير، أو VPS). لا يحتاج عنوان IP عام.
 
+## ٠) بدون نطاق (اختبار فقط): Quick Tunnel
+
+لو معندكش نطاق، تقدر تجرّب فورًا برابط عشوائي مجاني:
+
+```powershell
+docker compose -f deploy/docker-compose.yml `
+  -f deploy/docker-compose.quick-tunnel.yml up -d --build
+docker logs nexus_quick_tunnel 2>&1 | Select-String trycloudflare
+```
+
+الرابط هيظهر في السجلات بشكل `https://xxxx.trycloudflare.com`، **يتغيّر مع كل restart**،
+ومفيش TLS ثابت أو DNS تحت سيطرتك. للاستخدام الدائم لازم نطاق مضاف إلى Cloudflare
+والطريقة الموضحة أدناه.
+
 ## ١) أنشئ الـ Tunnel في Cloudflare
 
 1. افتح <https://one.dash.cloudflare.com> → **Networks → Tunnels → Create a tunnel**.
