@@ -17,6 +17,7 @@ ADMIN_IP=""
 REPO="https://github.com/wakewake88/nexus-lead-suite.git"
 DIR="/opt/nexus-lead-suite"
 DRY_RUN=0
+TUNNEL=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -25,19 +26,24 @@ while [[ $# -gt 0 ]]; do
     --repo) REPO="${2:-}"; shift 2 ;;
     --dir) DIR="${2:-}"; shift 2 ;;
     --dry-run) DRY_RUN=1; shift ;;
-    *) echo "unknown argument: $1" >&2; echo "usage: $0 --domain <domain> --admin-ip <ip> [--repo <url>] [--dir <path>] [--dry-run]" >&2; exit 2 ;;
+    --tunnel) TUNNEL=1; shift ;;
+    *) echo "unknown argument: $1" >&2; echo "usage: $0 --domain <domain> [--admin-ip <ip>] [--repo <url>] [--dir <path>] [--tunnel] [--dry-run]" >&2; exit 2 ;;
   esac
 done
 
-if [[ -z "$DOMAIN" || -z "$ADMIN_IP" ]]; then
-  echo "--domain and --admin-ip are required" >&2
+if [[ -z "$DOMAIN" ]]; then
+  echo "--domain is required" >&2
+  exit 2
+fi
+if [[ $TUNNEL -eq 0 && -z "$ADMIN_IP" ]]; then
+  echo "--admin-ip is required unless --tunnel is used" >&2
   exit 2
 fi
 if ! [[ "$DOMAIN" =~ ^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$ ]]; then
   echo "invalid domain: $DOMAIN" >&2
   exit 2
 fi
-if ! [[ "$ADMIN_IP" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+if [[ -n "$ADMIN_IP" ]] && ! [[ "$ADMIN_IP" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
   echo "invalid admin IPv4: $ADMIN_IP" >&2
   exit 2
 fi
@@ -52,7 +58,9 @@ run() {
 
 say() { echo; echo "==> $*"; }
 
-say " repository: $REPO | domain: $DOMAIN | admin SSH: $ADMIN_IP | dry-run: $DRY_RUN"
+MODE="Cloudflare Tunnel (no open ports)"
+[[ $TUNNEL -eq 0 ]] && MODE="Cloudflare Proxy + origin firewall"
+say " repository: $REPO | domain: $DOMAIN | mode: $MODE | admin SSH: ${ADMIN_IP:-none} | dry-run: $DRY_RUN"
 
 # ---------------------------------------------------------------------------
 # 0) Base tools (idempotent).
@@ -91,7 +99,11 @@ cd "$DIR"
 # ---------------------------------------------------------------------------
 say "preflight checks"
 [[ -f .env.production ]] || { echo "missing .env.production — copy .env.production.example and fill it" >&2; exit 2; }
-[[ -f deploy/certs/origin.pem && -f deploy/certs/origin.key ]] || { echo "missing Cloudflare Origin Certificate in deploy/certs/" >&2; exit 2; }
+if [[ $TUNNEL -eq 1 ]]; then
+  grep -Eq '^TUNNEL_TOKEN=.+$' .env.production || { echo "set TUNNEL_TOKEN from Cloudflare Zero Trust → Networks → Tunnels" >&2; exit 2; }
+else
+  [[ -f deploy/certs/origin.pem && -f deploy/certs/origin.key ]] || { echo "missing Cloudflare Origin Certificate in deploy/certs/" >&2; exit 2; }
+fi
 grep -Eq '^NEXUS_(API_TOKEN|JWT_SECRET)=.+$' .env.production || { echo "set NEXUS_API_TOKEN or NEXUS_JWT_SECRET in .env.production" >&2; exit 2; }
 grep -Eq '^POSTGRES_PASSWORD=.+$' .env.production || { echo "set POSTGRES_PASSWORD in .env.production" >&2; exit 2; }
 grep -q "NEXUS_CORS_ORIGINS=https://$DOMAIN" .env.production || { echo "NEXUS_CORS_ORIGINS must include https://$DOMAIN" >&2; exit 2; }
@@ -101,20 +113,28 @@ echo "preflight OK"
 # ---------------------------------------------------------------------------
 # 3) Generate origin config + Cloudflare ranges, then apply the firewall.
 # ---------------------------------------------------------------------------
-say "generating origin config and Cloudflare IP ranges"
-run python3 tools/build_origin_config.py
-run python3 tools/fetch_cloudflare_ips.py
+if [[ $TUNNEL -eq 0 ]]; then
+  say "generating origin config and Cloudflare IP ranges"
+  run python3 tools/build_origin_config.py
+  run python3 tools/fetch_cloudflare_ips.py
 
-say "firewall (Cloudflare-only 80/443, SSH from $ADMIN_IP)"
-run bash deploy/vps/harden-origin.sh --dry-run --admin-ip "$ADMIN_IP"
-if [[ $DRY_RUN -eq 0 ]]; then
-  run bash deploy/vps/harden-origin.sh --admin-ip "$ADMIN_IP"
+  say "firewall (Cloudflare-only 80/443, SSH from $ADMIN_IP)"
+  run bash deploy/vps/harden-origin.sh --dry-run --admin-ip "$ADMIN_IP"
+  if [[ $DRY_RUN -eq 0 ]]; then
+    run bash deploy/vps/harden-origin.sh --admin-ip "$ADMIN_IP"
+  fi
+else
+  say "tunnel mode: no published ports, no origin certificate, no firewall changes"
 fi
 
 # ---------------------------------------------------------------------------
-# 4) Start the stack with the production overlay.
+# 4) Start the stack.
 # ---------------------------------------------------------------------------
-COMPOSE=(docker compose --env-file .env.production -f deploy/docker-compose.yml -f deploy/docker-compose.prod.yml)
+if [[ $TUNNEL -eq 1 ]]; then
+  COMPOSE=(docker compose --env-file .env.production -f deploy/docker-compose.yml -f deploy/docker-compose.tunnel.yml)
+else
+  COMPOSE=(docker compose --env-file .env.production -f deploy/docker-compose.yml -f deploy/docker-compose.prod.yml)
+fi
 if [[ $DRY_RUN -eq 1 ]]; then
   echo "[dry-run] ${COMPOSE[@]} up -d --build"
   echo "[dry-run] curl -fsS https://$DOMAIN/health"
@@ -137,4 +157,8 @@ say "done"
 echo "UI:      https://$DOMAIN/screens/index.html"
 echo "Privacy: https://$DOMAIN/legal/privacy.html"
 echo "Terms:   https://$DOMAIN/legal/terms.html"
-echo "Refresh Cloudflare ranges monthly: python3 tools/fetch_cloudflare_ips.py && sudo bash deploy/vps/harden-origin.sh --admin-ip $ADMIN_IP"
+if [[ $TUNNEL -eq 0 ]]; then
+  echo "Refresh Cloudflare ranges monthly: python3 tools/fetch_cloudflare_ips.py && sudo bash deploy/vps/harden-origin.sh --admin-ip $ADMIN_IP"
+else
+  echo "Tunnel mode: rotate TUNNEL_TOKEN in Cloudflare Zero Trust when needed; no IP ranges to refresh."
+fi

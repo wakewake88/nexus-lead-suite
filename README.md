@@ -421,7 +421,8 @@ setAccessToken("رمز-المستخدم-أو-الخدمة"); // يُرسل مع 
 
 ### النشر خارجيًا
 
-الدليل الكامل: **`docs/CLOUDFLARE_VPS.md`**، مع سكربت `deploy/vps/deploy.sh` للتنفيذ بنقرة واحدة.
+بدون VPS استخدم **`docs/CLOUDFLARE_TUNNEL.md`** (لا منافذ مفتوحة ولا شهادة Origin).
+مع VPS استخدم **`docs/CLOUDFLARE_VPS.md`** وسكربت `deploy/vps/deploy.sh --domain ... --admin-ip ...`.
 يوفّر إعداد Cloudflare + VPS يحجب IP الأصلي
 (جدار ufw على نطاقات Cloudflare، رفض الوصول المباشر بـ `444`، شهادة Origin،
 وPostgreSQL/Redis على loopback فقط). التنفيذ يحتاج نطاقًا وخادمًا ومفاتيح حقيقية.

@@ -1,0 +1,25 @@
+# Cloudflare Tunnel overlay — no public IP, no open ports, no origin certificate.
+# Usage: docker compose --env-file .env.production \
+#   -f deploy/docker-compose.yml -f deploy/docker-compose.tunnel.yml up -d --build
+#
+# Create the tunnel in Cloudflare Zero Trust → Networks → Tunnels, copy the
+# token into .env.production as TUNNEL_TOKEN, then route the public hostname to
+# http://nginx:80 (Service Type HTTP, URL nginx:80 inside the Compose network).
+services:
+  # Tunnel reaches nginx over the internal network; nothing is published.
+  nginx:
+    ports: !override []
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: nexus_cloudflared
+    restart: always
+    command: ["tunnel", "--no-autoupdate", "run", "--token", "${TUNNEL_TOKEN}"]
+    depends_on:
+      nginx:
+        condition: service_started
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
