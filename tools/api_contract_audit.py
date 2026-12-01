@@ -231,12 +231,20 @@ def md_table(headers: Iterable[str], rows: Iterable[Iterable[Any]]) -> str:
     return "\n".join(out)
 
 
-def write_report(contracts: Dict[str, Any], frontend: Dict[str, Any], evidence: Dict[str, str]) -> None:
+def evidence_label(value: Any) -> str:
+    """Render an evidence reference as a readable ID, even when stored as a record."""
+    if isinstance(value, dict):
+        value = value.get("evidence_id") or value.get("summary_evidence_id") or value.get("bundle")
+    return str(value) if value else "—"
+
+
+def write_report(contracts: Dict[str, Any], frontend: Dict[str, Any], evidence: Dict[str, Any]) -> None:
     lines: List[str] = []
     lines.append("# تقرير عقود API — Nexus Lead & Social Suite")
     lines.append("")
     lines.append("> مُولَّد آليًا بواسطة `tools/api_contract_audit.py` من `openapi.json` الحقيقي للخدمات الأربع.")
     lines.append("> فحص البنية عبر REA `inspect_api_contract`، وفحص الأمان والتغطية محليًا.")
+    lines.append("> نطاق REA: العمليات المضمّنة تحت `paths` فقط؛ لا يحل `$ref` ولا يتحقق من التنفيذ وقت التشغيل أو الصلاحيات.")
     lines.append(f"> تاريخ التوليد: `{datetime.now(timezone.utc).isoformat(timespec='seconds')}`")
     lines.append("")
 
@@ -252,8 +260,8 @@ def write_report(contracts: Dict[str, Any], frontend: Dict[str, Any], evidence: 
     if any(c["security_schemes"] for c in contracts.values()):
         lines.append(
             "- مخطط `BearerAuth` معلن على كل عملية غير `/health`، لكن **فرضه اختياري**: "
-            "يتفعّل عند ضبط `NEXUS_API_TOKEN`، ويبقى مفتوحًا محليًا بدونه. "
-            "WebSocket لا يمر عبر هذا الحارس، وTLS/rate limiting خارج نطاق هذا التدقيق."
+            "يتفعّل عند ضبط `NEXUS_API_TOKEN`، ويبقى مفتوحًا محليًا بدونه (وضع `jwt` متاح عبر `NEXUS_JWT_SECRET`). "
+            "WebSocket لا يمر عبر حارس HTTP بل عبر تذكرة قصيرة، وTLS/rate limiting خارج نطاق هذا التدقيق."
         )
     lines.append("")
 
@@ -354,7 +362,7 @@ def write_report(contracts: Dict[str, Any], frontend: Dict[str, Any], evidence: 
 
     lines.append("## أدلة REA")
     lines.append("")
-    lines.append(md_table(["الخدمة", "Evidence ID"], [[n, f"`{evidence.get(n, '—')}`"] for n in contracts]))
+    lines.append(md_table(["الخدمة", "Evidence ID"], [[n, f"`{evidence_label(evidence.get(n))}`"] for n in contracts]))
     lines.append("")
     lines.append("## الملفات")
     lines.append("")

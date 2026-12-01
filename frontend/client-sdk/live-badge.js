@@ -23,10 +23,10 @@
   var SCHEME = location.protocol === "https:" ? "https" : "http";
   var ENDPOINTS = Object.assign(
     {
-      antiBan: SCHEME + "://" + HOST + ":8001",
-      scraping: SCHEME + "://" + HOST + ":8002",
-      whatsapp: SCHEME + "://" + HOST + ":8003",
-      backup: SCHEME + "://" + HOST + ":8004",
+      antiBan: location.origin,
+      scraping: location.origin,
+      whatsapp: location.origin,
+      backup: location.origin,
     },
     window.NEXUS_ENDPOINTS || {}
   );

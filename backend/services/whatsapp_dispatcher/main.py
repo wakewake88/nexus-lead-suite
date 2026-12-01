@@ -20,7 +20,8 @@ from enum import Enum
 from pydantic import BaseModel, Field
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect, BackgroundTasks, Query, status
 from fastapi.middleware.cors import CORSMiddleware
-from nexus_auth import install_bearer_auth
+from nexus_auth import install_auth_routes, install_bearer_auth, ws_authorized
+from nexus_guard import cors_origins, install_rate_limit
 
 from persistence import StatePersister
 
@@ -35,13 +36,17 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=cors_origins(),
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Accept", "X-Requested-With"],
+    expose_headers=["Retry-After", "X-RateLimit-Limit", "X-RateLimit-Remaining"],
 )
 
 # OpenAPI BearerAuth contract; enforcement activates when NEXUS_API_TOKEN is set.
+# Edge controls: explicit CORS, per-IP limits, login and WS tickets.
+install_rate_limit(app)
+install_auth_routes(app)
 install_bearer_auth(app, 8003)
 
 # ---------------------------------------------------------
@@ -602,6 +607,9 @@ async def get_farm_task(task_id: str):
 
 @app.websocket("/ws/v1/live-feed")
 async def websocket_live_feed(websocket: WebSocket):
+    if not ws_authorized(websocket, "live-feed"):
+        await websocket.close(code=4401, reason="Missing or invalid WebSocket ticket")
+        return
     """
     High-throughput WebSocket connection streaming real-time queue activities,
     active typing delays, delivery receipts, and AI Snatcher captures to the frontend.

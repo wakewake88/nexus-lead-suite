@@ -2,25 +2,26 @@
 
 > مُولَّد آليًا بواسطة `tools/api_contract_audit.py` من `openapi.json` الحقيقي للخدمات الأربع.
 > فحص البنية عبر REA `inspect_api_contract`، وفحص الأمان والتغطية محليًا.
-> تاريخ التوليد: `2026-11-30T17:54:27+00:00`
+> نطاق REA: العمليات المضمّنة تحت `paths` فقط؛ لا يحل `$ref` ولا يتحقق من التنفيذ وقت التشغيل أو الصلاحيات.
+> تاريخ التوليد: `2026-12-01T11:23:39+00:00`
 
 ## الملخص التنفيذي
 
-- **4 خدمات · 43 عملية API معلنة.**
+- **4 خدمات · 51 عملية API معلنة.**
 - **0 خدمات بلا أي مخطط مصادقة** (`securitySchemes` فارغ): لا يوجد.
-- الواجهة النشطة تستدعي **147** مسارًا API من **19** ملفًا.
+- الواجهة النشطة تستدعي **149** مسارًا API من **20** ملفًا.
 - مراجع واجهة نشطة غير مطابقة لعقد معلن: **0**.
 - ملفات SDK غير مستوردة تحتوي مراجع قديمة: **0** ملف.
-- مخطط `BearerAuth` معلن على كل عملية غير `/health`، لكن **فرضه اختياري**: يتفعّل عند ضبط `NEXUS_API_TOKEN`، ويبقى مفتوحًا محليًا بدونه. WebSocket لا يمر عبر هذا الحارس، وTLS/rate limiting خارج نطاق هذا التدقيق.
+- مخطط `BearerAuth` معلن على كل عملية غير `/health`، لكن **فرضه اختياري**: يتفعّل عند ضبط `NEXUS_API_TOKEN`، ويبقى مفتوحًا محليًا بدونه (وضع `jwt` متاح عبر `NEXUS_JWT_SECRET`). WebSocket لا يمر عبر حارس HTTP بل عبر تذكرة قصيرة، وTLS/rate limiting خارج نطاق هذا التدقيق.
 
 ## جدول الخدمات
 
 | الخدمة | المنفذ | OpenAPI | العمليات | مخططات الأمان | Servers |
 |---|---|---|---|---|---|
-| anti_ban_gateway | 8001 | 3.1.0 | 13 | 1 | 1 |
-| scraping_queues | 8002 | 3.1.0 | 8 | 1 | 1 |
-| whatsapp_dispatcher | 8003 | 3.1.0 | 11 | 1 | 1 |
-| backup_dr | 8004 | 3.1.0 | 11 | 1 | 1 |
+| anti_ban_gateway | 8001 | 3.1.0 | 15 | 1 | 1 |
+| scraping_queues | 8002 | 3.1.0 | 10 | 1 | 1 |
+| whatsapp_dispatcher | 8003 | 3.1.0 | 13 | 1 | 1 |
+| backup_dr | 8004 | 3.1.0 | 13 | 1 | 1 |
 
 ## العمليات المعلنة
 
@@ -30,6 +31,8 @@
 
 | Method | Path | Summary | Tags |
 |---|---|---|---|
+| POST | `/api/v1/auth/login` | Issue a role access token | Authentication |
+| POST | `/api/v1/auth/ws-ticket` | Issue a short-lived WebSocket ticket | Authentication |
 | GET | `/health` | Health Check | Ops |
 | GET | `/api/v1/security/proxies/status` | Get Proxies Status | Proxies & Security |
 | GET | `/api/v1/security/events` | List Security Events | Security Events |
@@ -50,6 +53,8 @@
 
 | Method | Path | Summary | Tags |
 |---|---|---|---|
+| POST | `/api/v1/auth/login` | Issue a role access token | Authentication |
+| POST | `/api/v1/auth/ws-ticket` | Issue a short-lived WebSocket ticket | Authentication |
 | GET | `/health` | Health Check | Ops |
 | POST | `/api/v1/scraper/b2b/start` | Start B2B Scraping Job | Scraping Engine |
 | GET | `/api/v1/tasks/{task_id}/status` | Get Task Status | Task Queue & Control |
@@ -65,6 +70,8 @@
 
 | Method | Path | Summary | Tags |
 |---|---|---|---|
+| POST | `/api/v1/auth/login` | Issue a role access token | Authentication |
+| POST | `/api/v1/auth/ws-ticket` | Issue a short-lived WebSocket ticket | Authentication |
 | GET | `/health` | Health Check | Ops |
 | POST | `/api/v1/whatsapp/validate-bulk` | Validate Phone Numbers Bulk | WhatsApp Validator |
 | GET | `/api/v1/whatsapp/channels` | Get Sending Channels | WhatsApp Channels |
@@ -83,6 +90,8 @@
 
 | Method | Path | Summary | Tags |
 |---|---|---|---|
+| POST | `/api/v1/auth/login` | Issue a role access token | Authentication |
+| POST | `/api/v1/auth/ws-ticket` | Issue a short-lived WebSocket ticket | Authentication |
 | GET | `/health` | Health | Ops |
 | GET | `/api/v1/backups` | List Backups | Backups |
 | POST | `/api/v1/backups` | Create Backup | Backups |
@@ -105,10 +114,10 @@
 
 | الخدمة | مراجع مطابقة |
 |---|---|
-| anti_ban_gateway | 53 |
-| backup_dr | 25 |
-| scraping_queues | 23 |
-| whatsapp_dispatcher | 46 |
+| anti_ban_gateway | 55 |
+| backup_dr | 27 |
+| scraping_queues | 25 |
+| whatsapp_dispatcher | 48 |
 
 كل مراجع `/api/v1/...` النشطة تطابقت مع مسار معلن (مع تطبيع المعاملات).
 
@@ -116,10 +125,10 @@
 
 | الخدمة | Evidence ID |
 |---|---|
-| anti_ban_gateway | `ev_1dd7a0445e66923104e3ded588d22f6b7ffc08b9587d1771ab7e57036af1d7ea` |
-| scraping_queues | `ev_7ffc37f10dc6081abf50036a1efabb6779dad77a8e995acbb2d7c472ed97ad80` |
-| whatsapp_dispatcher | `ev_71b0fa85712fc939dcb3ff26cd70e5372e6f691a66646f89b9678d81abf5a26e` |
-| backup_dr | `ev_9d6ea84345470f2faa92fa38ea54ae7a0cd300066889a42c77d5993f07e02f29` |
+| anti_ban_gateway | `ev_6271f4e6302a69d00c7404977555bb5be0301a751902e71e47dfd4b6411427a4` |
+| scraping_queues | `ev_60979f995df5c6eef02a0fa5edeba590a359825cab33bb662fccea72d327404b` |
+| whatsapp_dispatcher | `ev_effb3d04ebd68999f982b5fac171e97598f1acba7032682196d10f18fd2a320a` |
+| backup_dr | `ev_0d33537ea4e4b060a96d2f3a64afe27c7cad19b68c2db55a3d1f98a5d770aa84` |
 
 ## الملفات
 

@@ -17,8 +17,10 @@ Enterprise Social Automation, B2B Lead Scraping & Cyber Sentinel Hub.
 .\run-local.ps1
 ```
 
-يشغّل الخدمات الأربع + سيرفر الواجهة **كعمليات مستقلة** (تعيش بعد إغلاق النافذة)،
-ويتخطى أي خدمة تعمل بالفعل، وينتظر جاهزيتها عبر `/health` قبل أن يطبع الروابط.
+يشغّل الخدمات الأربع + **بوابة محلية نفس الأصل** على `:8080` كعمليات مستقلة (تعيش بعد إغلاق النافذة).
+البوابة تقدّم `frontend/` وتُوكّل `/api/*` و`/ws/*` إلى `:8001`–`:8004`، فتعمل الشاشات
+بنفس المسارات التي تستخدمها خلف Nginx بلا عناوين مطلقة. يتخطى أي خدمة تعمل بالفعل،
+وينتظر جاهزيتها عبر `/health` قبل أن يطبع الروابط.
 
 ```powershell
 .\run-local.ps1 -Restart     # إيقاف ثم تشغيل نظيف
@@ -42,6 +44,7 @@ python -m http.server 8080
 
 ثم افتح <http://localhost:8080/screens/index.html>.
 
+> هذه معاينة **ثابتة فقط** بلا API؛ للربط الحقيقي استخدم `.\run-local.ps1` أو Docker.
 > الخدمات تعمل بدون Redis في وضع in-memory (للتطوير فقط).
 
 ### 3) البيئة الكاملة (Docker)
@@ -76,6 +79,17 @@ docker compose --env-file .env -f deploy/docker-compose.yml up -d --build
 ```
 
 ثم افتح <http://localhost/> (أو المنفذ من `NGINX_HTTP_PORT`).
+
+### TLS محلي (شهادة ذاتية التوقيع)
+
+```powershell
+python tools\gen_dev_cert.py                       # deploy/certs/nexus.crt|key (لا تُرفع للـ Git)
+docker compose --env-file .env -f deploy/docker-compose.yml -f deploy/docker-compose.dev.yml up -d --build   # HTTPS على :8443
+curl -k https://127.0.0.1:8443/health
+```
+
+الشهادة تغطي `localhost` و`127.0.0.1` فقط، وهي **للتطوير المحلي**. رأس `Strict-Transport-Security`
+يُضاف على HTTPS فقط، ولا يُضاف على HTTP.
 
 للتحقق من الحزمة كاملة عبر البوابة، أضف طبقة التطوير ثم شغّل الفحص:
 
@@ -150,6 +164,7 @@ nexus-lead-suite/
 │   ├── index.html                   # تحويل إلى screens/index.html
 │   ├── client-sdk/
 │   │   ├── nexus-api.js             # عميل موحّد للخدمات الأربع (المستخدم فعليًا)
+│   │   ├── auth.js                  # الرمز/الدخول/تذاكر WS + تغليف fetch/WebSocket
 │   │   ├── live-badge.js            # شارة الحالة + ربط data-live في كل الشاشات
 │   │   └── websocket_client.js      # عميل البث اللحظي مع reconnect
 │   └── screens/
@@ -161,6 +176,12 @@ nexus-lead-suite/
 ├── stop-local.ps1                   # إيقاف كل الخدمات
 ├── tools/
 │   ├── smoke_test.py                # فحص صحة شامل (15 فحصًا) — صالح لـ CI
+│   ├── security_selftest.py         # مصفوفة المصادقة/RBAC/WS/429/CORS
+│   ├── local_gateway.py             # بوابة same-origin لـ run-local.ps1
+│   ├── install_security_modules.py  # توزيع nexus_auth/nexus_guard على الخدمات
+│   ├── patch_nginx.py               # حدود الحافة + HSTS + TLS
+│   ├── gen_dev_cert.py              # شهادة محلية ذاتية التوقيع
+│   ├── unify_frontend_origin.py     # توحيد أصل الشاشات وحقن auth.js
 │   └── build_project.py             # مولّد المشروع من تصدير Stitch
 └── README.md
 ```
@@ -195,9 +216,10 @@ nexus-lead-suite/
 
 | الخدمة | العنوان |
 |--------|---------|
-| الواجهة الأمامية | `http://localhost/` |
+| الواجهة الأمامية | `http://localhost/` (أو `:8080` محليًا) |
 | بوابة API | `http://localhost/api/v1/` |
-| WebSocket | `ws://localhost/ws/campaigns/stream` |
+| HTTPS محلي | `https://localhost:8443/` — شهادة ذاتية التوقيع |
+| WebSocket | `ws(s)://localhost/ws/v1/live-feed` · `/ws/v1/security-events` |
 | PostgreSQL | `localhost:5432` — قاعدة `nexus_lead_suite` |
 | Redis | `localhost:6379` |
 | anti_ban_gateway | `http://localhost:8001/` |
@@ -342,20 +364,36 @@ const drill   = await api.backup.drill();           // تدريب كوارث + R
 <script>window.NEXUS_ENDPOINTS = { antiBan: "", scraping: "", whatsapp: "", backup: "" };</script>
 ```
 
-### المصادقة `BearerAuth`
+### الأمان: المصادقة والصلاحيات والحدود
 
-كل خدمة تنشر الآن مخطط أمان `BearerAuth` في OpenAPI وتضع `security` على كل عملية غير `/health`، مع `servers` يشير إلى `http://127.0.0.1:<port>` افتراضيًا.
+كل خدمة تنشر `BearerAuth` في OpenAPI وتضع `security` على كل عملية غير `/health`، مع `servers` يشير إلى `http://127.0.0.1:<port>` افتراضيًا. الفرض اختياري ثلاثي الأوضاع:
 
-الفرض اختياري وحقيقي: عند ضبط `NEXUS_API_TOKEN` على الخدمة تُرفض كل طلبات `/api/` التي لا تحمل `Authorization: Bearer <token>` بـ **401** و`WWW-Authenticate: Bearer`. وعند تركه فارغًا (الافتراضي المحلي) يبقى السلوك مفتوحًا حتى تعمل الشاشات والفحص الحي دون تعديل.
+| الوضع | التفعيل | السلوك |
+|---|---|---|
+| `open` | لا متغيرات (الافتراضي المحلي) | الشاشات والفحص يعملان بلا رموز |
+| `static` | `NEXUS_API_TOKEN=...` | طلبات `/api/` بلا `Authorization: Bearer <token>` → `401` + `WWW-Authenticate` |
+| `jwt` | `NEXUS_JWT_SECRET=...` + مستخدمون | `POST /api/v1/auth/login` يُصدر رمز HS256 بأدوار `viewer`/`operator`/`admin` |
+
+- **RBAC حسب الطريقة:** `viewer` قراءة فقط، `operator` قراءة+كتابة، `admin` الكل. `DELETE` و`POST /api/v1/dr/schedule` للأدمن فقط. `NEXUS_API_TOKEN` يعمل كصلاحية `admin` أيضًا.
+- **تذاكر WebSocket:** `POST /api/v1/auth/ws-ticket` يُصدر تذكرة بمدة 60 ثانية مرتبطة بـ `scope`؛ يُمرَّر كـ `?ticket=` أو `?access_token=`. بدون تذكرة في وضع `static`/`jwt` يُرفض الـ upgrade بـ `4401`. عميل الواجهة يحدّث التذكرة كل 45 ثانية تلقائيًا.
+- **CORS:** قائمة بيضاء صريحة في `NEXUS_CORS_ORIGINS` (لا `*`)، تغطي `:8080` و`:8443` محليًا.
+- **حدود المعدل:** 600 req/min لكل IP في الخدمة + 20/min للدخول، و30 req/s على حافة Nginx (429 + `Retry-After`).
+- **TLS محلي:** `:8443` بشهادة ذاتية؛ HSTS على HTTPS فقط. الإنتاج يحتاج نطاقًا وشهادة CA حقيقية.
+- الأسرار تُوضع في `.env` (مستبعد من Git) ولا تُسجَّل في الشاشات.
 
 ```js
 import { api, setAccessToken } from "../client-sdk/nexus-api.js";
 setAccessToken("رمز-المستخدم-أو-الخدمة"); // يُرسل مع كل طلب
 ```
 
-- الأسرار تُوضع في `.env` ولا تُسجَّل في الشاشات أو السجلات.
-- WebSocket لا يمر عبر حارس HTTP؛ يحتاج آلية تذكرة منفصلة قبل الاعتماد عليه في الإنتاج.
-- هذا المخطط لا يغني عن TLS ولا عن rate limiting؛ الاستخدام الخارجي العام ما زال مؤجلًا حتى يُستكمل الثلاثة.
+اختبار الأمان في-process بلا Docker:
+
+```powershell
+.\.venv\Scripts\python.exe tools\security_selftest.py   # open/static/jwt/RBAC/WS ticket/429/CORS
+```
+
+> الاستخدام الخارجي العام **ما زال مؤجلًا** حتى تُضبط الأسرار الحقيقية وشهادة موثوقة،
+> وتتوفر مفاتيح التكاملات (Meta/Google/Twilio). لا تعرّض الخدمات للإنترنت بوضع `open`.
 
 ---
 

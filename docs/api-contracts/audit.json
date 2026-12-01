@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T17:54:27+00:00",
+  "generated_at": "2026-12-01T11:23:39+00:00",
   "services": {
     "anti_ban_gateway": {
       "port": 8001,
@@ -13,6 +13,38 @@
         }
       ],
       "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/login",
+          "summary": "Issue a role access token",
+          "tags": [
+            "Authentication"
+          ],
+          "operationId": "login_api_v1_auth_login_post",
+          "security": null,
+          "responses": [
+            "200",
+            "422"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/ws-ticket",
+          "summary": "Issue a short-lived WebSocket ticket",
+          "tags": [
+            "Authentication"
+          ],
+          "operationId": "ws_ticket_api_v1_auth_ws_ticket_post",
+          "security": [
+            {
+              "BearerAuth": []
+            }
+          ],
+          "responses": [
+            "200",
+            "422"
+          ]
+        },
         {
           "method": "GET",
           "path": "/health",
@@ -240,13 +272,13 @@
           ]
         }
       ],
-      "operation_count": 13,
+      "operation_count": 15,
       "security_schemes": {
         "BearerAuth": {
           "type": "http",
           "scheme": "bearer",
           "bearerFormat": "opaque",
-          "description": "Set NEXUS_API_TOKEN on the service and send it as 'Authorization: Bearer <token>'."
+          "description": "Send NEXUS_API_TOKEN as a service admin token, or a role token from POST /api/v1/auth/login as 'Authorization: Bearer <token>'."
         }
       },
       "global_security": null,
@@ -267,6 +299,38 @@
         }
       ],
       "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/login",
+          "summary": "Issue a role access token",
+          "tags": [
+            "Authentication"
+          ],
+          "operationId": "login_api_v1_auth_login_post",
+          "security": null,
+          "responses": [
+            "200",
+            "422"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/ws-ticket",
+          "summary": "Issue a short-lived WebSocket ticket",
+          "tags": [
+            "Authentication"
+          ],
+          "operationId": "ws_ticket_api_v1_auth_ws_ticket_post",
+          "security": [
+            {
+              "BearerAuth": []
+            }
+          ],
+          "responses": [
+            "200",
+            "422"
+          ]
+        },
         {
           "method": "GET",
           "path": "/health",
@@ -407,13 +471,13 @@
           ]
         }
       ],
-      "operation_count": 8,
+      "operation_count": 10,
       "security_schemes": {
         "BearerAuth": {
           "type": "http",
           "scheme": "bearer",
           "bearerFormat": "opaque",
-          "description": "Set NEXUS_API_TOKEN on the service and send it as 'Authorization: Bearer <token>'."
+          "description": "Send NEXUS_API_TOKEN as a service admin token, or a role token from POST /api/v1/auth/login as 'Authorization: Bearer <token>'."
         }
       },
       "global_security": null,
@@ -434,6 +498,38 @@
         }
       ],
       "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/login",
+          "summary": "Issue a role access token",
+          "tags": [
+            "Authentication"
+          ],
+          "operationId": "login_api_v1_auth_login_post",
+          "security": null,
+          "responses": [
+            "200",
+            "422"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/ws-ticket",
+          "summary": "Issue a short-lived WebSocket ticket",
+          "tags": [
+            "Authentication"
+          ],
+          "operationId": "ws_ticket_api_v1_auth_ws_ticket_post",
+          "security": [
+            {
+              "BearerAuth": []
+            }
+          ],
+          "responses": [
+            "200",
+            "422"
+          ]
+        },
         {
           "method": "GET",
           "path": "/health",
@@ -627,13 +723,13 @@
           ]
         }
       ],
-      "operation_count": 11,
+      "operation_count": 13,
       "security_schemes": {
         "BearerAuth": {
           "type": "http",
           "scheme": "bearer",
           "bearerFormat": "opaque",
-          "description": "Set NEXUS_API_TOKEN on the service and send it as 'Authorization: Bearer <token>'."
+          "description": "Send NEXUS_API_TOKEN as a service admin token, or a role token from POST /api/v1/auth/login as 'Authorization: Bearer <token>'."
         }
       },
       "global_security": null,
@@ -654,6 +750,38 @@
         }
       ],
       "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/login",
+          "summary": "Issue a role access token",
+          "tags": [
+            "Authentication"
+          ],
+          "operationId": "login_api_v1_auth_login_post",
+          "security": null,
+          "responses": [
+            "200",
+            "422"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/ws-ticket",
+          "summary": "Issue a short-lived WebSocket ticket",
+          "tags": [
+            "Authentication"
+          ],
+          "operationId": "ws_ticket_api_v1_auth_ws_ticket_post",
+          "security": [
+            {
+              "BearerAuth": []
+            }
+          ],
+          "responses": [
+            "200",
+            "422"
+          ]
+        },
         {
           "method": "GET",
           "path": "/health",
@@ -845,13 +973,13 @@
           ]
         }
       ],
-      "operation_count": 11,
+      "operation_count": 13,
       "security_schemes": {
         "BearerAuth": {
           "type": "http",
           "scheme": "bearer",
           "bearerFormat": "opaque",
-          "description": "Set NEXUS_API_TOKEN on the service and send it as 'Authorization: Bearer <token>'."
+          "description": "Send NEXUS_API_TOKEN as a service admin token, or a role token from POST /api/v1/auth/login as 'Authorization: Bearer <token>'."
         }
       },
       "global_security": null,
@@ -862,11 +990,13 @@
     }
   },
   "frontend": {
-    "files_scanned": 24,
-    "files_with_api": 19,
-    "references": 147,
+    "files_scanned": 25,
+    "files_with_api": 20,
+    "references": 149,
     "by_service": {
       "anti_ban_gateway": {
+        "/api/v1/auth/ws-ticket": 1,
+        "/api/v1/auth/login": 1,
         "/api/v1/security/proxies/status": 14,
         "/api/v1/security/proxies/{}/rotate": 1,
         "/api/v1/security/rotate-ip": 1,
@@ -878,7 +1008,22 @@
         "/api/v1/security/totp/generate": 1,
         "/api/v1/security/proxies/": 5
       },
+      "scraping_queues": {
+        "/api/v1/auth/ws-ticket": 1,
+        "/api/v1/auth/login": 1,
+        "/api/v1/scraper/b2b/start": 4,
+        "/api/v1/tasks": 6,
+        "/api/v1/tasks/{}/status": 2,
+        "/api/v1/tasks/{}/pause": 1,
+        "/api/v1/tasks/{}/resume": 1,
+        "/api/v1/tasks/{}/boost": 1,
+        "/api/v1/scraper/b2b/results{}": 1,
+        "/api/v1/scraper/b2b/results": 2,
+        "/api/v1/tasks/": 5
+      },
       "whatsapp_dispatcher": {
+        "/api/v1/auth/ws-ticket": 1,
+        "/api/v1/auth/login": 1,
         "/api/v1/whatsapp/channels": 6,
         "/api/v1/whatsapp/validate-bulk": 1,
         "/api/v1/whatsapp/campaigns/send": 3,
@@ -891,18 +1036,9 @@
         "/api/v1/farm/snatcher/start": 7,
         "/api/v1/whatsapp/campaigns/": 5
       },
-      "scraping_queues": {
-        "/api/v1/scraper/b2b/start": 4,
-        "/api/v1/tasks": 6,
-        "/api/v1/tasks/{}/status": 2,
-        "/api/v1/tasks/{}/pause": 1,
-        "/api/v1/tasks/{}/resume": 1,
-        "/api/v1/tasks/{}/boost": 1,
-        "/api/v1/scraper/b2b/results{}": 1,
-        "/api/v1/scraper/b2b/results": 2,
-        "/api/v1/tasks/": 5
-      },
       "backup_dr": {
+        "/api/v1/auth/ws-ticket": 1,
+        "/api/v1/auth/login": 1,
         "/api/v1/backups": 5,
         "/api/v1/backups/{}/verify": 1,
         "/api/v1/backups/{}/restore": 1,
@@ -917,14 +1053,57 @@
     "unresolved": [],
     "stale": [],
     "referenced_js": [
+      "frontend/client-sdk/auth.js",
       "frontend/client-sdk/live-badge.js",
       "frontend/client-sdk/nexus-api.js"
     ]
   },
   "rea_evidence": {
-    "anti_ban_gateway": "ev_1dd7a0445e66923104e3ded588d22f6b7ffc08b9587d1771ab7e57036af1d7ea",
-    "scraping_queues": "ev_7ffc37f10dc6081abf50036a1efabb6779dad77a8e995acbb2d7c472ed97ad80",
-    "whatsapp_dispatcher": "ev_71b0fa85712fc939dcb3ff26cd70e5372e6f691a66646f89b9678d81abf5a26e",
-    "backup_dr": "ev_9d6ea84345470f2faa92fa38ea54ae7a0cd300066889a42c77d5993f07e02f29"
+    "_scope": "REA inspect_api_contract — inline operations under paths only; $ref is not resolved, runtime behavior and security are not verified.",
+    "_bundle": "docs/api-contracts/rea/security-contracts.evidence.json",
+    "anti_ban_gateway": {
+      "evidence_id": "ev_6271f4e6302a69d00c7404977555bb5be0301a751902e71e47dfd4b6411427a4",
+      "summary_evidence_id": "ev_02ddc715bf183dc9558141015d67703fac126d286a29f1c51ee4935b8e6ea199",
+      "sha256": "1a0b15580d94159945d224a63b21e4028e53889688e5336df167d706277b4165",
+      "operations": 15,
+      "unknown": 0,
+      "diagnostics": 0,
+      "openapi": "3.1.0",
+      "source_coverage": "complete-within-scope",
+      "bundle": "docs/api-contracts/rea/security-contracts.evidence.json"
+    },
+    "scraping_queues": {
+      "evidence_id": "ev_60979f995df5c6eef02a0fa5edeba590a359825cab33bb662fccea72d327404b",
+      "summary_evidence_id": "ev_e4511026b704a2bfb1ca5d3ab7cb3cc1e3e06a687925abf3243fb91bbc3b6cdb",
+      "sha256": "92e8d2f5c15a79803673ce23805821288f1e2908efb0ecbc8a9096ac1a272654",
+      "operations": 10,
+      "unknown": 0,
+      "diagnostics": 0,
+      "openapi": "3.1.0",
+      "source_coverage": "complete-within-scope",
+      "bundle": "docs/api-contracts/rea/security-contracts.evidence.json"
+    },
+    "whatsapp_dispatcher": {
+      "evidence_id": "ev_effb3d04ebd68999f982b5fac171e97598f1acba7032682196d10f18fd2a320a",
+      "summary_evidence_id": "ev_5fd693ee9bbbb0b914a6426c622bd5aa47da0ab84dfab2dacefe9160ba0fe654",
+      "sha256": "a3d82f045a011dba763e01e19eeae1435bb32a0006ad73a67e83b873c08bd287",
+      "operations": 13,
+      "unknown": 0,
+      "diagnostics": 0,
+      "openapi": "3.1.0",
+      "source_coverage": "complete-within-scope",
+      "bundle": "docs/api-contracts/rea/security-contracts.evidence.json"
+    },
+    "backup_dr": {
+      "evidence_id": "ev_0d33537ea4e4b060a96d2f3a64afe27c7cad19b68c2db55a3d1f98a5d770aa84",
+      "summary_evidence_id": "ev_e7ce8bb79ecac5c138542d6d0f111eb849fcb7330d552d9ce266b8b0fdd2653d",
+      "sha256": "d3b8f4463de2a4b8e624ba3cc83a7f055f99180dd49270a1cd1171c5dad5decc",
+      "operations": 13,
+      "unknown": 0,
+      "diagnostics": 0,
+      "openapi": "3.1.0",
+      "source_coverage": "complete-within-scope",
+      "bundle": "docs/api-contracts/rea/security-contracts.evidence.json"
+    }
   }
 }

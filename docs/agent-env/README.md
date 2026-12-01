@@ -71,8 +71,10 @@ agent-env run .
 
 ## إعادة التسجيل
 
-نقطة البداية تستخدم نسخة التقاط من الشاشة تجعل الـ API same-origin عبر Nginx:
-`frontend/screens/_agentenv/04_farm_automation.html` (الفرق الوحيد: `API = location.origin`).
+نقطة البداية تستخدم نسخة التقاط من الشاشة:
+`frontend/screens/_agentenv/04_farm_automation.html`. جميع الشاشات الآن same-origin عبر
+Nginx، وتحقن `client-sdk/auth.js` لتمرير الرمز وتذاكر WS؛ في وضع `open` المحلي لا تُرسل
+رموز، لذا يبقى الالتقاط القديم صالحًا.
 ثم:
 
 ```powershell

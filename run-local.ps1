@@ -102,9 +102,10 @@ if (-not $NoPreview) {
     if (Test-Port $PreviewPort) {
         Write-Warn2 "الواجهة تعمل بالفعل على $PreviewPort — تم تخطيها"
     } else {
-        Start-Process -FilePath "python" `
-            -ArgumentList "-m", "http.server", "$PreviewPort", "--bind", "127.0.0.1" `
-            -WorkingDirectory (Join-Path $Root "frontend") -WindowStyle Hidden `
+        # Same-origin gateway: serves frontend/ and proxies /api + /ws to 8001-8004
+        Start-Process -FilePath $VenvPython `
+            -ArgumentList "-m", "uvicorn", "local_gateway:app", "--app-dir", "tools", "--host", "127.0.0.1", "--port", "$PreviewPort" `
+            -WorkingDirectory $Root -WindowStyle Hidden `
             -RedirectStandardOutput (Join-Path $LogDir "$PreviewPort.out") `
             -RedirectStandardError  (Join-Path $LogDir "$PreviewPort.err") | Out-Null
         Write-Ok "الواجهة      →  http://127.0.0.1:$PreviewPort/screens/index.html"

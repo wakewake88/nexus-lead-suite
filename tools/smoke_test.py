@@ -552,11 +552,11 @@ def check_wired_screens(base):
     assert ":8004" in backup, "الشاشة 13 لا تشير إلى الخدمة :8004"
     assert "startRestoreSimulation" not in backup, "بقايا محاكاة في الشاشة 13"
     accounts = httpx.get(f"{base}:8080/screens/07_accounts_firewall.html", timeout=10).text
-    assert ":8001" in accounts, "الشاشة 07 لا تشير إلى الخدمة :8001"
+    assert ":8001" in accounts or "location.origin" in accounts, "الشاشة 07 لا تشير إلى الخدمة :8001 أو البوابة"
     assert "api/v1/accounts/" in accounts, "الشاشة 07 لا تستدعي سجل الحسابات"
     assert "setTimeout(() => {" not in accounts, "بقايا محاكاة فحص في الشاشة 07"
     farm = httpx.get(f"{base}:8080/screens/04_farm_automation.html", timeout=10).text
-    assert ":8003" in farm, "الشاشة 04 لا تشير إلى خدمة الواتساب :8003"
+    assert ":8003" in farm or "location.origin" in farm, "الشاشة 04 لا تشير إلى خدمة الواتساب :8003 أو البوابة"
     assert "api/v1/whatsapp/campaigns/send" in farm, "الشاشة 04 لا تستدعي إطلاق الحملات"
     assert "api/v1/farm/snatcher/start" in farm, "الشاشة 04 لا تستدعي مزرعة الالتقاط"
     assert "ws/v1/live-feed" in farm, "الشاشة 04 لا تتصل ببث الأحداث الحقيقي"

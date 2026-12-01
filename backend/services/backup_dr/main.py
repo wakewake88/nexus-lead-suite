@@ -36,7 +36,8 @@ from typing import Any, Dict, List, Optional
 import httpx
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from nexus_auth import install_bearer_auth
+from nexus_auth import install_auth_routes, install_bearer_auth, ws_authorized
+from nexus_guard import cors_origins, install_rate_limit
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
@@ -539,13 +540,17 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=cors_origins(),
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Accept", "X-Requested-With"],
+    expose_headers=["Retry-After", "X-RateLimit-Limit", "X-RateLimit-Remaining"],
 )
 
 # OpenAPI BearerAuth contract; enforcement activates when NEXUS_API_TOKEN is set.
+# Edge controls: explicit CORS, per-IP limits, login and WS tickets.
+install_rate_limit(app)
+install_auth_routes(app)
 install_bearer_auth(app, 8004)
 
 

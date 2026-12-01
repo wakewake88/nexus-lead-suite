@@ -14,21 +14,30 @@
 const HOST = typeof location !== "undefined" && location.hostname ? location.hostname : "127.0.0.1";
 const SCHEME = typeof location !== "undefined" && location.protocol === "https:" ? "https" : "http";
 
-// Optional shared bearer token. Services enforce it only when NEXUS_API_TOKEN
+// Optional bearer token. Read per request so auth.js can set it after this
+// module loads. Services enforce it only when NEXUS_API_TOKEN / NEXUS_JWT_SECRET
 // is set on the server; otherwise the calls stay open for local/demo use.
-let accessToken =
-  (typeof globalThis !== "undefined" && globalThis.NEXUS_API_TOKEN) || null;
-
-export function setAccessToken(token) {
-  accessToken = token || null;
+function currentToken() {
+  return (typeof globalThis !== "undefined" && globalThis.NEXUS_API_TOKEN) || "";
 }
 
-export const DEFAULT_ENDPOINTS = {
-  antiBan: `${SCHEME}://${HOST}:8001`,
-  scraping: `${SCHEME}://${HOST}:8002`,
-  whatsapp: `${SCHEME}://${HOST}:8003`,
-  backup: `${SCHEME}://${HOST}:8004`,
-};
+export function setAccessToken(token) {
+  const value = token || "";
+  if (typeof globalThis !== "undefined") globalThis.NEXUS_API_TOKEN = value;
+}
+
+// When the page is served by the Nginx gateway, use same-origin paths. Keep the
+// per-service ports only for pages opened directly from disk.
+const SERVED = typeof location !== "undefined" && /^https?:$/.test(location.protocol);
+
+export const DEFAULT_ENDPOINTS = SERVED
+  ? { antiBan: "", scraping: "", whatsapp: "", backup: "" }
+  : {
+      antiBan: `${SCHEME}://${HOST}:8001`,
+      scraping: `${SCHEME}://${HOST}:8002`,
+      whatsapp: `${SCHEME}://${HOST}:8003`,
+      backup: `${SCHEME}://${HOST}:8004`,
+    };
 
 export function resolveEndpoints() {
   return { ...DEFAULT_ENDPOINTS, ...(globalThis.NEXUS_ENDPOINTS || {}) };
@@ -56,7 +65,8 @@ async function request(baseUrl, path, { method = "GET", body, timeout = 8000, si
   try {
     const headers = {};
     if (body) headers["Content-Type"] = "application/json";
-    if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
+    const token = currentToken();
+    if (token) headers.Authorization = `Bearer ${token}`;
     const res = await fetch(url, {
       method,
       headers: Object.keys(headers).length ? headers : undefined,
