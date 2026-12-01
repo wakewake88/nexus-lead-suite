@@ -55,6 +55,23 @@ AUTH_LOCATION = '''        # ---------------------------------------------------
 
 '''
 
+INTEGRATIONS_LOCATION = '''        # ----------------------------------------------------------------------
+        # 4b. حالة التكاملات + webhook الواتساب عبر نفس البوابة
+        # ----------------------------------------------------------------------
+        location /api/v1/integrations/ {
+            limit_req zone=nexus_api burst=60 nodelay;
+            limit_req_status 429;
+            proxy_pass http://upstream_task3_whatsapp_farm;
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+
+'''
+
 SECURITY_WS = '''        # تدفق أحداث الأمان من Task 1 عبر نفس أصل الصفحة
         location = /ws/v1/security-events {
             proxy_pass http://upstream_task1_proxy;
@@ -98,6 +115,9 @@ def main() -> int:
     if "location /api/v1/auth/ {" not in text:
         anchor = "        # ----------------------------------------------------------------------\n        # 5. دفق الـ WebSocket"
         text = text.replace(anchor, AUTH_LOCATION + anchor, 1)
+    if "location /api/v1/integrations/ {" not in text:
+        anchor = "        # ----------------------------------------------------------------------\n        # 5. المصادقة: تسجيل الدخول وإصدار تذاكر WebSocket"
+        text = text.replace(anchor, INTEGRATIONS_LOCATION + anchor, 1)
     if "location = /ws/v1/security-events" not in text:
         anchor = "        location /ws/ {"
         text = text.replace(anchor, SECURITY_WS + anchor, 1)

@@ -44,6 +44,19 @@ python3 -c "import secrets; print(secrets.token_urlsafe(48))"   # نفّذها �
 
 لا ترفع `.env.production` إلى Git — هو مستبعد في `.gitignore`.
 
+## ٢ب) سكربت النشر بنقرة واحدة (اختياري)
+
+بعد تجهيز `.env.production` وشهادة Origin، يمكن تشغيل كل الخطوات التالية بأمر واحد على VPS:
+
+```bash
+sudo bash deploy/vps/deploy.sh --domain nexus.example.com --admin-ip <IP-جهازك-لإدارة-SSH>
+sudo bash deploy/vps/deploy.sh --domain nexus.example.com --admin-ip <IP-جهازك> --dry-run
+```
+
+السكربت يفحص الأسرار والشهادة قبل أي تغيير، يولّد `nginx-origin.conf`، يجلب نطاقات Cloudflare،
+يطبّق جدار ufw، ثم يبني الحاويات ويتحقق من `/health` عبر النطاق. لا يطبع أي سر.
+الخطوات التفصيلية أدناه تشرح ما يفعله السكربت وتسمح بتنفيذه يدويًا.
+
 ## ٣) إنشاء إعداد الأصل والجدار
 
 ```bash
