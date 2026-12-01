@@ -38,6 +38,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from nexus_auth import install_auth_routes, install_bearer_auth, ws_authorized
 from nexus_guard import cors_origins, install_rate_limit
+from nexus_integrations import integration_status
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
@@ -586,6 +587,12 @@ async def health() -> Dict[str, Any]:
         "cloud_configured": CLOUD_CONFIGURED,
         "schedule_enabled": bool((INDEX.get("schedule") or {}).get("enabled")),
     }
+
+
+@app.get("/api/v1/integrations/status", tags=["Integrations"], summary="Provider configuration flags (no secrets)")
+async def get_integration_status() -> Dict[str, Any]:
+    """Boolean-only status; keeps cloud.configured=false when no bucket/keys exist."""
+    return integration_status()
 
 
 @app.get("/api/v1/backups", tags=["Backups"])

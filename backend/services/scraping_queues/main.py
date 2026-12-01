@@ -22,6 +22,13 @@ from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from nexus_auth import install_auth_routes, install_bearer_auth, ws_authorized
 from nexus_guard import cors_origins, install_rate_limit
+from nexus_integrations import (
+    IntegrationError,
+    IntegrationNotConfigured,
+    google_custom_search,
+    google_places_search,
+    integration_status,
+)
 
 from persistence import StatePersister
 
@@ -362,6 +369,45 @@ async def health_check():
         "redis_available": REDIS_AVAILABLE,
         "uptime_seconds": round(time.monotonic() - _STARTED_AT, 1),
     }
+
+
+class ProviderSearchRequest(BaseModel):
+    query: str = Field(..., min_length=2, max_length=200)
+    max_results: int = Field(default=5, ge=1, le=20)
+    language: str = Field(default="ar", max_length=10)
+
+
+def _provider_error(exc: IntegrationError) -> HTTPException:
+    """Missing keys are a configuration problem; other failures are upstream."""
+    if isinstance(exc, IntegrationNotConfigured):
+        return HTTPException(status_code=503, detail=str(exc))
+    return HTTPException(status_code=502, detail=str(exc))
+
+
+@app.get("/api/v1/integrations/status", tags=["Integrations"], summary="Provider configuration flags (no secrets)")
+async def get_integration_status():
+    """Boolean-only status. Local mode returns configured=false for every provider."""
+    return integration_status()
+
+
+@app.post("/api/v1/integrations/google/places", tags=["Integrations"], summary="Real Google Places text search")
+async def google_places_endpoint(body: ProviderSearchRequest):
+    try:
+        results = await asyncio.to_thread(
+            google_places_search, body.query, body.language, body.max_results
+        )
+    except IntegrationError as exc:
+        raise _provider_error(exc) from exc
+    return {"provider": "google-places", "query": body.query, "count": len(results), "results": results}
+
+
+@app.post("/api/v1/integrations/google/search", tags=["Integrations"], summary="Real Google Custom Search")
+async def google_search_endpoint(body: ProviderSearchRequest):
+    try:
+        results = await asyncio.to_thread(google_custom_search, body.query, body.max_results)
+    except IntegrationError as exc:
+        raise _provider_error(exc) from exc
+    return {"provider": "google-custom-search", "query": body.query, "count": len(results), "results": results}
 
 
 @app.post("/api/v1/scraper/b2b/start", response_model=TaskStatusResponse, tags=["Scraping Engine"])

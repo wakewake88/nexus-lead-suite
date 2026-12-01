@@ -184,6 +184,51 @@
         ]
       }
     },
+    "/api/v1/integrations/status": {
+      "get": {
+        "tags": [
+          "Integrations"
+        ],
+        "summary": "Provider configuration flags (no secrets)",
+        "description": "Boolean-only status. Local mode returns configured=false for every provider.",
+        "operationId": "get_integration_status_api_v1_integrations_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integrations/whatsapp/webhook": {
+      "post": {
+        "tags": [
+          "Integrations"
+        ],
+        "summary": "Meta WhatsApp webhook",
+        "description": "Accept signed Meta events only; unsigned requests are rejected with 401.",
+        "operationId": "whatsapp_webhook_events_api_v1_integrations_whatsapp_webhook_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/whatsapp/campaigns/send": {
       "post": {
         "tags": [
@@ -621,6 +666,33 @@
               }
             ],
             "title": "Channels Pool Ids"
+          },
+          "delivery_mode": {
+            "type": "string",
+            "enum": [
+              "demo",
+              "live"
+            ],
+            "title": "Delivery Mode",
+            "default": "demo"
+          },
+          "template_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template Name",
+            "description": "Meta-approved template name (required for live)"
+          },
+          "template_language": {
+            "type": "string",
+            "title": "Template Language",
+            "description": "Approved template language code",
+            "default": "ar"
           }
         },
         "type": "object",

@@ -177,9 +177,12 @@ nexus-lead-suite/
 ├── tools/
 │   ├── smoke_test.py                # فحص صحة شامل (15 فحصًا) — صالح لـ CI
 │   ├── security_selftest.py         # مصفوفة المصادقة/RBAC/WS/429/CORS
+│   ├── integration_selftest.py      # محولات Meta/Google/Twilio بخادم اختبار محلي
 │   ├── local_gateway.py             # بوابة same-origin لـ run-local.ps1
-│   ├── install_security_modules.py  # توزيع nexus_auth/nexus_guard على الخدمات
+│   ├── install_security_modules.py  # توزيع وحدات الأمان والتكامل على الخدمات
 │   ├── patch_nginx.py               # حدود الحافة + HSTS + TLS
+│   ├── build_origin_config.py       # توليد nginx-origin.conf لـ Cloudflare
+│   ├── fetch_cloudflare_ips.py      # جلب نطاقات Cloudflare للجدار
 │   ├── gen_dev_cert.py              # شهادة محلية ذاتية التوقيع
 │   ├── unify_frontend_origin.py     # توحيد أصل الشاشات وحقن auth.js
 │   └── build_project.py             # مولّد المشروع من تصدير Stitch
@@ -290,6 +293,17 @@ curl http://127.0.0.1:8002/health
 
 الخروج `0` عند النجاح و`1` عند أي فشل — صالح لـ CI.
 
+### اختبار محولات التكامل (بدون مفاتيح أو إنترنت)
+
+```powershell
+.\.venv\Scripts\python.exe tools\integration_selftest.py
+```
+
+يرفع خادم HTTP محليًا ويتحقق أن محولات Meta/Google/Twilio تبني طلبات حقيقية
+(المسار، الترويسات، الحمولة، معرّف الرسالة) وأن غياب المفاتيح يمنع أي اتصال،
+وأن `integrations/status` لا يُظهر أي سر. لا تُرسل هذه المحولات شيئًا إلى الإنترنت
+إذا غابت المفاتيح، ولا تُحاكى نتائج نجاح.
+
 ### تدقيق عقود API
 
 ```powershell
@@ -392,8 +406,31 @@ setAccessToken("رمز-المستخدم-أو-الخدمة"); // يُرسل مع 
 .\.venv\Scripts\python.exe tools\security_selftest.py   # open/static/jwt/RBAC/WS ticket/429/CORS
 ```
 
-> الاستخدام الخارجي العام **ما زال مؤجلًا** حتى تُضبط الأسرار الحقيقية وشهادة موثوقة،
-> وتتوفر مفاتيح التكاملات (Meta/Google/Twilio). لا تعرّض الخدمات للإنترنت بوضع `open`.
+### التكاملات الخارجية
+
+المحولات في `backend/shared/nexus_integrations.py` تستدعي نقاط المزوّد الحقيقية:
+واتساب عبر Graph API مع قوالب معتمدة، Google Places/CSE، وTwilio Verify.
+`GET /api/v1/integrations/status` يُظهر قيم `configured` فقط دون أي سر.
+
+- `NEXUS_DELIVERY_MODE=demo` (الافتراضي): الحملة تُغيّر حالة الخلفية فعليًا وتُوسَم
+  `delivery_mode: demo` دون أي اتصال بمزوّد.
+- `live` يتطلب `WHATSAPP_ACCESS_TOKEN` و`WHATSAPP_PHONE_NUMBER_ID` و`template_name`
+  معتمدًا من Meta؛ عند غيابها يُرفض الطلب بـ `503` بدل محاكاة نجاح.
+- webhook الواتساب يتحقق من التوقيع `X-Hub-Signature-256` ويُرفض بدون توقيع صالح.
+- النسخ السحابي: `cloud.configured=false` ما لم تُضبط `S3_BUCKET`/`R2_BUCKET` مع مفاتيح.
+
+### النشر خارجيًا
+
+الدليل الكامل: **`docs/CLOUDFLARE_VPS.md`**. يوفّر إعداد Cloudflare + VPS يحجب IP الأصلي
+(جدار ufw على نطاقات Cloudflare، رفض الوصول المباشر بـ `444`، شهادة Origin،
+وPostgreSQL/Redis على loopback فقط). التنفيذ يحتاج نطاقًا وخادمًا ومفاتيح حقيقية.
+لا يدّعي الكود امتثالًا قانونيًا أو موافقة Meta.
+
+صفحتا `frontend/legal/privacy.html` و`frontend/legal/terms.html` جاهزتان كقالب،
+ويجب تعبئة بيانات الكيان القانوني فيهما قبل مراجعة Meta أو البيع.
+
+> لا تعرّض الخدمات للإنترنت بوضع `open`. النشر الفعلي يتطلب أسرارًا وشهادة موثوقة
+> وموافقة المزوّدين على القوالب والحسابات.
 
 ---
 

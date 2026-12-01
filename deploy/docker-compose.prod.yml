@@ -1,0 +1,25 @@
+# Cloudflare origin overlay for a public VPS.
+# Use with: docker compose --env-file .env.production \
+#   -f deploy/docker-compose.yml -f deploy/docker-compose.prod.yml up -d --build
+#
+# The origin config drops requests without CF-Connecting-IP, derives rate-limit
+# keys from the real visitor IP, and expects Cloudflare Origin Certificate files
+# at deploy/certs/origin.pem and deploy/certs/origin.key.
+services:
+  nginx:
+    ports:
+      - "${NGINX_HTTP_PORT:-80}:80"
+      - "${NGINX_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./nginx-origin.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+      - ../frontend:/usr/share/nginx/html:ro
+
+  # Never expose database/cache directly on the public interface.
+  postgres:
+    ports: !override
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
+
+  redis:
+    ports: !override
+      - "127.0.0.1:${REDIS_HOST_PORT:-6379}:6379"

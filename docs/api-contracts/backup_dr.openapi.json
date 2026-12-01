@@ -111,6 +111,34 @@
         }
       }
     },
+    "/api/v1/integrations/status": {
+      "get": {
+        "tags": [
+          "Integrations"
+        ],
+        "summary": "Provider configuration flags (no secrets)",
+        "description": "Boolean-only status; keeps cloud.configured=false when no bucket/keys exist.",
+        "operationId": "get_integration_status_api_v1_integrations_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Get Integration Status Api V1 Integrations Status Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/backups": {
       "get": {
         "tags": [

@@ -17,6 +17,13 @@ from fastapi import FastAPI, HTTPException, Depends, status, WebSocket, WebSocke
 from fastapi.middleware.cors import CORSMiddleware
 from nexus_auth import install_auth_routes, install_bearer_auth, ws_authorized
 from nexus_guard import cors_origins, install_rate_limit
+from nexus_integrations import (
+    IntegrationError,
+    IntegrationNotConfigured,
+    integration_status,
+    twilio_verify_check,
+    twilio_verify_start,
+)
 
 from persistence import StatePersister
 
@@ -467,6 +474,46 @@ async def health_check():
         "state_backend": persister.backend,
         "uptime_seconds": round(time.monotonic() - _STARTED_AT, 1),
     }
+
+
+class VerifyStartRequest(BaseModel):
+    phone: str = Field(..., min_length=6, max_length=20, description="E.164 phone number")
+    channel: str = Field(default="sms", pattern="^(sms|call|whatsapp)$")
+
+
+class VerifyCheckRequest(BaseModel):
+    phone: str = Field(..., min_length=6, max_length=20)
+    code: str = Field(..., min_length=4, max_length=10)
+
+
+def _verify_error(exc: IntegrationError) -> HTTPException:
+    if isinstance(exc, IntegrationNotConfigured):
+        return HTTPException(status_code=503, detail=str(exc))
+    return HTTPException(status_code=502, detail=str(exc))
+
+
+@app.get("/api/v1/integrations/status", tags=["Integrations"], summary="Provider configuration flags (no secrets)")
+async def get_integration_status():
+    """Boolean-only status. Local mode returns configured=false for every provider."""
+    return integration_status()
+
+
+@app.post("/api/v1/integrations/twilio/verify/start", tags=["Integrations"], summary="Send a real SMS verification code")
+async def start_phone_verification(body: VerifyStartRequest):
+    try:
+        result = await asyncio.to_thread(twilio_verify_start, body.phone, body.channel)
+    except IntegrationError as exc:
+        raise _verify_error(exc) from exc
+    return {"provider": "twilio-verify", "phone": body.phone, **result}
+
+
+@app.post("/api/v1/integrations/twilio/verify/check", tags=["Integrations"], summary="Confirm a real Twilio code")
+async def check_phone_verification(body: VerifyCheckRequest):
+    try:
+        approved = await asyncio.to_thread(twilio_verify_check, body.phone, body.code)
+    except IntegrationError as exc:
+        raise _verify_error(exc) from exc
+    return {"provider": "twilio-verify", "phone": body.phone, "verified": approved}
 
 
 @app.get("/api/v1/security/proxies/status", response_model=ProxyHealthResponse, tags=["Proxies & Security"])

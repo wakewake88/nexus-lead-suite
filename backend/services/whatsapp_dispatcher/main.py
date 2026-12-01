@@ -14,14 +14,22 @@ import asyncio
 import time
 import logging
 from datetime import datetime
-from typing import List, Optional, Dict, Any, Set
+from typing import List, Optional, Dict, Any, Set, Literal
 from enum import Enum
 
 from pydantic import BaseModel, Field
-from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect, BackgroundTasks, Query, status
+from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect, BackgroundTasks, Query, status, Request
 from fastapi.middleware.cors import CORSMiddleware
 from nexus_auth import install_auth_routes, install_bearer_auth, ws_authorized
 from nexus_guard import cors_origins, install_rate_limit
+from nexus_integrations import (
+    IntegrationError,
+    IntegrationNotConfigured,
+    integration_status,
+    verify_webhook_signature,
+    verify_webhook_token,
+    whatsapp_send_template,
+)
 
 from persistence import StatePersister
 
@@ -108,6 +116,10 @@ class CampaignCreateRequest(BaseModel):
     human_jitter_min_sec: int = Field(default=15, ge=5, le=60)
     human_jitter_max_sec: int = Field(default=35, ge=10, le=180)
     channels_pool_ids: Optional[List[str]] = None
+    # demo = local state transitions only; live = real Meta Cloud API template sends.
+    delivery_mode: Literal["demo", "live"] = "demo"
+    template_name: Optional[str] = Field(default=None, description="Meta-approved template name (required for live)")
+    template_language: str = Field(default="ar", description="Approved template language code")
 
 class FarmTaskRequest(BaseModel):
     platform: FarmPlatform
@@ -241,8 +253,12 @@ async def run_campaign_dispatcher_worker(campaign_id: str):
     recipients = campaign["recipients"]
     template = campaign["message_template"]
     media_url = campaign.get("media_url")
+    live_mode = campaign.get("delivery_mode") == "live"
 
-    logger.info(f"Campaign {campaign_id} started with {len(recipients)} recipients.")
+    logger.info(
+        "Campaign %s started with %d recipients (delivery_mode=%s).",
+        campaign_id, len(recipients), campaign.get("delivery_mode", "demo"),
+    )
 
     for idx, item in enumerate(recipients, start=1):
         # احترام الإيقاف: العامل ينتظر بدل تجاوز الأمر، ويستأنف عند resume.
@@ -270,8 +286,42 @@ async def run_campaign_dispatcher_worker(campaign_id: str):
             break
 
         channel = get_next_available_channel()
-        channel["sent_today"] += 1
+        provider_message_id = None
 
+        if live_mode:
+            # حقيقي: لا يُسجَّل أي إرسال إلا بعد أن يعيد Meta معرّف الرسالة.
+            components = [{
+                "type": "body",
+                "parameters": [
+                    {"type": "text", "text": str(item.get("name", ""))},
+                    {"type": "text", "text": str(item.get("company", ""))},
+                ],
+            }]
+            try:
+                sent = await asyncio.to_thread(
+                    whatsapp_send_template,
+                    str(item.get("phone", "")),
+                    campaign["template_name"],
+                    language_code=campaign.get("template_language", "ar"),
+                    components=components,
+                    idempotency_key=f"{campaign_id}-{idx}",
+                )
+                provider_message_id = sent["provider_message_id"]
+                campaign.setdefault("provider_message_ids", []).append(provider_message_id)
+            except Exception as exc:
+                campaign["status"] = "failed"
+                campaign["error"] = str(exc)[:300]
+                logger.error("Live delivery failed for campaign %s: %s", campaign_id, exc)
+                await ws_manager.broadcast({
+                    "type": "whatsapp_delivery_error",
+                    "campaign_id": campaign_id,
+                    "recipient_name": item.get("name"),
+                    "error": campaign["error"],
+                    "timestamp": datetime.utcnow().strftime("%H:%M:%S"),
+                })
+                break
+
+        channel["sent_today"] += 1
         campaign["sent_count"] += 1
         campaign["delivered_count"] += 1
         campaign["progress"] = round((campaign["sent_count"] / campaign["target_count"]) * 100, 1)
@@ -288,6 +338,8 @@ async def run_campaign_dispatcher_worker(campaign_id: str):
             "progress_percentage": campaign["progress"],
             "simulated_human_jitter_sec": delay_sec,
             "has_attachment": bool(media_url),
+            "delivery_mode": campaign.get("delivery_mode", "demo"),
+            "provider_message_id": provider_message_id,
             "timestamp": datetime.utcnow().strftime("%H:%M:%S")
         }
         await ws_manager.broadcast(event)
@@ -428,16 +480,69 @@ async def get_sending_channels():
         "channels": whatsapp_channels_pool
     }
 
+
+@app.get("/api/v1/integrations/status", tags=["Integrations"], summary="Provider configuration flags (no secrets)")
+async def get_integration_status():
+    """Boolean-only status. Local mode returns configured=false for every provider."""
+    return integration_status()
+
+
+@app.get("/api/v1/integrations/whatsapp/webhook", tags=["Integrations"], include_in_schema=False)
+async def whatsapp_webhook_verify(request: Request):
+    """Meta webhook challenge — verified with WHATSAPP_WEBHOOK_VERIFY_TOKEN."""
+    challenge = verify_webhook_token(
+        request.query_params.get("hub.mode", ""),
+        request.query_params.get("hub.verify_token", ""),
+        request.query_params.get("hub.challenge", ""),
+    )
+    if challenge is None:
+        raise HTTPException(status_code=403, detail="Webhook verification failed")
+    return int(challenge) if challenge.isdigit() else challenge
+
+
+@app.post("/api/v1/integrations/whatsapp/webhook", tags=["Integrations"], summary="Meta WhatsApp webhook")
+async def whatsapp_webhook_events(request: Request):
+    """Accept signed Meta events only; unsigned requests are rejected with 401."""
+    raw = await request.body()
+    if not verify_webhook_signature(raw, request.headers.get("X-Hub-Signature-256", "")):
+        raise HTTPException(status_code=401, detail="Invalid X-Hub-Signature-256")
+    try:
+        payload = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise HTTPException(status_code=400, detail="Invalid JSON") from exc
+    await ws_manager.broadcast({
+        "type": "whatsapp_webhook",
+        "object": payload.get("object"),
+        "entries": len(payload.get("entry") or []),
+        "timestamp": datetime.utcnow().strftime("%H:%M:%S"),
+    })
+    return {"status": "ok"}
+
+
 @app.post("/api/v1/whatsapp/campaigns/send", tags=["WhatsApp Campaigns"])
 async def create_and_dispatch_campaign(campaign_req: CampaignCreateRequest, background_tasks: BackgroundTasks):
     """
     Initializes and triggers an automated broadcast campaign utilizing the 8-channel rotation system
     and human jitter delays to maintain maximum channel health.
     """
+    if campaign_req.delivery_mode == "live":
+        if not campaign_req.template_name:
+            raise HTTPException(status_code=422, detail="template_name is required for live delivery")
+        if not integration_status()["meta_cloud_api"]["configured"]:
+            raise HTTPException(
+                status_code=503,
+                detail="WhatsApp Cloud API is not configured; set WHATSAPP_ACCESS_TOKEN and WHATSAPP_PHONE_NUMBER_ID",
+            )
+
     campaign_id = str(uuid.uuid4())
     record = {
         "campaign_id": campaign_id,
         "name": campaign_req.name,
+        "delivery_mode": campaign_req.delivery_mode,
+        "delivery_provider": "meta-cloud-api" if campaign_req.delivery_mode == "live" else "local-state",
+        "template_name": campaign_req.template_name,
+        "template_language": campaign_req.template_language,
+        "provider_message_ids": [],
         "status": "queued",
         "target_count": len(campaign_req.recipients),
         "sent_count": 0,
@@ -462,6 +567,8 @@ async def create_and_dispatch_campaign(campaign_req: CampaignCreateRequest, back
         "total_recipients": len(campaign_req.recipients),
         "allocated_channels_count": len(whatsapp_channels_pool),
         "estimated_duration_minutes": round((len(campaign_req.recipients) * 20) / 60, 1),
+        "delivery_mode": campaign_req.delivery_mode,
+        "delivery_provider": record["delivery_provider"],
         "live_stream_url": "/ws/v1/live-feed"
     }
 
@@ -475,6 +582,10 @@ def _public_campaign(c: Dict[str, Any]) -> Dict[str, Any]:
         "sent_count": c["sent_count"],
         "delivered_count": c["delivered_count"],
         "progress": c["progress"],
+        "delivery_mode": c.get("delivery_mode", "demo"),
+        "delivery_provider": c.get("delivery_provider", "local-state"),
+        "provider_message_count": len(c.get("provider_message_ids") or []),
+        "error": c.get("error"),
         "created_at": c["created_at"],
         "jitter_min": c["jitter_min"],
         "jitter_max": c["jitter_max"],

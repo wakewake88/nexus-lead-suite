@@ -42,7 +42,8 @@ from pydantic import BaseModel
 BEARER_SCHEME_NAME = "BearerAuth"
 _OPEN_METHODS = {"get", "post", "put", "patch", "delete", "head", "options"}
 _HTTP_METHODS = {"GET", "HEAD", "OPTIONS", "POST", "PUT", "PATCH", "DELETE"}
-_PUBLIC_PATHS = {"/health", "/api/v1/auth/login"}
+# Meta calls the webhook without a bearer token; it verifies HMAC + verify-token itself.
+_PUBLIC_PATHS = {"/health", "/api/v1/auth/login", "/api/v1/integrations/whatsapp/webhook"}
 _READ = {"GET", "HEAD", "OPTIONS"}
 _WRITE = {"POST", "PUT", "PATCH"}
 _ADMIN_ONLY_PATHS = {"/api/v1/dr/schedule"}

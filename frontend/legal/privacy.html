@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سياسة الخصوصية — Nexus Lead &amp; Social Suite</title>
+  <style>
+    :root { --bg:#0B0F19; --surface:#121826; --border:#1f2937; --text:#e5e7eb; --muted:#94a3b8; --accent:#22d3ee; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,'Segoe UI',Tahoma,sans-serif; line-height:1.9; }
+    main { max-width:860px; margin:0 auto; padding:40px 20px 80px; }
+    h1 { color:var(--accent); font-size:1.9rem; margin-bottom:4px; }
+    h2 { font-size:1.15rem; margin-top:32px; color:#f1f5f9; border-bottom:1px solid var(--border); padding-bottom:8px; }
+    p, li { color:var(--muted); }
+    a { color:var(--accent); }
+    .note { background:var(--surface); border:1px solid #f59e0b; border-radius:12px; padding:14px 18px; margin:20px 0; }
+    .note strong { color:#fbbf24; }
+    code { font-family:ui-monospace,monospace; background:#0f172a; padding:1px 5px; border-radius:4px; }
+    ul { padding-inline-start:22px; }
+    footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--border); font-size:.9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>سياسة الخصوصية</h1>
+  <p>Nexus Lead &amp; Social Suite — نسخة قالب للنشر. تاريخ آخر تحديث: <code>يُحدَّث عند النشر</code>.</p>
+
+  <div class="note">
+    <strong>مهم قبل التقديم إلى Meta أو أي جهة تنظيمية:</strong>
+    يجب على مشغّل الخدمة تعبئة اسم الكيان القانوني، العنوان، البريد الإلكتروني،
+    رقم السجل التجاري، والدولة في هذه الصفحة، ومراجعتها مع مستشار قانوني.
+    هذا النص وصف تقني لما يفعله النظام فعليًا، وليس إقرار امتثال قانوني.
+  </div>
+
+  <h2>١. من يدير البيانات</h2>
+  <p>مشغّل الخدمة هو <code>[اسم الكيان القانوني]</code>، ويمكن التواصل معه عبر
+    <code>[بريد إلكتروني رسمي]</code>. عند التشغيل المحلي لا يُرسل أي بيانات إلى أي طرف خارجي.</p>
+
+  <h2>٢. البيانات التي يعالجها النظام</h2>
+  <ul>
+    <li>بيانات العملاء المحتملين: الاسم واسم الشركة ورقم الهاتف، عند إضافتها يدويًا أو عبر مهام البحث.</li>
+    <li>بيانات الحملات: نص القالب، وقت الإرسال، حالة الإرسال، ومعرّفات الرسائل التي يعيدها مزوّد الواتساب.</li>
+    <li>معرّفات الحسابات المتصلة وحالة الجلسات والبروكسي، وسجلات الأحداث الأمنية.</li>
+    <li>عنوان IP الخاص بالزائر كما يظهر عبر Cloudflare، وترويسات الطلب اللازمة للأمان.</li>
+    <li>نسخ احتياطية محلية من حالة الخدمة؛ تُرفع إلى S3/R2 فقط إذا ضُبطت بيانات اعتماد فعلية،
+      ويظهر ذلك في الواجهة كـ <code>cloud.configured=false</code> عند غيابها.</li>
+  </ul>
+
+  <h2>٣. الغرض من المعالجة</h2>
+  <p>إدارة الحملات والتواصل التجاري مع العملاء، وتشغيل مزرعة التفاعل، وحماية الخدمة من الإساءة.
+    لا يُرسل النظام أي رسالة جماعية تلقائيًا في الوضع المحلي؛ الإرسال الفعلي يتطلب
+    <code>delivery_mode=live</code> وقالبًا معتمدًا من Meta ومفتاح وصول حقيقي.</p>
+
+  <h2>٤. الأساس والموافقة</h2>
+  <p>على مشغّل الخدمة الحصول على موافقة صريحة من أصحاب الأرقام قبل إرسال أي رسالة،
+    والامتثال لقواعد مكافحة الرسائل غير المرغوب فيها في بلدهم. لا يوفّر هذا البرنامج
+    قوائم أرقام، ولا يمنح ترخيصًا لجمع بيانات شخصية من منصات خارجية.</p>
+
+  <h2>٥. الأطراف التي قد تتعامل مع البيانات</h2>
+  <ul>
+    <li><strong>Meta / WhatsApp Cloud API</strong> — لإرسال القوالب المعتمدة واستقبال إيصالات الحالة.</li>
+    <li><strong>Google</strong> — عند استخدام بحث الخرائط أو البحث المخصص بمفتاح API.</li>
+    <li><strong>Twilio</strong> — عند تفعيل التحقق من أرقام الهواتف برمز SMS.</li>
+    <li><strong>Cloudflare</strong> — لتوفير الحماية وإخفاء IP الأصلي للخادم؛ قد يضع ملفات ارتباط تقنية.</li>
+    <li><strong>مزوّد الاستضافة</strong> — لتشغيل الخوادم وقواعد البيانات.</li>
+  </ul>
+
+  <h2>٦. التخزين والاحتفاظ</h2>
+  <p>تُحفظ الحالة في قاعدة PostgreSQL وملفات محلية داخل الخادم. مدة الاحتفاظ
+    تُضبط من متغيرات البيئة (<code>BACKUP_RETENTION_DAYS</code> وسياسات النسخ الاحتياطي)،
+    ويجب على المشغّل تحديد مدة تتوافق مع النظام المعمول به لديه.</p>
+
+  <h2>٧. حقوق الأفراد</h2>
+  <p>يمكن لصاحب البيانات طلب الوصول أو التصحيح أو الحذف أو الاعتراض على المعالجة عبر
+    <code>[بريد إلكتروني رسمي]</code>. يُنفَّذ الطلب وفق القانون المعمول به وفي حدود
+    السجلات التي يحتفظ بها النظام فعليًا.</p>
+
+  <h2>٨. ملفات التصفح والت.storage المحلي</h2>
+  <p>يستخدم التطبيق <code>sessionStorage</code> لحفظ رمز الدخول وتذاكر WebSocket مؤقتًا،
+    ولا يضع ملفات تتبع إعلانية من عنده. أي ملفات تضعها Cloudflare تخضع لسياستها الخاصة.</p>
+
+  <h2>٩. التغييرات</h2>
+  <p>تُحدَّث هذه الصفحة عند تغيير ممارسات المعالجة، ويُدوَّن تاريخ التحديث في الأعلى.</p>
+
+  <footer><a href="../screens/index.html">العودة إلى فهرس الشاشات</a> ·
+    <a href="terms.html">شروط الاستخدام</a></footer>
+</main>
+</body>
+</html>

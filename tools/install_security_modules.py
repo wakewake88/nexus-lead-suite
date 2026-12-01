@@ -58,7 +58,7 @@ WS_GUARDS = {
 
 def patch(service: str, port: int) -> None:
     directory = ROOT / "backend" / "services" / service
-    for name in ("nexus_auth.py", "nexus_guard.py"):
+    for name in ("nexus_auth.py", "nexus_guard.py", "nexus_integrations.py"):
         shutil.copyfile(SHARED / name, directory / name)
 
     main = directory / "main.py"

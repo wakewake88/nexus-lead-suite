@@ -108,6 +108,119 @@
         }
       }
     },
+    "/api/v1/integrations/status": {
+      "get": {
+        "tags": [
+          "Integrations"
+        ],
+        "summary": "Provider configuration flags (no secrets)",
+        "description": "Boolean-only status. Local mode returns configured=false for every provider.",
+        "operationId": "get_integration_status_api_v1_integrations_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integrations/twilio/verify/start": {
+      "post": {
+        "tags": [
+          "Integrations"
+        ],
+        "summary": "Send a real SMS verification code",
+        "operationId": "start_phone_verification_api_v1_integrations_twilio_verify_start_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyStartRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integrations/twilio/verify/check": {
+      "post": {
+        "tags": [
+          "Integrations"
+        ],
+        "summary": "Confirm a real Twilio code",
+        "operationId": "check_phone_verification_api_v1_integrations_twilio_verify_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/security/proxies/status": {
       "get": {
         "tags": [
@@ -874,6 +987,50 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "VerifyCheckRequest": {
+        "properties": {
+          "phone": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 6,
+            "title": "Phone"
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 10,
+            "minLength": 4,
+            "title": "Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "phone",
+          "code"
+        ],
+        "title": "VerifyCheckRequest"
+      },
+      "VerifyStartRequest": {
+        "properties": {
+          "phone": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 6,
+            "title": "Phone",
+            "description": "E.164 phone number"
+          },
+          "channel": {
+            "type": "string",
+            "pattern": "^(sms|call|whatsapp)$",
+            "title": "Channel",
+            "default": "sms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "phone"
+        ],
+        "title": "VerifyStartRequest"
       }
     },
     "securitySchemes": {
