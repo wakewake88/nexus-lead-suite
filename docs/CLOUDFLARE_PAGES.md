@@ -39,6 +39,17 @@ npx wrangler pages deploy frontend --project-name nexus-lead-suite --branch main
 https://nexus-lead-suite.pages.dev
 ```
 
+**الرابط المنشور حاليًا:** <https://nexus-lead-suite.pages.dev>
+
+للتحقق من النسخة المنشورة (تحويلات + لافتة + إزالة ادعاء API):
+
+```powershell
+node tools/check_pages.mjs
+```
+
+> إن ظهر خطأ `Authentication error` عند إنشاء المشروع، استخدم `--force` **مرة واحدة فقط**
+> لإنشاء مشروع Pages مباشرة (بدون تفويض Workers)، ثم لا تستخدمه في النشر العادي.
+
 ## ما الذي يُنشر؟
 
 - `frontend/index.html` → يحوّل إلى `/screens/index.html`.

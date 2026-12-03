@@ -34,3 +34,9 @@ deploy/certs/
 *.key
 *.crt
 !deploy/certs/.gitkeep
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
