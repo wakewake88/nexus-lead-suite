@@ -50,6 +50,21 @@ node tools/check_pages.mjs
 > إن ظهر خطأ `Authentication error` عند إنشاء المشروع، استخدم `--force` **مرة واحدة فقط**
 > لإنشاء مشروع Pages مباشرة (بدون تفويض Workers)، ثم لا تستخدمه في النشر العادي.
 
+## النشر التلقائي عبر GitHub Actions
+
+الملف `.github/workflows/pages.yml` ينشر `frontend/` تلقائيًا عند كل push على `main`
+(أو يدويًا من تبويب Actions → Run workflow). يحتاج إعداد سرّين في المستودع:
+
+اذهب إلى GitHub → **Settings → Secrets and variables → Actions → New repository secret**:
+
+| الاسم | القيمة |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | توكن بصلاحية **Account → Cloudflare Pages → Edit** |
+| `CLOUDFLARE_ACCOUNT_ID` | Account ID من لوحة Cloudflare (Overview → Account ID) |
+
+> لا تضع التوكن في أي ملف داخل المستودع. بعد إضافته كـ Secret، يمكنك حذف أي نسخة
+> محلية منه. إن لم يُضف السرّان، سيفشل الـ workflow فقط، ولن يتأثر الموقع الحالي.
+
 ## ما الذي يُنشر؟
 
 - `frontend/index.html` → يحوّل إلى `/screens/index.html`.

@@ -427,6 +427,8 @@ setAccessToken("رمز-المستخدم-أو-الخدمة"); // يُرسل مع 
 للحصول على رابط عام ثابت للواجهة **كعرض تصميمي ثابت فقط** (بدون API/WebSocket):
 <https://nexus-lead-suite.pages.dev> — راجع **`docs/CLOUDFLARE_PAGES.md`**.
 الأرقام هناك تصميمية، ويظهر شريط تنبيه بذلك تلقائيًا.
+النشر التلقائي عند كل push: `.github/workflows/pages.yml` (يحتاج سرّي
+`CLOUDFLARE_API_TOKEN` و`CLOUDFLARE_ACCOUNT_ID` في GitHub).
 يوفّر إعداد Cloudflare + VPS يحجب IP الأصلي
 (جدار ufw على نطاقات Cloudflare، رفض الوصول المباشر بـ `444`، شهادة Origin،
 وPostgreSQL/Redis على loopback فقط). التنفيذ يحتاج نطاقًا وخادمًا ومفاتيح حقيقية.
