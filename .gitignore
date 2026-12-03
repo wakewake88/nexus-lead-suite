@@ -35,6 +35,9 @@ deploy/certs/
 *.crt
 !deploy/certs/.gitkeep
 
+# generated production credentials
+deploy/initial_credentials.txt
+
 # wrangler files
 .wrangler
 .dev.vars*

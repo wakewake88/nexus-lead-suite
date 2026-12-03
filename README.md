@@ -421,6 +421,17 @@ setAccessToken("رمز-المستخدم-أو-الخدمة"); // يُرسل مع 
 
 ### النشر خارجيًا
 
+قبل أي نشر، ولّد أسرار الإنتاج محليًا (لا تُطبع القيم على الشاشة):
+
+```powershell
+python tools/init_production_env.py --domain nexus.example.com
+```
+
+ينشئ `.env.production` ويملأ `NEXUS_API_TOKEN` و`NEXUS_JWT_SECRET` و`POSTGRES_PASSWORD`
+و`WHATSAPP_WEBHOOK_VERIFY_TOKEN` و`NEXUS_USERS`، ويحفظ كلمات الدخول في
+`deploy/initial_credentials.txt` (مستبعد من Git). حقول Meta/Google/Twilio/S3 تُترك فارغة
+لتعبئتها يدويًا. إعادة التشغيل آمنة ولا تستبدل القيم الموجودة.
+
 بدون VPS استخدم **`docs/CLOUDFLARE_TUNNEL.md`** (لا منافذ مفتوحة ولا شهادة Origin).
 مع VPS استخدم **`docs/CLOUDFLARE_VPS.md`** وسكربت `deploy/vps/deploy.sh --domain ... --admin-ip ...`.
 
