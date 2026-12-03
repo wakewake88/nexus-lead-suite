@@ -38,7 +38,8 @@
    * يُعلَن ذلك عبر <html data-nexus-bound="true"> في الشاشات الموصولة.
    * بقية الشاشات تعرض أرقامًا تصميمية، والشارة تُصرّح بذلك بدل الإيحاء الكاذب.
    */
-  var BOUND = document.documentElement.getAttribute("data-nexus-bound") === "true";
+  var STATIC_HOST = /\.pages\.dev$/i.test(location.hostname || "");
+  var BOUND = !STATIC_HOST && document.documentElement.getAttribute("data-nexus-bound") === "true";
 
   /* ---------------- helpers ---------------- */
 
@@ -131,6 +132,19 @@
   /* ---------------- data refresh ---------------- */
 
   function refresh() {
+    if (STATIC_HOST) {
+      if (badge) {
+        badge.style.background = "rgba(245,158,11,.14)";
+        badge.style.border = "1px solid rgba(245,158,11,.45)";
+        badge.style.color = "#F59E0B";
+        dot.style.background = "#F59E0B";
+        dot.style.boxShadow = "0 0 8px #F59E0B";
+        label.textContent = "STATIC · عرض تجريبي";
+      }
+      document.documentElement.setAttribute("data-nexus-services", "0/4");
+      return;
+    }
+
     var online = 0;
 
     var proxies = fetchJSON(ENDPOINTS.antiBan + "/api/v1/security/proxies/status")
